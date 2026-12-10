@@ -4001,6 +4001,7 @@
 
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js').then((reg) => {
+          try { reg.update(); } catch (_) {}
           const askStatus = (sw) => { if (sw) sw.postMessage({ type: 'GET_VOICE_CACHE_STATUS' }); };
           if (navigator.serviceWorker.controller) askStatus(navigator.serviceWorker.controller);
           navigator.serviceWorker.ready.then((r) => askStatus(r.active));

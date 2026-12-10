@@ -1,5 +1,5 @@
 /* Ludo Mastan Offline & Asset Cache Service Worker */
-const CACHE_NAME = 'ludo-mastan-v5';
+const CACHE_NAME = 'ludo-mastan-v6';
 const CORE_ASSETS = [
   '/',
   '/index.html',

@@ -327,17 +327,15 @@
       this._current = item;
       this._isPlaying = true;
 
-      var audio = this._sharedAudio || new Audio();
-      audio.onended = null;
-      audio.onerror = null;
-      audio.onabort = null;
-      try { audio.pause(); } catch (_) {}
+      var audio = new Audio();
       audio.preload = 'auto';
+      audio.playsInline = true;
       audio.src = item.src;
       audio.volume = this.muted ? 0 : clamp(this.volume * item.volume, 0, 1);
       this._audioEl = audio;
 
       var settled = false;
+      var triedBlobFallback = false;
       function finish(aborted) {
         if (settled) return;
         settled = true;
@@ -350,8 +348,30 @@
         }
       }
 
+      function tryBlobFallback() {
+        if (triedBlobFallback || settled || typeof fetch !== 'function' || typeof URL === 'undefined') {
+          finish(true);
+          return;
+        }
+        triedBlobFallback = true;
+        fetch(item.src).then(function (r) {
+          if (!r || !r.ok) throw new Error('fetch failed');
+          return r.blob();
+        }).then(function (blob) {
+          if (settled) return;
+          var blobUrl = URL.createObjectURL(blob);
+          audio.src = blobUrl;
+          var p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () { finish(true); });
+          }
+        }).catch(function () {
+          finish(true);
+        });
+      }
+
       audio.onended = function () { finish(false); };
-      audio.onerror = function () { finish(true); };
+      audio.onerror = function () { tryBlobFallback(); };
       audio.onabort = function () { finish(true); };
 
       // 6-second safety watchdog so autoplay blocks or stalled streams never deadlock the queue
