@@ -208,28 +208,21 @@
     }
 
     unlock() {
-      if (this._unlocked || !this._sharedAudio || this._isPlaying) return;
+      if (this._unlocked || typeof Audio === 'undefined') return;
       var self = this;
       try {
-        var a = this._sharedAudio;
-        var prevVol = a.volume;
+        // Use a separate audio element so unlock() never collides with _sharedAudio
+        var a = new Audio();
         a.volume = 0;
-        // Tiny 1-sample silent WAV to permanently unlock HTML5 Audio on iOS/Android/file://
+        a.playsInline = true;
         a.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
         var p = a.play();
         if (p && typeof p.then === 'function') {
           p.then(function () {
             self._unlocked = true;
-            try {
-              // Never pause if a real voiceover started playing on _sharedAudio!
-              if (!self._isPlaying && a.src && a.src.indexOf('data:audio/wav') === 0) {
-                a.pause();
-              }
-              a.volume = prevVol;
-            } catch (_) {}
+            try { a.pause(); } catch (_) {}
           }).catch(function () {
             self._unlocked = false;
-            try { a.volume = prevVol; } catch (_) {}
           });
         } else {
           this._unlocked = true;

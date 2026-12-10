@@ -1,5 +1,5 @@
 /* Ludo Mastan Offline & Asset Cache Service Worker */
-const CACHE_NAME = 'ludo-mastan-v4';
+const CACHE_NAME = 'ludo-mastan-v5';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -420,6 +420,28 @@ self.addEventListener('message', (event) => {
   }
 });
 
+async function buildRangeResponse(req, cached) {
+  const rangeHeader = req.headers.get('range');
+  if (!rangeHeader) return cached;
+  const buf = await cached.arrayBuffer();
+  const total = buf.byteLength;
+  const m = /bytes=(\d+)-(\d*)/.exec(rangeHeader);
+  if (!m || total === 0) return cached;
+  const start = Math.min(Number(m[1]), total - 1);
+  const end = m[2] ? Math.min(Number(m[2]), total - 1) : total - 1;
+  const slice = buf.slice(start, end + 1);
+  return new Response(slice, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': cached.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Range': `bytes ${start}-${end}/${total}`,
+      'Content-Length': String(slice.byteLength),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -455,12 +477,14 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(req, { ignoreSearch: false });
-    if (cached) return cached;
+    const cached = await cache.match(req, { ignoreSearch: false, ignoreVary: true });
+    if (cached) return buildRangeResponse(req, cached);
 
     try {
       const res = await fetch(req);
-      if (res && (res.ok || res.type === 'opaque')) {
+      if (res && res.status === 200) {
+        cache.put(req, res.clone());
+      } else if (res && res.type === 'opaque') {
         cache.put(req, res.clone());
       }
       return res;
