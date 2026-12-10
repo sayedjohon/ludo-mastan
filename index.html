@@ -1588,7 +1588,7 @@
         safeMode: 'single',
         teamMode: false,
         theme: 'antique',
-        cutLockedToken: null,
+        cutLockedTokens: [],
         fastSpeed: false,
         players: [],
         turnIdx: 0,
@@ -1787,7 +1787,7 @@
         state.ruleMode = lobbyConfig.ruleMode;
         state.safeMode = lobbyConfig.safeMode;
         state.teamMode = lobbyConfig.teamMode;
-        state.cutLockedToken = null;
+        state.cutLockedTokens = [];
         state.theme = lobbyConfig.theme;
         document.body.classList.toggle('theme-rickshaw', state.theme === 'rickshaw');
         rickshawCacheKey = '';
@@ -1981,11 +1981,10 @@
             moves.push(...computeMovesForOwner(mate, dice, occ));
           }
         }
-        // Cut-Piece Cooldown Rule: the piece that just made a cut cannot move on the very next roll
+        // Cut-Piece Cooldown Rule: any piece that made a cut this hand cannot move again for the rest of the hand
         // (unless all other pieces have already finished the journey!)
-        if (state.cutLockedToken) {
-          const lock = state.cutLockedToken;
-          return moves.filter((m) => !(m.ownerSeatId === lock.seatId && m.tokenIds.some((tid) => lock.tokenIds.includes(tid))));
+        if (state.cutLockedTokens.length > 0) {
+          return moves.filter((m) => !state.cutLockedTokens.some((lock) => m.ownerSeatId === lock.seatId && m.tokenIds.some((tid) => lock.tokenIds.includes(tid))));
         }
         return moves;
       }
@@ -2121,8 +2120,7 @@
         state.legalMoves = moves;
 
         if (moves.length === 0) {
-          const wasCutLocked = Boolean(state.cutLockedToken);
-          state.cutLockedToken = null;
+          const wasCutLocked = state.cutLockedTokens.length > 0;
           if (val === 6) state.bonusRolls += 1;
           if (state.bonusRolls > 0 && !player.finished) {
             state.bonusRolls -= 1;
@@ -2378,7 +2376,6 @@
         const owner = state.players.find((p) => p.seatId === move.ownerSeatId) || actingPlayer;
         state.phase = 'ANIMATING';
         state.legalMoves = [];
-        state.cutLockedToken = null;
         state.pendingChoiceMoves = null;
         joraChoiceBar.classList.add('hidden');
 
@@ -2597,9 +2594,9 @@
                 otherUnfinished += mate.tokens.filter((t) => t.pos !== 56 && !(mate.seatId === owner.seatId && move.tokenIds.includes(t.id))).length;
               }
             }
-            state.cutLockedToken = otherUnfinished > 0
-              ? { seatId: owner.seatId, tokenIds: [...move.tokenIds] }
-              : null;
+            if (otherUnfinished > 0) {
+              state.cutLockedTokens.push({ seatId: owner.seatId, tokenIds: [...move.tokenIds] });
+            }
             sound.playMegaStrike(capturedCount >= 2);
             vfx.triggerFlash('#ffffff', 0.55);
             vfx.spawnShockwave(landXY[0], landXY[1], '#ef4444', 2.6);
@@ -2693,7 +2690,7 @@
         }
         state.phase = 'WAIT_ROLL';
         state.bonusRolls = 0;
-        state.cutLockedToken = null;
+        state.cutLockedTokens = [];
         state.legalMoves = [];
         state.pendingChoiceMoves = null;
         joraChoiceBar.classList.add('hidden');
@@ -3550,10 +3547,8 @@
             const isPartnerToken = Boolean(state.teamMode && currPlayer && u.player.seatId !== currPlayer.seatId);
             const breathe = isMovable ? (1 + 0.09 * (0.5 + 0.5 * Math.sin(state.pulseTime * 1.35))) : 1;
             const gentleFloat = isMovable ? (0.045 * cell * (0.5 + 0.5 * Math.sin(state.pulseTime * 1.35))) : 0;
-            const isCutLocked = Boolean(
-              state.cutLockedToken &&
-              u.player.seatId === state.cutLockedToken.seatId &&
-              u.tokens.some((it) => state.cutLockedToken.tokenIds.includes(it.token.id))
+            const isCutLocked = state.cutLockedTokens.some(
+              (lock) => u.player.seatId === lock.seatId && u.tokens.some((it) => lock.tokenIds.includes(it.token.id))
             );
             drawTokenPiece(u.gx * cell + ox, u.gy * cell + oy - gentleFloat, cell * 0.37 * (n > 1 ? 0.82 : 1) * breathe, u.player.def, u.isJora, isMovable, isPartnerToken, isCutLocked);
           });
