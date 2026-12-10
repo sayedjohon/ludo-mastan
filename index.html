@@ -844,8 +844,10 @@
       const EVENT_VOICES = {
         six: './assets/audio/events/voice_six.mp3',
         paka: './assets/audio/events/voice_paka.mp3',
-        jora: './assets/audio/events/evt_jora.mp3',
-        win: './assets/audio/events/evt_win.mp3',
+        jora: ['./assets/audio/events/evt_jora.mp3', './assets/audio/events/voice_jora.mp3'],
+        win: ['./assets/audio/events/evt_win.mp3', './assets/audio/events/voice_win.mp3'],
+        cut: './assets/audio/events/voice_cut.mp3',
+        got_cut: './assets/audio/events/voice_got_cut.mp3',
         m_first_six: './assets/audio/events/m_first_six.mp3',
         f_first_six: './assets/audio/events/f_first_six.mp3',
         m_double_six: './assets/audio/events/m_double_six.mp3',
@@ -902,35 +904,55 @@
           sfxProfile: { pitchMult: 0.78, timbre: 'triangle', bassBoost: 1.4 },
           voices: {
             cut: [
+              './assets/audio/male/m_mastan_cut.mp3',
+              './assets/audio/male/m_mastan_cut2.mp3',
+              './assets/audio/male/m_mastan_cut_v2.mp3',
+              './assets/audio/male/m_mastan_cut_v3.mp3',
               './assets/audio/male/mastan_cut_1.mp3',
               './assets/audio/male/mastan_cut_2.mp3',
-              './assets/audio/male/mastan_cut_3.mp3',
-              './assets/audio/male/m_mastan_cut2.mp3'
+              './assets/audio/male/mastan_cut_3.mp3'
             ],
             hurt: [
+              './assets/audio/male/m_mastan_hurt.mp3',
+              './assets/audio/male/m_mastan_hurt2.mp3',
+              './assets/audio/male/m_mastan_hurt_v2.mp3',
+              './assets/audio/male/m_mastan_hurt_v3.mp3',
               './assets/audio/male/mastan_hurt_1.mp3',
               './assets/audio/male/mastan_hurt_2.mp3',
               './assets/audio/male/mastan_hurt_3.mp3'
             ],
             cry: [
+              './assets/audio/male/m_mastan_cry.mp3',
+              './assets/audio/male/m_mastan_cry_v2.mp3',
+              './assets/audio/male/m_mastan_cry_v3.mp3',
               './assets/audio/male/mastan_cry_1.mp3',
               './assets/audio/male/mastan_cry_2.mp3'
             ],
             laugh: [
+              './assets/audio/male/m_mastan_laugh.mp3',
+              './assets/audio/male/m_mastan_laugh_v2.mp3',
+              './assets/audio/male/m_mastan_laugh_v3.mp3',
               './assets/audio/male/mastan_laugh_1.mp3',
               './assets/audio/male/mastan_laugh_2.mp3'
             ],
             warn: [
+              './assets/audio/male/m_mastan_warn.mp3',
+              './assets/audio/male/m_mastan_warn_v2.mp3',
               './assets/audio/male/mastan_warn_1.mp3'
             ],
             six: [
+              './assets/audio/male/m_mastan_six.mp3',
+              './assets/audio/male/m_mastan_six2.mp3',
+              './assets/audio/male/m_mastan_six3.mp3',
+              './assets/audio/male/m_mastan_six_v2.mp3',
+              './assets/audio/male/m_mastan_six_v3.mp3',
               './assets/audio/male/mastan_six_1.mp3',
               './assets/audio/male/mastan_six_2.mp3',
-              './assets/audio/male/mastan_six_3.mp3',
-              './assets/audio/male/m_mastan_six2.mp3',
-              './assets/audio/male/m_mastan_six3.mp3'
+              './assets/audio/male/mastan_six_3.mp3'
             ],
             win: [
+              './assets/audio/male/m_mastan_win.mp3',
+              './assets/audio/male/m_mastan_win_v2.mp3',
               './assets/audio/male/mastan_win_1.mp3'
             ]
           },
@@ -952,35 +974,55 @@
           sfxProfile: { pitchMult: 0.68, timbre: 'sawtooth', bassBoost: 1.5 },
           voices: {
             cut: [
+              './assets/audio/male/m_sultan_cut.mp3',
+              './assets/audio/male/m_sultan_cut2.mp3',
+              './assets/audio/male/m_sultan_cut_v2.mp3',
+              './assets/audio/male/m_sultan_cut_v3.mp3',
               './assets/audio/male/sultan_cut_1.mp3',
               './assets/audio/male/sultan_cut_2.mp3',
-              './assets/audio/male/sultan_cut_3.mp3',
-              './assets/audio/male/m_sultan_cut2.mp3'
+              './assets/audio/male/sultan_cut_3.mp3'
             ],
             hurt: [
+              './assets/audio/male/m_sultan_hurt.mp3',
+              './assets/audio/male/m_sultan_hurt2.mp3',
+              './assets/audio/male/m_sultan_hurt_v2.mp3',
+              './assets/audio/male/m_sultan_hurt_v3.mp3',
               './assets/audio/male/sultan_hurt_1.mp3',
               './assets/audio/male/sultan_hurt_2.mp3',
               './assets/audio/male/sultan_hurt_3.mp3'
             ],
             cry: [
+              './assets/audio/male/m_sultan_cry.mp3',
+              './assets/audio/male/m_sultan_cry_v2.mp3',
+              './assets/audio/male/m_sultan_cry_v3.mp3',
               './assets/audio/male/sultan_cry_1.mp3',
               './assets/audio/male/sultan_cry_2.mp3'
             ],
             laugh: [
+              './assets/audio/male/m_sultan_laugh.mp3',
+              './assets/audio/male/m_sultan_laugh_v2.mp3',
+              './assets/audio/male/m_sultan_laugh_v3.mp3',
               './assets/audio/male/sultan_laugh_1.mp3',
               './assets/audio/male/sultan_laugh_2.mp3'
             ],
             warn: [
+              './assets/audio/male/m_sultan_warn.mp3',
+              './assets/audio/male/m_sultan_warn_v2.mp3',
               './assets/audio/male/sultan_warn_1.mp3'
             ],
             six: [
+              './assets/audio/male/m_sultan_six.mp3',
+              './assets/audio/male/m_sultan_six2.mp3',
+              './assets/audio/male/m_sultan_six3.mp3',
+              './assets/audio/male/m_sultan_six_v2.mp3',
+              './assets/audio/male/m_sultan_six_v3.mp3',
               './assets/audio/male/sultan_six_1.mp3',
               './assets/audio/male/sultan_six_2.mp3',
-              './assets/audio/male/sultan_six_3.mp3',
-              './assets/audio/male/m_sultan_six2.mp3',
-              './assets/audio/male/m_sultan_six3.mp3'
+              './assets/audio/male/sultan_six_3.mp3'
             ],
             win: [
+              './assets/audio/male/m_sultan_win.mp3',
+              './assets/audio/male/m_sultan_win_v2.mp3',
               './assets/audio/male/sultan_win_1.mp3'
             ]
           },
@@ -1005,33 +1047,53 @@
               './assets/audio/male/kabila_cut_1.mp3',
               './assets/audio/male/kabila_cut_2.mp3',
               './assets/audio/male/kabila_cut_3.mp3',
-              './assets/audio/male/m_kabila_cut2.mp3'
+              './assets/audio/male/m_kabila_cut.mp3',
+              './assets/audio/male/m_kabila_cut2.mp3',
+              './assets/audio/male/m_kabila_cut_v2.mp3',
+              './assets/audio/male/m_kabila_cut_v3.mp3'
             ],
             hurt: [
               './assets/audio/male/kabila_hurt_1.mp3',
               './assets/audio/male/kabila_hurt_2.mp3',
-              './assets/audio/male/kabila_hurt_3.mp3'
+              './assets/audio/male/kabila_hurt_3.mp3',
+              './assets/audio/male/m_kabila_hurt.mp3',
+              './assets/audio/male/m_kabila_hurt2.mp3',
+              './assets/audio/male/m_kabila_hurt_v2.mp3',
+              './assets/audio/male/m_kabila_hurt_v3.mp3'
             ],
             cry: [
               './assets/audio/male/kabila_cry_1.mp3',
-              './assets/audio/male/kabila_cry_2.mp3'
+              './assets/audio/male/kabila_cry_2.mp3',
+              './assets/audio/male/m_kabila_cry.mp3',
+              './assets/audio/male/m_kabila_cry_v2.mp3',
+              './assets/audio/male/m_kabila_cry_v3.mp3'
             ],
             laugh: [
               './assets/audio/male/kabila_laugh_1.mp3',
-              './assets/audio/male/kabila_laugh_2.mp3'
+              './assets/audio/male/kabila_laugh_2.mp3',
+              './assets/audio/male/m_kabila_laugh.mp3',
+              './assets/audio/male/m_kabila_laugh_v2.mp3',
+              './assets/audio/male/m_kabila_laugh_v3.mp3'
             ],
             warn: [
-              './assets/audio/male/kabila_warn_1.mp3'
+              './assets/audio/male/kabila_warn_1.mp3',
+              './assets/audio/male/m_kabila_warn.mp3',
+              './assets/audio/male/m_kabila_warn_v2.mp3'
             ],
             six: [
               './assets/audio/male/kabila_six_1.mp3',
               './assets/audio/male/kabila_six_2.mp3',
               './assets/audio/male/kabila_six_3.mp3',
+              './assets/audio/male/m_kabila_six.mp3',
               './assets/audio/male/m_kabila_six2.mp3',
-              './assets/audio/male/m_kabila_six3.mp3'
+              './assets/audio/male/m_kabila_six3.mp3',
+              './assets/audio/male/m_kabila_six_v2.mp3',
+              './assets/audio/male/m_kabila_six_v3.mp3'
             ],
             win: [
-              './assets/audio/male/kabila_win_1.mp3'
+              './assets/audio/male/kabila_win_1.mp3',
+              './assets/audio/male/m_kabila_win.mp3',
+              './assets/audio/male/m_kabila_win_v2.mp3'
             ]
           },
           lines: {
@@ -1055,33 +1117,53 @@
               './assets/audio/male/hero_cut_1.mp3',
               './assets/audio/male/hero_cut_2.mp3',
               './assets/audio/male/hero_cut_3.mp3',
-              './assets/audio/male/m_hero_cut2.mp3'
+              './assets/audio/male/m_hero_cut.mp3',
+              './assets/audio/male/m_hero_cut2.mp3',
+              './assets/audio/male/m_hero_cut_v2.mp3',
+              './assets/audio/male/m_hero_cut_v3.mp3'
             ],
             hurt: [
               './assets/audio/male/hero_hurt_1.mp3',
               './assets/audio/male/hero_hurt_2.mp3',
-              './assets/audio/male/hero_hurt_3.mp3'
+              './assets/audio/male/hero_hurt_3.mp3',
+              './assets/audio/male/m_hero_hurt.mp3',
+              './assets/audio/male/m_hero_hurt2.mp3',
+              './assets/audio/male/m_hero_hurt_v2.mp3',
+              './assets/audio/male/m_hero_hurt_v3.mp3'
             ],
             cry: [
               './assets/audio/male/hero_cry_1.mp3',
-              './assets/audio/male/hero_cry_2.mp3'
+              './assets/audio/male/hero_cry_2.mp3',
+              './assets/audio/male/m_hero_cry.mp3',
+              './assets/audio/male/m_hero_cry_v2.mp3',
+              './assets/audio/male/m_hero_cry_v3.mp3'
             ],
             laugh: [
               './assets/audio/male/hero_laugh_1.mp3',
-              './assets/audio/male/hero_laugh_2.mp3'
+              './assets/audio/male/hero_laugh_2.mp3',
+              './assets/audio/male/m_hero_laugh.mp3',
+              './assets/audio/male/m_hero_laugh_v2.mp3',
+              './assets/audio/male/m_hero_laugh_v3.mp3'
             ],
             warn: [
-              './assets/audio/male/hero_warn_1.mp3'
+              './assets/audio/male/hero_warn_1.mp3',
+              './assets/audio/male/m_hero_warn.mp3',
+              './assets/audio/male/m_hero_warn_v2.mp3'
             ],
             six: [
               './assets/audio/male/hero_six_1.mp3',
               './assets/audio/male/hero_six_2.mp3',
               './assets/audio/male/hero_six_3.mp3',
+              './assets/audio/male/m_hero_six.mp3',
               './assets/audio/male/m_hero_six2.mp3',
-              './assets/audio/male/m_hero_six3.mp3'
+              './assets/audio/male/m_hero_six3.mp3',
+              './assets/audio/male/m_hero_six_v2.mp3',
+              './assets/audio/male/m_hero_six_v3.mp3'
             ],
             win: [
-              './assets/audio/male/hero_win_1.mp3'
+              './assets/audio/male/hero_win_1.mp3',
+              './assets/audio/male/m_hero_win.mp3',
+              './assets/audio/male/m_hero_win_v2.mp3'
             ]
           },
           lines: {
@@ -1102,35 +1184,55 @@
           sfxProfile: { pitchMult: 1.48, timbre: 'sine', bassBoost: 0.7 },
           voices: {
             cut: [
+              './assets/audio/female/f_shabnur_cut.mp3',
+              './assets/audio/female/f_shabnur_cut2.mp3',
+              './assets/audio/female/f_shabnur_cut_v2.mp3',
+              './assets/audio/female/f_shabnur_cut_v3.mp3',
               './assets/audio/female/shabnur_cut_1.mp3',
               './assets/audio/female/shabnur_cut_2.mp3',
-              './assets/audio/female/shabnur_cut_3.mp3',
-              './assets/audio/female/f_shabnur_cut2.mp3'
+              './assets/audio/female/shabnur_cut_3.mp3'
             ],
             hurt: [
+              './assets/audio/female/f_shabnur_hurt.mp3',
+              './assets/audio/female/f_shabnur_hurt2.mp3',
+              './assets/audio/female/f_shabnur_hurt_v2.mp3',
+              './assets/audio/female/f_shabnur_hurt_v3.mp3',
               './assets/audio/female/shabnur_hurt_1.mp3',
               './assets/audio/female/shabnur_hurt_2.mp3',
               './assets/audio/female/shabnur_hurt_3.mp3'
             ],
             cry: [
+              './assets/audio/female/f_shabnur_cry.mp3',
+              './assets/audio/female/f_shabnur_cry_v2.mp3',
+              './assets/audio/female/f_shabnur_cry_v3.mp3',
               './assets/audio/female/shabnur_cry_1.mp3',
               './assets/audio/female/shabnur_cry_2.mp3'
             ],
             laugh: [
+              './assets/audio/female/f_shabnur_laugh.mp3',
+              './assets/audio/female/f_shabnur_laugh_v2.mp3',
+              './assets/audio/female/f_shabnur_laugh_v3.mp3',
               './assets/audio/female/shabnur_laugh_1.mp3',
               './assets/audio/female/shabnur_laugh_2.mp3'
             ],
             warn: [
+              './assets/audio/female/f_shabnur_warn.mp3',
+              './assets/audio/female/f_shabnur_warn_v2.mp3',
               './assets/audio/female/shabnur_warn_1.mp3'
             ],
             six: [
+              './assets/audio/female/f_shabnur_six.mp3',
+              './assets/audio/female/f_shabnur_six2.mp3',
+              './assets/audio/female/f_shabnur_six3.mp3',
+              './assets/audio/female/f_shabnur_six_v2.mp3',
+              './assets/audio/female/f_shabnur_six_v3.mp3',
               './assets/audio/female/shabnur_six_1.mp3',
               './assets/audio/female/shabnur_six_2.mp3',
-              './assets/audio/female/shabnur_six_3.mp3',
-              './assets/audio/female/f_shabnur_six2.mp3',
-              './assets/audio/female/f_shabnur_six3.mp3'
+              './assets/audio/female/shabnur_six_3.mp3'
             ],
             win: [
+              './assets/audio/female/f_shabnur_win.mp3',
+              './assets/audio/female/f_shabnur_win_v2.mp3',
               './assets/audio/female/shabnur_win_1.mp3'
             ]
           },
@@ -1152,35 +1254,55 @@
           sfxProfile: { pitchMult: 1.18, timbre: 'triangle', bassBoost: 0.85 },
           voices: {
             cut: [
+              './assets/audio/female/f_momtaz_cut.mp3',
+              './assets/audio/female/f_momtaz_cut2.mp3',
+              './assets/audio/female/f_momtaz_cut_v2.mp3',
+              './assets/audio/female/f_momtaz_cut_v3.mp3',
               './assets/audio/female/momtaz_cut_1.mp3',
               './assets/audio/female/momtaz_cut_2.mp3',
-              './assets/audio/female/momtaz_cut_3.mp3',
-              './assets/audio/female/f_momtaz_cut2.mp3'
+              './assets/audio/female/momtaz_cut_3.mp3'
             ],
             hurt: [
+              './assets/audio/female/f_momtaz_hurt.mp3',
+              './assets/audio/female/f_momtaz_hurt2.mp3',
+              './assets/audio/female/f_momtaz_hurt_v2.mp3',
+              './assets/audio/female/f_momtaz_hurt_v3.mp3',
               './assets/audio/female/momtaz_hurt_1.mp3',
               './assets/audio/female/momtaz_hurt_2.mp3',
               './assets/audio/female/momtaz_hurt_3.mp3'
             ],
             cry: [
+              './assets/audio/female/f_momtaz_cry.mp3',
+              './assets/audio/female/f_momtaz_cry_v2.mp3',
+              './assets/audio/female/f_momtaz_cry_v3.mp3',
               './assets/audio/female/momtaz_cry_1.mp3',
               './assets/audio/female/momtaz_cry_2.mp3'
             ],
             laugh: [
+              './assets/audio/female/f_momtaz_laugh.mp3',
+              './assets/audio/female/f_momtaz_laugh_v2.mp3',
+              './assets/audio/female/f_momtaz_laugh_v3.mp3',
               './assets/audio/female/momtaz_laugh_1.mp3',
               './assets/audio/female/momtaz_laugh_2.mp3'
             ],
             warn: [
+              './assets/audio/female/f_momtaz_warn.mp3',
+              './assets/audio/female/f_momtaz_warn_v2.mp3',
               './assets/audio/female/momtaz_warn_1.mp3'
             ],
             six: [
+              './assets/audio/female/f_momtaz_six.mp3',
+              './assets/audio/female/f_momtaz_six2.mp3',
+              './assets/audio/female/f_momtaz_six3.mp3',
+              './assets/audio/female/f_momtaz_six_v2.mp3',
+              './assets/audio/female/f_momtaz_six_v3.mp3',
               './assets/audio/female/momtaz_six_1.mp3',
               './assets/audio/female/momtaz_six_2.mp3',
-              './assets/audio/female/momtaz_six_3.mp3',
-              './assets/audio/female/f_momtaz_six2.mp3',
-              './assets/audio/female/f_momtaz_six3.mp3'
+              './assets/audio/female/momtaz_six_3.mp3'
             ],
             win: [
+              './assets/audio/female/f_momtaz_win.mp3',
+              './assets/audio/female/f_momtaz_win_v2.mp3',
               './assets/audio/female/momtaz_win_1.mp3'
             ]
           },
@@ -1202,35 +1324,55 @@
           sfxProfile: { pitchMult: 1.62, timbre: 'sine', bassBoost: 0.65 },
           voices: {
             cut: [
+              './assets/audio/female/f_purnima_cut.mp3',
+              './assets/audio/female/f_purnima_cut2.mp3',
+              './assets/audio/female/f_purnima_cut_v2.mp3',
+              './assets/audio/female/f_purnima_cut_v3.mp3',
               './assets/audio/female/purnima_cut_1.mp3',
               './assets/audio/female/purnima_cut_2.mp3',
-              './assets/audio/female/purnima_cut_3.mp3',
-              './assets/audio/female/f_purnima_cut2.mp3'
+              './assets/audio/female/purnima_cut_3.mp3'
             ],
             hurt: [
+              './assets/audio/female/f_purnima_hurt.mp3',
+              './assets/audio/female/f_purnima_hurt2.mp3',
+              './assets/audio/female/f_purnima_hurt_v2.mp3',
+              './assets/audio/female/f_purnima_hurt_v3.mp3',
               './assets/audio/female/purnima_hurt_1.mp3',
               './assets/audio/female/purnima_hurt_2.mp3',
               './assets/audio/female/purnima_hurt_3.mp3'
             ],
             cry: [
+              './assets/audio/female/f_purnima_cry.mp3',
+              './assets/audio/female/f_purnima_cry_v2.mp3',
+              './assets/audio/female/f_purnima_cry_v3.mp3',
               './assets/audio/female/purnima_cry_1.mp3',
               './assets/audio/female/purnima_cry_2.mp3'
             ],
             laugh: [
+              './assets/audio/female/f_purnima_laugh.mp3',
+              './assets/audio/female/f_purnima_laugh_v2.mp3',
+              './assets/audio/female/f_purnima_laugh_v3.mp3',
               './assets/audio/female/purnima_laugh_1.mp3',
               './assets/audio/female/purnima_laugh_2.mp3'
             ],
             warn: [
+              './assets/audio/female/f_purnima_warn.mp3',
+              './assets/audio/female/f_purnima_warn_v2.mp3',
               './assets/audio/female/purnima_warn_1.mp3'
             ],
             six: [
+              './assets/audio/female/f_purnima_six.mp3',
+              './assets/audio/female/f_purnima_six2.mp3',
+              './assets/audio/female/f_purnima_six3.mp3',
+              './assets/audio/female/f_purnima_six_v2.mp3',
+              './assets/audio/female/f_purnima_six_v3.mp3',
               './assets/audio/female/purnima_six_1.mp3',
               './assets/audio/female/purnima_six_2.mp3',
-              './assets/audio/female/purnima_six_3.mp3',
-              './assets/audio/female/f_purnima_six2.mp3',
-              './assets/audio/female/f_purnima_six3.mp3'
+              './assets/audio/female/purnima_six_3.mp3'
             ],
             win: [
+              './assets/audio/female/f_purnima_win.mp3',
+              './assets/audio/female/f_purnima_win_v2.mp3',
               './assets/audio/female/purnima_win_1.mp3'
             ]
           },
@@ -1252,35 +1394,55 @@
           sfxProfile: { pitchMult: 1.35, timbre: 'triangle', bassBoost: 0.9 },
           voices: {
             cut: [
+              './assets/audio/female/f_moushumi_cut.mp3',
+              './assets/audio/female/f_moushumi_cut2.mp3',
+              './assets/audio/female/f_moushumi_cut_v2.mp3',
+              './assets/audio/female/f_moushumi_cut_v3.mp3',
               './assets/audio/female/moushumi_cut_1.mp3',
               './assets/audio/female/moushumi_cut_2.mp3',
-              './assets/audio/female/moushumi_cut_3.mp3',
-              './assets/audio/female/f_moushumi_cut2.mp3'
+              './assets/audio/female/moushumi_cut_3.mp3'
             ],
             hurt: [
+              './assets/audio/female/f_moushumi_hurt.mp3',
+              './assets/audio/female/f_moushumi_hurt2.mp3',
+              './assets/audio/female/f_moushumi_hurt_v2.mp3',
+              './assets/audio/female/f_moushumi_hurt_v3.mp3',
               './assets/audio/female/moushumi_hurt_1.mp3',
               './assets/audio/female/moushumi_hurt_2.mp3',
               './assets/audio/female/moushumi_hurt_3.mp3'
             ],
             cry: [
+              './assets/audio/female/f_moushumi_cry.mp3',
+              './assets/audio/female/f_moushumi_cry_v2.mp3',
+              './assets/audio/female/f_moushumi_cry_v3.mp3',
               './assets/audio/female/moushumi_cry_1.mp3',
               './assets/audio/female/moushumi_cry_2.mp3'
             ],
             laugh: [
+              './assets/audio/female/f_moushumi_laugh.mp3',
+              './assets/audio/female/f_moushumi_laugh_v2.mp3',
+              './assets/audio/female/f_moushumi_laugh_v3.mp3',
               './assets/audio/female/moushumi_laugh_1.mp3',
               './assets/audio/female/moushumi_laugh_2.mp3'
             ],
             warn: [
+              './assets/audio/female/f_moushumi_warn.mp3',
+              './assets/audio/female/f_moushumi_warn_v2.mp3',
               './assets/audio/female/moushumi_warn_1.mp3'
             ],
             six: [
+              './assets/audio/female/f_moushumi_six.mp3',
+              './assets/audio/female/f_moushumi_six2.mp3',
+              './assets/audio/female/f_moushumi_six3.mp3',
+              './assets/audio/female/f_moushumi_six_v2.mp3',
+              './assets/audio/female/f_moushumi_six_v3.mp3',
               './assets/audio/female/moushumi_six_1.mp3',
               './assets/audio/female/moushumi_six_2.mp3',
-              './assets/audio/female/moushumi_six_3.mp3',
-              './assets/audio/female/f_moushumi_six2.mp3',
-              './assets/audio/female/f_moushumi_six3.mp3'
+              './assets/audio/female/moushumi_six_3.mp3'
             ],
             win: [
+              './assets/audio/female/f_moushumi_win.mp3',
+              './assets/audio/female/f_moushumi_win_v2.mp3',
               './assets/audio/female/moushumi_win_1.mp3'
             ]
           },
@@ -1333,7 +1495,7 @@
         if (priority !== 'high') {
           if (sound.voiceQueue && (sound.voiceQueue.isPlaying() || sound.voiceQueue.getQueueLength() > 0)) return;
           const now = performance.now();
-          if (now - lastNormalVoiceTs < 3500) return;
+          if (now - lastNormalVoiceTs < 1200) return;
           lastNormalVoiceTs = now;
         } else {
           // High-priority moments (KO, Paka, Victory, Emotes) clear stale chatter immediately
@@ -1940,11 +2102,14 @@
           vfx.spawnStarBurst(player.def.yardBox.x + 3, player.def.yardBox.y + 3, '#fde047', 16);
           vfx.spawnShockwave(player.def.yardBox.x + 3, player.def.yardBox.y + 3, '#fde047', 2.4);
           showDrama(player, pickRandom(player.char.lines.six));
-          // Play character's own varied Six voiceover ~42% of the time (otherwise crisp varied SFX fanfare only!)
-          if (Math.random() < (state.sixStreak === 2 ? 0.65 : 0.42)) {
-            const pool = state.sixStreak === 2 ? player.char.voices.laugh : player.char.voices.six;
-            playVoiceSafe(pool, { priority: 'normal' });
-          }
+          // Always play varied character or event Six voiceover without random skipping
+          const evtSix = state.sixStreak === 2
+            ? (player.char.gender === 'female' ? EVENT_VOICES.f_double_six : EVENT_VOICES.m_double_six)
+            : (player.char.gender === 'female' ? EVENT_VOICES.f_first_six : EVENT_VOICES.m_first_six);
+          const pool = state.sixStreak === 2
+            ? [...player.char.voices.laugh, evtSix]
+            : [...player.char.voices.six, evtSix, EVENT_VOICES.six];
+          playVoiceSafe(pool, { priority: 'normal' });
         } else {
           player.drySixCount++;
           state.sixStreak = 0;
@@ -2474,7 +2639,7 @@
           owner.finished = true;
           state.finishOrder.push(owner);
           sound.playVictoryFanfare();
-          playVoiceSafe(owner.char.voices.win, { priority: 'high' });
+          playVoiceSafe([...owner.char.voices.win, ...EVENT_VOICES.win], { priority: 'high' });
           showDrama(owner, pickRandom(owner.char.lines.win));
           if (typeof confetti === 'function') {
             confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
