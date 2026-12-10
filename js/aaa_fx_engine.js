@@ -76,9 +76,9 @@
      */
     constructor(options) {
       var opts = options || {};
-      this.safetyTimeoutMs = typeof opts.safetyTimeoutMs === 'number' ? opts.safetyTimeoutMs : 6000;
-      this.defaultGapMs = typeof opts.defaultGapMs === 'number' ? opts.defaultGapMs : 120;
-      this.highPriorityGapMs = typeof opts.highPriorityGapMs === 'number' ? opts.highPriorityGapMs : 180;
+      this.safetyTimeoutMs = typeof opts.safetyTimeoutMs === 'number' ? opts.safetyTimeoutMs : 9500;
+      this.defaultGapMs = typeof opts.defaultGapMs === 'number' ? opts.defaultGapMs : 90;
+      this.highPriorityGapMs = typeof opts.highPriorityGapMs === 'number' ? opts.highPriorityGapMs : 130;
       this.volume = typeof opts.volume === 'number' ? clamp(opts.volume, 0, 1) : 1.0;
       this.muted = false;
 
@@ -88,6 +88,12 @@
       this._queue = [];
       this._current = null;
       this._audioEl = null;
+      this._sharedAudio = (typeof Audio !== 'undefined') ? new Audio() : null;
+      if (this._sharedAudio) {
+        this._sharedAudio.preload = 'auto';
+        this._sharedAudio.playsInline = true;
+      }
+      this._unlocked = false;
       this._safetyTimer = null;
       this._gapTimer = null;
       this._isPlaying = false;
@@ -201,6 +207,26 @@
       }
     }
 
+    unlock() {
+      if (this._unlocked || !this._sharedAudio || this._isPlaying) return;
+      this._unlocked = true;
+      try {
+        var a = this._sharedAudio;
+        var prevVol = a.volume;
+        a.volume = 0;
+        // Tiny 1-sample silent WAV to permanently unlock HTML5 Audio on iOS/Android/file://
+        a.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+        var p = a.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            try { a.pause(); a.volume = prevVol; } catch (_) {}
+          }).catch(function () {
+            try { a.volume = prevVol; } catch (_) {}
+          });
+        }
+      } catch (_) {}
+    }
+
     isPlaying() {
       return this._isPlaying;
     }
@@ -254,8 +280,7 @@
           audio.onerror = null;
           audio.onabort = null;
           audio.pause();
-          audio.removeAttribute('src');
-          if (typeof audio.load === 'function') audio.load();
+          try { audio.currentTime = 0; } catch (_) {}
         } catch (_) {
           // Ignore media element cleanup errors
         }
@@ -299,7 +324,11 @@
       this._current = item;
       this._isPlaying = true;
 
-      var audio = new Audio();
+      var audio = this._sharedAudio || new Audio();
+      audio.onended = null;
+      audio.onerror = null;
+      audio.onabort = null;
+      try { audio.pause(); } catch (_) {}
       audio.preload = 'auto';
       audio.src = item.src;
       audio.volume = this.muted ? 0 : clamp(this.volume * item.volume, 0, 1);
@@ -391,7 +420,7 @@
 
       var self = this;
       this.voiceQueue = new VoiceQueue({
-        safetyTimeoutMs: opts.voiceSafetyTimeoutMs || 6000,
+        safetyTimeoutMs: opts.voiceSafetyTimeoutMs || 9500,
         volume: this.voiceVolume,
         onDuckStart: function () { self._applyDucking(true); },
         onDuckEnd: function () { self._applyDucking(false); }
@@ -404,6 +433,7 @@
      * @returns {AudioContext|null}
      */
     unlock() {
+      if (this.voiceQueue && typeof this.voiceQueue.unlock === 'function') this.voiceQueue.unlock();
       var ctx = this._ensureContext();
       if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function') {
         try {

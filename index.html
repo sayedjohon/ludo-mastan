@@ -1490,12 +1490,13 @@
       function playVoiceSafe(src, opts = {}) {
         const clip = pickVoiceClip(src);
         if (!voiceEnabled || muted || !clip) return;
+        if (sound && typeof sound.unlock === 'function') sound.unlock();
         const priority = opts.priority || 'normal';
-        // ZERO-LAG POLICY: Normal voiceovers NEVER queue behind an active clip (skip if busy or within 1.4s cooldown)
+        // ZERO-LAG POLICY: Normal voiceovers NEVER queue behind an active clip (skip if busy or within 850ms cooldown)
         if (priority !== 'high') {
           if (sound.voiceQueue && (sound.voiceQueue.isPlaying() || sound.voiceQueue.getQueueLength() > 0)) return;
           const now = performance.now();
-          if (now - lastNormalVoiceTs < 1200) return;
+          if (now - lastNormalVoiceTs < 850) return;
           lastNormalVoiceTs = now;
         } else {
           // High-priority moments (KO, Paka, Victory, Emotes) clear stale chatter immediately
