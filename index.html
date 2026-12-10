@@ -3949,6 +3949,7 @@
         lobbyConfig.seats.forEach((st, idx) => { st.charId = pool[idx % pool.length].id; });
       }
       window.addEventListener('load', () => { randomizeLobbyCharacters(); renderLobbySeats(); });
+      document.addEventListener('pointerdown', () => { if (sound && typeof sound.unlock === 'function') sound.unlock(); }, { once: true, passive: true });
     })();
   </script>
   <script>

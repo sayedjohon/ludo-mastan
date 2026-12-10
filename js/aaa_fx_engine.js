@@ -210,6 +210,7 @@
     unlock() {
       if (this._unlocked || !this._sharedAudio || this._isPlaying) return;
       this._unlocked = true;
+      var self = this;
       try {
         var a = this._sharedAudio;
         var prevVol = a.volume;
@@ -219,7 +220,13 @@
         var p = a.play();
         if (p && typeof p.then === 'function') {
           p.then(function () {
-            try { a.pause(); a.volume = prevVol; } catch (_) {}
+            try {
+              // Never pause if a real voiceover started playing on _sharedAudio!
+              if (!self._isPlaying && a.src && a.src.indexOf('data:audio/wav') === 0) {
+                a.pause();
+              }
+              a.volume = prevVol;
+            } catch (_) {}
           }).catch(function () {
             try { a.volume = prevVol; } catch (_) {}
           });

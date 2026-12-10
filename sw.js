@@ -1,5 +1,5 @@
 /* Ludo Mastan Offline & Asset Cache Service Worker */
-const CACHE_NAME = 'ludo-mastan-v2';
+const CACHE_NAME = 'ludo-mastan-v3';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -387,16 +387,19 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Navigation (HTML): Stale-While-Revalidate for instant start + offline support
+  // Navigation (HTML): Network-First when online so updates appear immediately, Cache fallback when offline
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) {
+          cache.put('/index.html', res.clone());
+          return res;
+        }
+      } catch (_) {}
       const cached = await cache.match('/index.html') || await cache.match('/');
-      const networkPromise = fetch(req).then((res) => {
-        if (res && res.ok) cache.put('/index.html', res.clone());
-        return res;
-      }).catch(() => null);
-      return cached || (await networkPromise) || Response.error();
+      return cached || Response.error();
     })());
     return;
   }
