@@ -1,0 +1,3787 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>লুডু মাস্তান — আসল বাংলা লুডু</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='7' width='56' height='54' rx='12' fill='%2378350f'/%3E%3Crect x='4' y='3' width='56' height='54' rx='12' fill='%23fef3c7' stroke='%23f59e0b' stroke-width='3'/%3E%3Crect x='9' y='8' width='20' height='20' rx='4' fill='%2316a34a'/%3E%3Crect x='35' y='8' width='20' height='20' rx='4' fill='%23eab308'/%3E%3Crect x='9' y='32' width='20' height='20' rx='4' fill='%23dc2626'/%3E%3Crect x='35' y='32' width='20' height='20' rx='4' fill='%232563eb'/%3E%3Cpolygon points='29,28 35,28 32,30' fill='%23eab308'/%3E%3Cpolygon points='29,32 35,32 32,30' fill='%23dc2626'/%3E%3Crect x='23' y='21' width='18' height='18' rx='4' fill='%23fffef9' stroke='%2378350f' stroke-width='2'/%3E%3Ccircle cx='28' cy='26' r='1.8' fill='%23dc2626'/%3E%3Ccircle cx='36' cy='26' r='1.8' fill='%23dc2626'/%3E%3Ccircle cx='28' cy='30' r='1.8' fill='%23dc2626'/%3E%3Ccircle cx='36' cy='30' r='1.8' fill='%23dc2626'/%3E%3Ccircle cx='28' cy='34' r='1.8' fill='%23dc2626'/%3E%3Ccircle cx='36' cy='34' r='1.8' fill='%23dc2626'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root { --ink: #1f1610; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Baloo Da 2', 'Noto Sans Bengali', system-ui, sans-serif;
+      background-color: #1c0f08;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.2), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(220, 38, 38, 0.22), transparent 50%),
+        repeating-linear-gradient(45deg, rgba(255,235,200,0.025) 0 2px, transparent 2px 12px);
+      color: #fef3c7;
+    }
+
+    .font-display { font-family: 'Baloo Da 2', 'Noto Sans Bengali', sans-serif; font-weight: 800; }
+
+    /* Supercell / Clash-style Glossy 3D Buttons */
+    .btn-3d {
+      position: relative;
+      border-bottom-width: 3px;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    .poster-card {
+      background: linear-gradient(150deg, #fdf3de 0%, #ebd2a4 100%);
+      color: var(--ink);
+      border: 2.5px solid #78350f;
+      box-shadow:
+        0 0 0 1.5px #f59e0b,
+        0 14px 36px rgba(0, 0, 0, 0.6),
+        inset 0 0 28px rgba(120, 53, 15, 0.14);
+    }
+
+    .rickshaw-strip {
+      background: repeating-linear-gradient(
+        90deg,
+        #dc2626 0 12px, #facc15 12px 24px, #16a34a 24px 36px, #0284c7 36px 48px, #ec4899 48px 60px
+      );
+      height: 5px;
+      flex-shrink: 0;
+    }
+
+    body.theme-rickshaw {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(236, 72, 153, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(14, 165, 233, 0.28), transparent 45%),
+        radial-gradient(circle at 50% 50%, #0f3d3e 0%, #071e26 100%) !important;
+    }
+    body.theme-rickshaw #boardWrapper {
+      padding: 4px;
+      border-radius: 14px;
+      background: repeating-linear-gradient(
+        135deg,
+        #dc2626 0 10px, #facc15 10px 20px, #16a34a 20px 30px, #0284c7 30px 40px, #ffffff 40px 46px
+      );
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.4), 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Corner Player Pod + Embedded Dice Roller */
+    .corner-pod {
+      background: linear-gradient(145deg, rgba(44, 22, 12, 0.92), rgba(24, 12, 7, 0.95));
+      border: 2px solid rgba(180, 83, 9, 0.35);
+      border-radius: 14px;
+      padding: 5px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      opacity: 0.66;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: border-color 0.22s, box-shadow 0.22s, transform 0.22s, opacity 0.22s;
+    }
+
+    @keyframes activePodPulse {
+      0%, 100% { box-shadow: 0 0 14px rgba(250, 204, 21, 0.65), 0 0 28px rgba(251, 191, 36, 0.3), inset 0 1px 0 rgba(255,255,255,0.28); }
+      50%      { box-shadow: 0 0 24px rgba(250, 204, 21, 0.95), 0 0 40px rgba(251, 191, 36, 0.52), inset 0 1px 0 rgba(255,255,255,0.4); }
+    }
+
+    .corner-pod.active-turn {
+      opacity: 1;
+      border-color: #fde047;
+      background: linear-gradient(135deg, rgba(161, 74, 14, 0.96), rgba(66, 26, 10, 0.98));
+      animation: activePodPulse 1.6s ease-in-out infinite;
+      transform: scale(1.03);
+      z-index: 15;
+    }
+
+    .corner-pod.seat-empty {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    /* Real 6-Sided 3D Cube Dice inside each Corner Pod */
+    .corner-pod { position: relative; overflow: visible; }
+    .dice-stage { position: relative; width: 46px; height: 46px; perspective: 280px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .mini-dice {
+      width: 42px; height: 42px;
+      padding: 0; border: none; background: transparent;
+      cursor: pointer; position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.36s cubic-bezier(0.2, 1.35, 0.35, 1), opacity 0.2s ease;
+    }
+    .mini-dice:disabled { opacity: 0.42; cursor: default; }
+    .mini-dice.ready-pulse { opacity: 1 !important; filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.9)); }
+    .mini-dice.six-glow { filter: drop-shadow(0 0 12px rgba(250, 204, 21, 1)); }
+    .dice-stage.shaking {
+      animation: diceStageRattle 0.22s infinite ease-in-out;
+    }
+    .dice-stage.land-slam {
+      animation: diceLandBounce 0.34s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    .mini-dice.rolling {
+      opacity: 1 !important;
+      animation: cubeTumbleShake 0.32s infinite linear;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.72));
+    }
+    .mini-dice.land-pop { opacity: 1 !important; }
+
+    .cube-face {
+      position: absolute; inset: 0;
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #faf0d7 58%, #d9be8e 100%);
+      border: 2.5px solid #6b2f0b;
+      box-shadow: inset 0 2px 5px rgba(255,255,255,0.95), inset 0 -3px 6px rgba(92,40,10,0.34);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 5px; gap: 1.5px;
+      backface-visibility: hidden;
+    }
+    .cube-face.f1 { transform: rotateY(0deg) translateZ(21px); }
+    .cube-face.f6 { transform: rotateY(180deg) translateZ(21px); }
+    .cube-face.f2 { transform: rotateY(90deg) translateZ(21px); }
+    .cube-face.f5 { transform: rotateY(-90deg) translateZ(21px); }
+    .cube-face.f3 { transform: rotateX(90deg) translateZ(21px); }
+    .cube-face.f4 { transform: rotateX(-90deg) translateZ(21px); }
+
+    @keyframes diceStageRattle {
+      0%   { transform: translate(0px, 0px) rotate(0deg) scale(1.06); }
+      20%  { transform: translate(-4px, -5px) rotate(-14deg) scale(1.14); }
+      45%  { transform: translate(4px, -7px) rotate(13deg) scale(1.16); }
+      70%  { transform: translate(-3px, -3px) rotate(-10deg) scale(1.12); }
+      100% { transform: translate(2px, -1px) rotate(8deg) scale(1.06); }
+    }
+
+    @keyframes cubeTumbleShake {
+      0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+      25%  { transform: rotateX(115deg) rotateY(80deg) rotateZ(-35deg); }
+      50%  { transform: rotateX(225deg) rotateY(195deg) rotateZ(40deg); }
+      75%  { transform: rotateX(310deg) rotateY(290deg) rotateZ(-20deg); }
+      100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(0deg); }
+    }
+
+    @keyframes diceLandBounce {
+      0%   { transform: scale(1.28, 0.74) translateY(4px); }
+      40%  { transform: scale(0.90, 1.15) translateY(-5px); }
+      72%  { transform: scale(1.06, 0.95) translateY(0); }
+      100% { transform: scale(1, 1) translateY(0); }
+    }
+
+    @keyframes diceReady {
+      0%, 100% { box-shadow: 0 4px 0 #5c280a, 0 0 0 0 rgba(251, 191, 36, 0.9); }
+      50% { box-shadow: 0 4px 0 #5c280a, 0 0 0 9px rgba(251, 191, 36, 0); }
+    }
+
+    /* Floating Roll Numeral Pop right over the Dice */
+    @keyframes numPopAnim {
+      0% { transform: translate(-50%, 0) scale(0.4); opacity: 0; }
+      25% { transform: translate(-50%, -18px) scale(1.25); opacity: 1; }
+      75% { transform: translate(-50%, -24px) scale(1.05); opacity: 1; }
+      100% { transform: translate(-50%, -34px) scale(0.85); opacity: 0; }
+    }
+    .dice-num-pop {
+      position: absolute;
+      left: 50%; top: 0;
+      z-index: 45;
+      pointer-events: none;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #1c1917;
+      color: #fde047;
+      border: 1.5px solid #facc15;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+      animation: numPopAnim 0.85s ease-out forwards;
+      white-space: nowrap;
+    }
+
+    /* Anchored Corner Speech Bubbles beside each Player Pod */
+    @keyframes bubblePopIn {
+      0% { transform: scale(0.65); opacity: 0; }
+      18% { transform: scale(1.05); opacity: 1; }
+      86% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0.92); opacity: 0; }
+    }
+    .pod-bubble {
+      position: absolute;
+      z-index: 50;
+      pointer-events: none;
+      max-width: 195px;
+      width: max-content;
+      background: linear-gradient(150deg, #fffdf5, #fde68a);
+      color: #1f1610;
+      border: 2px solid #991b1b;
+      border-radius: 12px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.55);
+    }
+    .pod-bubble.show { animation: bubblePopIn 2.85s forwards; }
+    .pod-bubble.top-left { top: calc(100% + 6px); left: 4px; transform-origin: top left; }
+    .pod-bubble.top-right { top: calc(100% + 6px); right: 4px; transform-origin: top right; }
+    .pod-bubble.bottom-left { bottom: calc(100% + 6px); left: 4px; transform-origin: bottom left; }
+    .pod-bubble.bottom-right { bottom: calc(100% + 6px); right: 4px; transform-origin: bottom right; }
+    .pod-bubble::after {
+      content: '';
+      position: absolute;
+      width: 9px; height: 9px;
+      background: #fef3c7;
+      border: 2px solid #991b1b;
+      transform: rotate(45deg);
+    }
+    .pod-bubble.top-left::after { top: -6px; left: 16px; border-right: none; border-bottom: none; }
+    .pod-bubble.top-right::after { top: -6px; right: 16px; border-right: none; border-bottom: none; }
+    .pod-bubble.bottom-left::after { bottom: -6px; left: 16px; border-left: none; border-top: none; }
+    .pod-bubble.bottom-right::after { bottom: -6px; right: 16px; border-left: none; border-top: none; }
+
+    .pip {
+      width: 7px; height: 7px; border-radius: 9999px;
+      background: #1c1917; margin: auto; opacity: 0;
+      transform: scale(0.4); transition: opacity 0.06s, transform 0.06s;
+    }
+    .pip.on { opacity: 1; transform: scale(1); }
+    .pip.red-pip { background: #b91c1c; }
+
+    /* Heavy Screen Shake */
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-8px, -5px) rotate(-1.2deg); }
+      30% { transform: translate(8px, 6px) rotate(1.2deg); }
+      45% { transform: translate(-7px, 4px) rotate(-0.9deg); }
+      60% { transform: translate(6px, -4px) rotate(0.9deg); }
+      75% { transform: translate(-3px, 2px) rotate(0deg); }
+    }
+    .shake-board { animation: screenShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+
+    /* CINEMATIC VS STRIKE CUTSCENE (Clash-of-Clans / Dhallywood KO!) */
+    @keyframes spinRays {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .strike-rays {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 220vmax; height: 220vmax;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(245, 158, 11, 0.18) 0deg 10deg,
+        transparent 10deg 20deg
+      );
+      animation: spinRays 12s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes slamLeft {
+      0% { transform: translateX(-110%) scale(0.7) rotate(-12deg); opacity: 0; }
+      65% { transform: translateX(6%) scale(1.06) rotate(3deg); opacity: 1; }
+      100% { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes slamRight {
+      0% { transform: translateX(110%) scale(0.7) rotate(12deg); opacity: 0; }
+      65% { transform: translateX(-6%) scale(1.06) rotate(-3deg); opacity: 1; }
+      100% { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes recoilShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(10px) rotate(8deg); }
+      40% { transform: translateX(-8px) rotate(-6deg); }
+      60% { transform: translateX(6px) rotate(5deg); }
+      80% { transform: translateX(-4px) rotate(-3deg); }
+    }
+    @keyframes speakerTalk {
+      0%, 100% { transform: scale(1.05); filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.9)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 28px rgba(245, 158, 11, 1)); }
+    }
+    .anim-slam-left { animation: slamLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-slam-right { animation: slamRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-recoil { animation: recoilShake 0.45s ease-in-out; }
+    .anim-talking { animation: speakerTalk 0.55s ease-in-out infinite; }
+
+    /* Floating Drama Toast */
+    @keyframes dramaPop {
+      0% { transform: translate(-50%, -10px) scale(0.85); opacity: 0; }
+      14% { transform: translate(-50%, 0) scale(1.04); opacity: 1; }
+      86% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -8px) scale(0.95); opacity: 0; }
+    }
+    .drama-toast {
+      position: fixed;
+      left: 50%; top: 52px;
+      transform: translateX(-50%);
+      z-index: 55;
+      pointer-events: none;
+      max-width: min(92vw, 390px);
+      width: max-content;
+    }
+    .drama-toast.show { animation: dramaPop 2.9s forwards; }
+
+    canvas#ludoCanvas {
+      display: block;
+      border-radius: 13px;
+      border: 3px solid #78350f;
+      box-shadow: 0 0 0 2px #f59e0b, 0 14px 36px rgba(0, 0, 0, 0.72);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    @keyframes heroBoardFloat {
+      0%, 100% { transform: perspective(700px) rotateX(18deg) rotateZ(-4deg) translateY(0px); }
+      50%      { transform: perspective(700px) rotateX(21deg) rotateZ(-2deg) translateY(-7px); }
+    }
+    @keyframes heroDieFloat {
+      0%, 100% { transform: translateY(0px) rotate(-8deg); }
+      50%      { transform: translateY(-9px) rotate(6deg); }
+    }
+    .hero-board-3d {
+      animation: heroBoardFloat 4.2s ease-in-out infinite;
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.72));
+    }
+    .hero-die-float {
+      animation: heroDieFloat 3.1s ease-in-out infinite;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.6));
+    }
+    .social-pill {
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .social-pill:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .social-pill:active { transform: translateY(1px) scale(0.96); }
+
+    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #b45309; border-radius: 999px; }
+  </style>
+</head>
+<body class="flex flex-col h-[100dvh] overflow-hidden">
+
+  <!-- Compact Top Header -->
+  <header class="w-full bg-[#160b06]/95 border-b border-amber-600/50 shrink-0 z-40">
+    <div class="rickshaw-strip"></div>
+    <div class="max-w-5xl mx-auto px-2.5 py-1.5 flex items-center justify-between gap-1.5">
+      <button id="btnBrandHome" type="button" class="flex items-center gap-2 min-w-0 text-left group cursor-pointer bg-transparent border-0 p-0">
+        <svg class="w-7 h-7 shrink-0 drop-shadow group-hover:scale-105 transition" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="8" width="56" height="52" rx="12" fill="#78350f"/>
+          <rect x="4" y="3" width="56" height="52" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+          <rect x="9" y="8" width="19" height="19" rx="4" fill="#16a34a"/>
+          <rect x="36" y="8" width="19" height="19" rx="4" fill="#eab308"/>
+          <rect x="9" y="31" width="19" height="19" rx="4" fill="#dc2626"/>
+          <rect x="36" y="31" width="19" height="19" rx="4" fill="#2563eb"/>
+          <rect x="23" y="20" width="18" height="18" rx="4" fill="#fffef9" stroke="#78350f" stroke-width="2"/>
+          <circle cx="28" cy="25" r="1.7" fill="#dc2626"/><circle cx="36" cy="25" r="1.7" fill="#dc2626"/>
+          <circle cx="28" cy="29" r="1.7" fill="#dc2626"/><circle cx="36" cy="29" r="1.7" fill="#dc2626"/>
+          <circle cx="28" cy="33" r="1.7" fill="#dc2626"/><circle cx="36" cy="33" r="1.7" fill="#dc2626"/>
+        </svg>
+        <h1 class="font-display text-lg sm:text-xl text-amber-300 truncate">লুডু মাস্তান</h1>
+        <span id="ruleBadge" class="hidden sm:inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-900/70 border border-amber-500/40 text-amber-200">
+          আসল বাংলা নিয়ম
+        </span>
+      </button>
+
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <button id="btnHome" type="button" title="হোম পেজ" class="btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-700 hover:bg-amber-600 border border-amber-300/60 border-b-amber-950 text-white">
+          🏠 হোম
+        </button>
+        <button id="btnRules" type="button" class="btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-amber-900/70 hover:bg-amber-800 border border-amber-500/40 border-b-amber-950 text-amber-100">
+          📜 নিয়ম
+        </button>
+        <button id="btnVoice" type="button" class="btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-700 hover:bg-emerald-600 border border-emerald-400/50 border-b-emerald-950 text-white">
+          🗣️ ভয়েস: চালু
+        </button>
+        <button id="btnMute" type="button" class="btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-amber-900/70 hover:bg-amber-800 border border-amber-500/40 border-b-amber-950 text-amber-100">
+          🔊
+        </button>
+        <button id="btnNewGame" type="button" class="btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-gradient-to-r from-red-700 to-amber-600 border border-amber-300/60 border-b-red-950 text-white">
+          🎬 নতুন
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME PAGE SPLASH SCREEN (Pure-SVG 3D Ludo Board Emblem + Social/FB Icons!) -->
+  <main id="homeView" class="flex-1 flex items-center justify-center p-3 sm:p-5 overflow-hidden relative">
+    <div class="w-full max-w-md flex flex-col items-center text-center gap-3 sm:gap-4 relative z-10">
+
+      <!-- Pure-SVG 3D Perspective Bangladeshi Ludo Board Emblem (No Generated Bitmap Image!) -->
+      <div class="relative flex items-center justify-center pt-1 pb-2">
+        <div class="absolute inset-0 rounded-full bg-amber-500/20 blur-2xl scale-110 pointer-events-none"></div>
+
+        <svg class="hero-board-3d w-44 h-44 sm:w-52 sm:h-52 relative z-10" viewBox="0 0 220 220" role="img" aria-label="লুডু মাস্তান ৩ডি বোর্ড আইকন">
+          <defs>
+            <linearGradient id="woodBase" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#92400e"/>
+              <stop offset="100%" stop-color="#451a03"/>
+            </linearGradient>
+            <linearGradient id="boardCream" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fffdf5"/>
+              <stop offset="100%" stop-color="#f3dfba"/>
+            </linearGradient>
+            <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+            <radialGradient id="pawnRed" cx="32%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#ef4444"/><stop offset="100%" stop-color="#7f1d1d"/>
+            </radialGradient>
+            <radialGradient id="pawnGreen" cx="32%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/>
+            </radialGradient>
+            <radialGradient id="pawnYellow" cx="32%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#facc15"/><stop offset="100%" stop-color="#a16207"/>
+            </radialGradient>
+            <radialGradient id="pawnBlue" cx="32%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e3a8a"/>
+            </radialGradient>
+          </defs>
+
+          <!-- 3D Extruded Wooden Board Thickness -->
+          <rect x="14" y="24" width="192" height="184" rx="24" fill="url(#woodBase)"/>
+          <!-- Main Cream Cardboard Surface -->
+          <rect x="14" y="10" width="192" height="184" rx="24" fill="url(#boardCream)" stroke="url(#goldRim)" stroke-width="5"/>
+
+          <!-- 4 Vivid Corner Yards -->
+          <!-- Top-Left Green -->
+          <rect x="24" y="20" width="66" height="64" rx="10" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+          <rect x="33" y="29" width="48" height="46" rx="7" fill="#fffdf5" stroke="#d97706" stroke-width="1.5"/>
+          <circle cx="46" cy="42" r="7.5" fill="url(#pawnGreen)" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="68" cy="42" r="7.5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <circle cx="46" cy="62" r="7.5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <circle cx="68" cy="62" r="7.5" fill="url(#pawnGreen)" stroke="#fff" stroke-width="1.6"/>
+
+          <!-- Top-Right Yellow -->
+          <rect x="130" y="20" width="66" height="64" rx="10" fill="#eab308" stroke="#a16207" stroke-width="2"/>
+          <rect x="139" y="29" width="48" height="46" rx="7" fill="#fffdf5" stroke="#d97706" stroke-width="1.5"/>
+          <circle cx="152" cy="42" r="7.5" fill="url(#pawnYellow)" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="174" cy="42" r="7.5" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+          <circle cx="152" cy="62" r="7.5" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+          <circle cx="174" cy="62" r="7.5" fill="url(#pawnYellow)" stroke="#fff" stroke-width="1.6"/>
+
+          <!-- Bottom-Left Red -->
+          <rect x="24" y="120" width="66" height="64" rx="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <rect x="33" y="129" width="48" height="46" rx="7" fill="#fffdf5" stroke="#d97706" stroke-width="1.5"/>
+          <circle cx="46" cy="142" r="7.5" fill="url(#pawnRed)" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="68" cy="142" r="7.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+          <circle cx="46" cy="162" r="7.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+          <circle cx="68" cy="162" r="7.5" fill="url(#pawnRed)" stroke="#fff" stroke-width="1.6"/>
+
+          <!-- Bottom-Right Blue -->
+          <rect x="130" y="120" width="66" height="64" rx="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+          <rect x="139" y="129" width="48" height="46" rx="7" fill="#fffdf5" stroke="#d97706" stroke-width="1.5"/>
+          <circle cx="152" cy="142" r="7.5" fill="url(#pawnBlue)" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="174" cy="142" r="7.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="152" cy="162" r="7.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <circle cx="174" cy="162" r="7.5" fill="url(#pawnBlue)" stroke="#fff" stroke-width="1.6"/>
+
+          <!-- Colored Home Paths -->
+          <rect x="103" y="24" width="14" height="60" rx="2" fill="#eab308" opacity="0.9"/>
+          <rect x="103" y="120" width="14" height="60" rx="2" fill="#dc2626" opacity="0.9"/>
+          <rect x="28" y="95" width="62" height="14" rx="2" fill="#16a34a" opacity="0.9"/>
+          <rect x="130" y="95" width="62" height="14" rx="2" fill="#2563eb" opacity="0.9"/>
+
+          <!-- Center Home Triangles -->
+          <polygon points="90,84 130,84 110,102" fill="#eab308" stroke="#78350f" stroke-width="1.5"/>
+          <polygon points="90,120 130,120 110,102" fill="#dc2626" stroke="#78350f" stroke-width="1.5"/>
+          <polygon points="90,84 90,120 110,102" fill="#16a34a" stroke="#78350f" stroke-width="1.5"/>
+          <polygon points="130,84 130,120 110,102" fill="#2563eb" stroke="#78350f" stroke-width="1.5"/>
+          <circle cx="110" cy="102" r="11" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <text x="110" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7f1d1d">হোম</text>
+
+          <!-- Floating Sparkle Stars -->
+          <text x="20" y="19" font-size="14" fill="#fde047">✦</text>
+          <text x="192" y="24" font-size="12" fill="#fde047">★</text>
+        </svg>
+
+        <!-- Floating 3D Ivory Die Badge (Pure SVG) -->
+        <svg class="hero-die-float w-16 h-16 sm:w-20 sm:h-20 absolute -bottom-1 -right-2 sm:right-1 z-20" viewBox="0 0 80 80" aria-hidden="true">
+          <rect x="10" y="16" width="60" height="58" rx="14" fill="#78350f"/>
+          <rect x="10" y="8" width="60" height="58" rx="14" fill="#fffdf7" stroke="#f59e0b" stroke-width="3.5"/>
+          <circle cx="26" cy="23" r="5" fill="#dc2626"/><circle cx="54" cy="23" r="5" fill="#dc2626"/>
+          <circle cx="26" cy="37" r="5" fill="#dc2626"/><circle cx="54" cy="37" r="5" fill="#dc2626"/>
+          <circle cx="26" cy="51" r="5" fill="#dc2626"/><circle cx="54" cy="51" r="5" fill="#dc2626"/>
+        </svg>
+      </div>
+
+      <!-- Brand Title & Tagline -->
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-900/70 border border-amber-400/50 text-[11px] font-bold text-amber-200 tracking-wide shadow">
+          🇧🇩 আসল বাংলা লুডু • ঢালিউড AAA সংস্করণ
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-red-500 drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] leading-tight">
+          লুডু মাস্তান
+        </h2>
+        <p class="text-xs sm:text-sm text-amber-100/85 max-w-xs mx-auto leading-snug">
+          বাংলা জোড়া নিয়ম • ২v২ জুটি খেলা • ডিশুম কাটসিন ও মজার চরিত্রের ভয়েসওভার!
+        </p>
+      </div>
+
+      <!-- Primary Action Buttons -->
+      <div class="w-full max-w-xs flex flex-col gap-2.5 pt-1">
+        <button id="btnHomeResume" type="button" class="hidden btn-3d w-full py-2.5 rounded-2xl font-extrabold text-base bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border-2 border-emerald-300 border-b-emerald-950 shadow-xl">
+          ▶ চলমান খেলায় ফিরুন
+        </button>
+        <button id="btnHomePlay" type="button" class="btn-3d w-full py-3 rounded-2xl font-extrabold text-lg bg-gradient-to-r from-red-700 via-red-600 to-amber-500 hover:from-red-600 hover:to-amber-400 text-white border-2 border-amber-300 border-b-red-950 shadow-2xl">
+          🎬 খেলা শুরু করুন
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnHome2v2" type="button" class="btn-3d py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-b from-emerald-700 to-emerald-800 hover:from-emerald-600 hover:to-emerald-700 text-white border border-emerald-300/60 border-b-emerald-950 shadow-lg">
+            🤝 ২v২ জুটি খেলা
+          </button>
+          <button id="btnHomeRules" type="button" class="btn-3d py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-b from-amber-800 to-amber-950 hover:from-amber-700 hover:to-amber-900 text-amber-100 border border-amber-400/50 border-b-black shadow-lg">
+            📜 খেলার নিয়ম
+          </button>
+        </div>
+      </div>
+
+      <!-- Creator & Developer Profile Card (Sayed Johon — JunoverseAI) -->
+      <div class="w-full max-w-sm bg-black/45 border border-amber-500/45 rounded-2xl p-2.5 shadow-xl backdrop-blur-sm">
+        <div class="flex items-center gap-2.5 text-left">
+          <img src="./assets/avatars/sayed_johon.jpg" alt="Sayed Johon" class="w-12 h-12 rounded-full object-cover border-2 border-amber-400 shadow shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs sm:text-sm font-extrabold text-amber-200 leading-tight truncate">Sayed Johon</div>
+            <div class="text-[10px] font-semibold text-amber-100/75 leading-tight">Creator &amp; Developer • JunoverseAI</div>
+            <a href="mailto:contact.sayedjohon@gmail.com" class="text-[10px] text-amber-300/90 hover:text-amber-200 underline truncate block mt-0.5">contact.sayedjohon@gmail.com</a>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-1.5 mt-2 pt-2 border-t border-amber-500/20">
+          <a href="https://Junoverseai.com/" target="_blank" rel="noopener noreferrer" class="social-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-600/90 text-white text-[10px] font-bold border border-amber-300/40 shadow">🌐 Website</a>
+          <a href="https://youtube.com/@JunoverseAI" target="_blank" rel="noopener noreferrer" class="social-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FF0000] text-white text-[10px] font-bold border border-red-300/40 shadow">▶ YouTube</a>
+          <a href="https://t.me/junoverseai" target="_blank" rel="noopener noreferrer" class="social-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#229ED9] text-white text-[10px] font-bold border border-sky-200/40 shadow">✈ Telegram</a>
+          <a href="https://facebook.com/sjohon" target="_blank" rel="noopener noreferrer" class="social-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1877F2] text-white text-[10px] font-bold border border-blue-300/40 shadow">f Facebook</a>
+          <a href="https://x.com/JunoverseAI" target="_blank" rel="noopener noreferrer" class="social-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-stone-900 text-white text-[10px] font-bold border border-stone-500/50 shadow">𝕏 @JunoverseAI</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- LOBBY VIEW -->
+  <main id="lobbyView" class="hidden flex-1 flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+    <div class="poster-card rounded-2xl w-full max-w-3xl max-h-full flex flex-col overflow-hidden">
+      <div class="relative bg-gradient-to-r from-red-900 via-red-700 to-amber-700 px-4 py-2.5 text-center border-b-2 border-amber-400 shrink-0">
+        <button id="btnLobbyBackHome" type="button" class="btn-3d absolute left-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-black/35 hover:bg-black/50 text-amber-100 border border-amber-300/40">
+          ← হোম
+        </button>
+        <h2 class="font-display text-xl sm:text-3xl text-amber-200 leading-tight drop-shadow pl-12 sm:pl-0">লুডু মাস্তান — ম্যাচ সেটআপ</h2>
+        <p class="text-[11px] sm:text-xs text-amber-100/95">আলাদা নারী-পুরুষ চরিত্রের ভয়েস • ডিশুম কাটসিন • আসল বাংলা জোড়া নিয়ম</p>
+      </div>
+
+      <div class="p-3 sm:p-4 space-y-2.5 overflow-y-auto custom-scroll flex-1">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="bg-amber-50/90 border border-amber-800/30 rounded-xl p-2">
+            <div class="text-[11px] font-bold text-amber-950 mb-1">⚖️ খেলার নিয়ম</div>
+            <div class="grid grid-cols-2 gap-1">
+              <button type="button" data-rule="bangla" class="rule-btn btn-3d py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold border bg-red-700 text-white border-red-900">বাংলা (জোড়া)</button>
+              <button type="button" data-rule="standard" class="rule-btn btn-3d py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold border bg-white text-stone-800 border-amber-900/20">সাধারণ লুডু</button>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/90 border border-amber-800/30 rounded-xl p-2">
+            <div class="text-[11px] font-bold text-amber-950 mb-1">🛡️ স্টপেজ</div>
+            <div class="grid grid-cols-2 gap-1">
+              <button type="button" data-safe="single" class="safe-btn btn-3d py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold border bg-sky-700 text-white border-sky-950">সিঙ্গেল (৪টি)</button>
+              <button type="button" data-safe="double" class="safe-btn btn-3d py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold border bg-white text-stone-800 border-amber-900/20">ডাবল (৮টি)</button>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/90 border border-amber-800/30 rounded-xl p-2">
+            <div class="text-[11px] font-bold text-amber-950 mb-1">🎨 বোর্ড থিম</div>
+            <div class="grid grid-cols-2 gap-1">
+              <button type="button" data-theme="antique" class="theme-btn btn-3d py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold border bg-amber-700 text-white border-amber-950">কার্ডবোর্ড</button>
+              <button type="button" data-theme="rickshaw" class="theme-btn btn-3d py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold border bg-white text-stone-800 border-amber-900/20">রিকশা আর্ট</button>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/90 border border-amber-800/30 rounded-xl p-2">
+            <div class="text-[11px] font-bold text-amber-950 mb-1">👥 খেলার ধরন</div>
+            <div class="grid grid-cols-4 gap-1">
+              <button type="button" data-mode="2" class="count-btn btn-3d py-1.5 rounded-lg text-[10px] font-bold border bg-white text-stone-800 border-amber-900/20">২ জন</button>
+              <button type="button" data-mode="3" class="count-btn btn-3d py-1.5 rounded-lg text-[10px] font-bold border bg-white text-stone-800 border-amber-900/20">৩ জন</button>
+              <button type="button" data-mode="4" class="count-btn btn-3d py-1.5 rounded-lg text-[10px] font-bold border bg-emerald-700 text-white border-emerald-950">৪ জন</button>
+              <button type="button" data-mode="2v2" class="count-btn btn-3d py-1.5 rounded-lg text-[10px] font-bold border bg-white text-stone-800 border-amber-900/20">২v২</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="seatConfigGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+
+      <div class="px-3 py-2.5 bg-amber-100/85 border-t border-amber-800/20 flex items-center justify-between gap-2 shrink-0">
+        <span class="text-[11px] text-stone-800 hidden sm:inline">🔊 চরিত্র বদলালে তার নিজস্ব ভয়েস প্রিভিউ শুনতে পাবেন!</span>
+        <button id="btnStartMatch" type="button" class="btn-3d w-full sm:w-auto px-7 py-2.5 rounded-xl font-bold text-base bg-gradient-to-r from-red-700 via-red-600 to-amber-600 hover:from-red-600 hover:to-amber-500 text-white border-2 border-amber-300 border-b-red-950 shadow-lg">
+          🎬 খেলা শুরু করুন!
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ZERO-SCROLL MOBILE LUDO GAMEPLAY VIEW -->
+  <main id="gameView" class="hidden flex-1 flex flex-col items-center justify-between max-w-2xl w-full mx-auto px-2 py-1.5 overflow-hidden relative">
+
+    <!-- Top Player Row: Green (Seat 1) & Yellow (Seat 2) -->
+    <div id="topPodsRow" class="w-full grid grid-cols-2 gap-2 shrink-0">
+      <div id="pod_1" class="corner-pod">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <div id="podAvatar_1" class="w-9 h-9 rounded-full border-2 border-green-500 overflow-hidden shrink-0 bg-amber-100 shadow"></div>
+          <div class="min-w-0 leading-tight">
+            <div id="podName_1" class="text-[11px] sm:text-xs font-bold text-amber-100 truncate">—</div>
+            <div id="podMeta_1" class="text-[10px] text-amber-200/80 truncate">পাকা: ০/৪</div>
+          </div>
+        </div>
+        <div id="diceStage_1" class="dice-stage"><button id="podDice_1" type="button" data-seat="1" class="mini-dice" aria-label="সবুজ ডাইস"><span class="cube-face f1"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span><span class="cube-face f2"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f3"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f4"><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f5"><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f6"><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span></span></button></div>
+        <div id="podBubble_1" class="pod-bubble top-left hidden"></div>
+      </div>
+
+      <div id="pod_2" class="corner-pod flex-row-reverse">
+        <div class="flex flex-row-reverse items-center gap-1.5 min-w-0 text-right">
+          <div id="podAvatar_2" class="w-9 h-9 rounded-full border-2 border-amber-400 overflow-hidden shrink-0 bg-amber-100 shadow"></div>
+          <div class="min-w-0 leading-tight">
+            <div id="podName_2" class="text-[11px] sm:text-xs font-bold text-amber-100 truncate">—</div>
+            <div id="podMeta_2" class="text-[10px] text-amber-200/80 truncate">পাকা: ০/৪</div>
+          </div>
+        </div>
+        <div id="diceStage_2" class="dice-stage"><button id="podDice_2" type="button" data-seat="2" class="mini-dice" aria-label="হলুদ ডাইস"><span class="cube-face f1"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span><span class="cube-face f2"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f3"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f4"><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f5"><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f6"><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span></span></button></div>
+        <div id="podBubble_2" class="pod-bubble top-right hidden"></div>
+      </div>
+    </div>
+
+    <!-- Center Ludo Board -->
+    <div id="boardStage" class="flex-1 w-full flex items-center justify-center min-h-0 py-1 relative">
+      <div id="boardWrapper" class="relative flex items-center justify-center">
+        <canvas id="ludoCanvas"></canvas>
+
+        <!-- Floating Token / Partner / Jora Choice Popup (Centered Over Board) -->
+        <div id="joraChoiceBar" class="hidden absolute inset-0 z-40 bg-black/45 backdrop-blur-[1.5px] flex items-center justify-center p-3 rounded-xl">
+          <div class="poster-card w-full max-w-[285px] rounded-2xl border-2 border-amber-500 p-3 shadow-2xl">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="choicePopupTitle" class="text-xs sm:text-sm font-extrabold text-amber-950">কোন গুটি চালাবেন?</span>
+              <button id="btnCloseChoicePopup" type="button" aria-label="বন্ধ করুন" class="w-6 h-6 rounded-full bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 text-xs font-bold flex items-center justify-center">✕</button>
+            </div>
+            <div id="choicePopupButtons" class="flex flex-col gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Player Row: Red (Seat 0) & Blue (Seat 3) -->
+    <div id="bottomPodsRow" class="w-full grid grid-cols-2 gap-2 shrink-0">
+      <div id="pod_0" class="corner-pod">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <div id="podAvatar_0" class="w-9 h-9 rounded-full border-2 border-red-500 overflow-hidden shrink-0 bg-amber-100 shadow"></div>
+          <div class="min-w-0 leading-tight">
+            <div id="podName_0" class="text-[11px] sm:text-xs font-bold text-amber-100 truncate">—</div>
+            <div id="podMeta_0" class="text-[10px] text-amber-200/80 truncate">পাকা: ০/৪</div>
+          </div>
+        </div>
+        <div id="diceStage_0" class="dice-stage"><button id="podDice_0" type="button" data-seat="0" class="mini-dice" aria-label="লাল ডাইস"><span class="cube-face f1"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span><span class="cube-face f2"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f3"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f4"><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f5"><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f6"><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span></span></button></div>
+        <div id="podBubble_0" class="pod-bubble bottom-left hidden"></div>
+      </div>
+
+      <div id="pod_3" class="corner-pod flex-row-reverse">
+        <div class="flex flex-row-reverse items-center gap-1.5 min-w-0 text-right">
+          <div id="podAvatar_3" class="w-9 h-9 rounded-full border-2 border-blue-500 overflow-hidden shrink-0 bg-amber-100 shadow"></div>
+          <div class="min-w-0 leading-tight">
+            <div id="podName_3" class="text-[11px] sm:text-xs font-bold text-amber-100 truncate">—</div>
+            <div id="podMeta_3" class="text-[10px] text-amber-200/80 truncate">পাকা: ০/৪</div>
+          </div>
+        </div>
+        <div id="diceStage_3" class="dice-stage"><button id="podDice_3" type="button" data-seat="3" class="mini-dice" aria-label="নীল ডাইস"><span class="cube-face f1"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></span><span class="cube-face f2"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f3"><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f4"><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f5"><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span><span class="pip"></span><span class="pip on"></span></span><span class="cube-face f6"><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span><span class="pip on red-pip"></span><span class="pip"></span><span class="pip on red-pip"></span></span></button></div>
+        <div id="podBubble_3" class="pod-bubble bottom-right hidden"></div>
+      </div>
+    </div>
+
+    <!-- Ultra-Compact Bottom Status Strip -->
+    <div class="w-full flex items-center justify-between gap-1.5 pt-1 text-[11px] text-amber-200/95 shrink-0">
+      <div id="turnStatusText" class="truncate font-semibold bg-black/40 border border-amber-700/40 rounded-lg px-2.5 py-1 flex-1">
+        ডাইসে ট্যাপ করে খেলা শুরু করুন!
+      </div>
+      <button id="btnToggleSpeed" type="button" class="btn-3d px-2 py-1 rounded-lg bg-amber-900/70 border border-amber-600/40 border-b-amber-950 font-bold shrink-0">⚡ ১x</button>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btnEmoteLaugh" type="button" title="হাসি" class="btn-3d px-2 py-1 rounded-lg bg-amber-600/90 border border-amber-300/50 border-b-amber-950 text-white font-bold">😂</button>
+        <button id="btnEmoteCry" type="button" title="কান্না" class="btn-3d px-2 py-1 rounded-lg bg-sky-700/90 border border-sky-300/50 border-b-sky-950 text-white font-bold">😭</button>
+        <button id="btnEmoteWarn" type="button" title="সাবধান" class="btn-3d px-2 py-1 rounded-lg bg-red-800/90 border border-amber-400/50 border-b-red-950 text-white font-bold">⚠️</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- CINEMATIC VS STRIKE CUTSCENE OVERLAY (Attacker vs Victim Animated Talk!) -->
+  <div id="strikeCutscene" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-3 overflow-hidden">
+    <div class="strike-rays"></div>
+    <div class="relative z-10 w-full max-w-md flex flex-col items-center gap-3">
+      <!-- Top Action Title Banner -->
+      <div id="strikeTitleBanner" class="px-5 py-1.5 rounded-full bg-gradient-to-r from-red-700 via-amber-500 to-red-700 border-2 border-amber-200 shadow-2xl font-display text-2xl sm:text-3xl text-white tracking-wider drop-shadow">
+        💥 ডিশুম! গুটি সাফ! 💥
+      </div>
+
+      <!-- Face-Off Arena -->
+      <div class="w-full grid grid-cols-2 gap-3 items-end">
+        <!-- Attacker Side -->
+        <div id="strikeAttackerCard" class="flex flex-col items-center gap-2">
+          <div id="strikeAttackerBubble" class="w-full bg-amber-50 text-stone-950 border-2 border-amber-500 rounded-2xl rounded-bl-none p-2.5 text-xs sm:text-sm font-bold shadow-xl text-center leading-snug opacity-0 transition-opacity duration-200"></div>
+          <div id="strikeAttackerAvatar" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-amber-400 bg-amber-100 overflow-hidden shadow-2xl"></div>
+          <div id="strikeAttackerName" class="px-3 py-0.5 rounded-full bg-red-800 border border-amber-300 text-xs font-bold text-amber-100 shadow"></div>
+        </div>
+
+        <!-- Victim Side -->
+        <div id="strikeVictimCard" class="flex flex-col items-center gap-2">
+          <div id="strikeVictimBubble" class="w-full bg-red-50 text-red-950 border-2 border-red-600 rounded-2xl rounded-br-none p-2.5 text-xs sm:text-sm font-bold shadow-xl text-center leading-snug opacity-0 transition-opacity duration-200"></div>
+          <div class="relative">
+            <div id="strikeVictimAvatar" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-red-500 bg-amber-100 overflow-hidden shadow-2xl"></div>
+            <div class="absolute -top-2 -right-2 text-2xl animate-bounce">💫</div>
+          </div>
+          <div id="strikeVictimName" class="px-3 py-0.5 rounded-full bg-stone-900 border border-red-400 text-xs font-bold text-red-200 shadow"></div>
+        </div>
+      </div>
+
+      <button id="btnSkipStrike" type="button" class="btn-3d mt-2 px-7 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-sm sm:text-base tracking-wide border-2 border-amber-300 border-b-emerald-950 shadow-[0_6px_22px_rgba(16,185,129,0.55)] flex items-center gap-2">
+        <span>▶</span>
+        <span>খেলায় ফিরে যান</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- FLOATING DRAMA TOAST -->
+  <div id="dramaToast" class="drama-toast hidden">
+    <div class="poster-card rounded-2xl px-3 py-2 flex items-center gap-2.5 border-2 border-red-800">
+      <div id="toastAvatar" class="w-9 h-9 rounded-full border-2 border-red-800 bg-amber-100 shrink-0 overflow-hidden"></div>
+      <div class="min-w-0">
+        <div id="toastSpeaker" class="text-[10px] font-bold text-red-800 uppercase"></div>
+        <div id="toastLine" class="text-xs sm:text-sm font-bold text-stone-950 leading-snug"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES MODAL -->
+  <div id="rulesModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3">
+    <div class="poster-card rounded-2xl max-w-md w-full max-h-[84dvh] flex flex-col overflow-hidden">
+      <div class="bg-red-800 text-amber-200 px-4 py-2.5 flex items-center justify-between border-b-2 border-amber-400">
+        <h3 class="font-display text-xl">📜 লুডু মাস্তান — নিয়মাবলী</h3>
+        <button id="btnCloseRules" type="button" class="w-7 h-7 rounded-full bg-red-950/60 text-white font-bold">✕</button>
+      </div>
+      <div class="p-3.5 overflow-y-auto custom-scroll space-y-2.5 text-xs sm:text-sm text-stone-900">
+        <div>
+          <h4 class="font-bold text-red-800">১. সাধারণ নিয়ম</h4>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>ঘর থেকে গুটি বের করতে <b>ছক্কা (৬)</b> ফেলতে হবে।</li>
+            <li>ছক্কা, গুটি কাটা, বা গুটি পাকা হলে <b>বোনাস দান</b> মেলে। পরপর ৩ ছক্কায় দান বাতিল!</li>
+            <li>বোর্ডে ৮টি <b>স্টপেজ</b> আছে—এখানে কারও গুটি কাটা যায় না।</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-red-800">২. আসল বাংলা নিয়ম (জোড়া / Jora)</h4>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><b>স্টপেজে সবসময় সিঙ্গেল:</b> শুরুর ঘর বা তারা স্টপেজে ২টি গুটি থাকলেও তারা আলাদা (সিঙ্গেল) থাকে—কোনো জোড়া হয় না।</li>
+            <li><b>মাঝপথে জোড়া:</b> স্টপেজের বাইরে সাধারণ ঘরে নিজের ২টি গুটি একসাথে বসলে <b>জোড়া (×২)</b> হয়।</li>
+            <li><b>জোড় দানে চাল:</b> জোড়া শুধু জোড় দানে (২→১, ৪→২, ৬→৩ ঘর) চলে এবং আবার স্টপেজে পৌঁছালে আপনা-আপনি সিঙ্গেল হয়ে যায়।</li>
+            <li>সিঙ্গেল গুটি প্রতিপক্ষের জোড়া ডিঙাতে বা কাটতে পারবে না—জোড়া দিয়েই জোড়া কাটতে হবে!</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-red-800">৩. ২ বনাম ২ (জুটি খেলা)</h4>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><b>দল ক (লাল + হলুদ)</b> বনাম <b>দল খ (সবুজ + নীল)</b>—বিপরীত কোণের দুজন মিলে এক দল!</li>
+            <li><b>জুটি চালু:</b> দলের দুজনকেই অন্তত একবার <b>ছক্কা (৬)</b> ফেলে নিজের প্রথম গুটি বের করতে হবে। এরপর যে কেউ নিজের বা পার্টনারের গুটি চালাতে পারবে!</li>
+            <li>একজনের ৪টি গুটি পাকা হয়ে গেলে সে আর ডাইস চালবে না—পার্টনার বাকি গুটি পাকিয়ে দলকে জেতাবে!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VICTORY MODAL -->
+  <div id="victoryModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3">
+    <div class="poster-card rounded-2xl max-w-sm w-full overflow-hidden text-center">
+      <div class="bg-gradient-to-r from-red-800 via-amber-600 to-red-800 px-4 py-3 border-b-2 border-amber-300">
+        <div class="text-2xl">🏆🎬🏆</div>
+        <h3 class="font-display text-2xl text-amber-200">সুপারহিট বিজয়!</h3>
+      </div>
+      <div class="p-4 space-y-3">
+        <div id="victoryRankList" class="space-y-1.5 text-left"></div>
+        <div id="victoryQuote" class="text-xs font-bold italic text-red-900 bg-amber-100 border border-amber-500/40 rounded-xl p-2.5"></div>
+        <div class="flex gap-2 justify-center">
+          <button id="btnPlayAgainSame" type="button" class="btn-3d px-3.5 py-2 rounded-xl font-bold text-xs bg-emerald-700 border-b-emerald-950 text-white shadow">🔁 আবার</button>
+          <button id="btnBackLobby" type="button" class="btn-3d px-3.5 py-2 rounded-xl font-bold text-xs bg-red-700 border-b-red-950 text-white shadow">🎭 লবি</button>
+          <button id="btnVictoryHome" type="button" class="btn-3d px-3.5 py-2 rounded-xl font-bold text-xs bg-amber-700 border-b-amber-950 text-white shadow">🏠 হোম</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AAA FX & NON-OVERLAPPING VOICE ENGINE (Inlined at build time) -->
+  <script src="./js/aaa_fx_engine.js"></script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+         1. MODULAR CUSTOMIZABLE ASSET REGISTRY
+         >>> When you download this HTML file, swap any `avatarUrl` (PNG/JPG)
+             or `voices` (MP3/WAV) here with your own local AI assets!
+      ===================================================================== */
+      const EVENT_VOICES = {
+        six: './assets/audio/events/voice_six.mp3',
+        paka: './assets/audio/events/voice_paka.mp3',
+        jora: './assets/audio/events/evt_jora.mp3',
+        win: './assets/audio/events/evt_win.mp3',
+        m_first_six: './assets/audio/events/m_first_six.mp3',
+        f_first_six: './assets/audio/events/f_first_six.mp3',
+        m_double_six: './assets/audio/events/m_double_six.mp3',
+        f_double_six: './assets/audio/events/f_double_six.mp3',
+        m_three_six: './assets/audio/events/m_three_six.mp3',
+        f_three_six: './assets/audio/events/f_three_six.mp3'
+      };
+
+      const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      const toBn = (n) => String(n).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+
+      function makePortraitSVG(cfg) {
+        const { bg1, bg2, skin, hair, outfit, glasses, mustache, bindi, earring, accessory } = cfg;
+        return `
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <defs>
+              <radialGradient id="g_${cfg.id}" cx="50%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="${bg1}"/>
+                <stop offset="100%" stop-color="${bg2}"/>
+              </radialGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#g_${cfg.id})"/>
+            <path d="M16 100 C18 75, 32 70, 50 70 C68 70, 82 75, 84 100 Z" fill="${outfit}"/>
+            ${accessory === 'chain' ? '<path d="M39 74 Q50 87 61 74" fill="none" stroke="#fbbf24" stroke-width="3.5"/>' : ''}
+            ${accessory === 'scarf' ? '<path d="M28 74 Q50 88 72 74 L68 95 L32 95 Z" fill="#facc15" opacity="0.9"/>' : ''}
+            <rect x="43" y="61" width="14" height="13" rx="5" fill="${skin}"/>
+            ${cfg.longHair ? `<path d="M23 42 C20 75, 25 88, 32 92 L68 92 C75 88, 80 75, 77 42 Z" fill="${hair}"/>` : ''}
+            <ellipse cx="50" cy="46" rx="21" ry="24" fill="${skin}"/>
+            <path d="M28 42 C28 20, 72 20, 72 42 C68 30, 58 27, 50 28 C42 27, 32 30, 28 42 Z" fill="${hair}"/>
+            ${cfg.pomp ? `<path d="M31 32 C38 15, 68 17, 71 33 C60 25, 42 25, 31 32 Z" fill="${hair}"/>` : ''}
+            ${glasses ? `
+              <rect x="33" y="40" width="15" height="9" rx="3" fill="#111827" stroke="#fbbf24" stroke-width="1.5"/>
+              <rect x="52" y="40" width="15" height="9" rx="3" fill="#111827" stroke="#fbbf24" stroke-width="1.5"/>
+              <line x1="48" y1="44" x2="52" y2="44" stroke="#fbbf24" stroke-width="2"/>
+            ` : `
+              <circle cx="41" cy="45" r="2.8" fill="#1c1917"/>
+              <circle cx="59" cy="45" r="2.8" fill="#1c1917"/>
+            `}
+            ${bindi ? '<circle cx="50" cy="36" r="2.6" fill="#dc2626"/>' : ''}
+            ${mustache === 'thick' ? '<path d="M37 57 Q50 51 63 57 Q50 61 37 57 Z" fill="#1c1917"/>' : ''}
+            ${mustache === 'villain' ? '<path d="M35 58 Q44 53 50 56 Q56 53 65 58 Q56 60 50 58 Q44 60 35 58 Z" fill="#1c1917"/>' : ''}
+            ${earring ? '<circle cx="29" cy="54" r="3" fill="#fbbf24"/><circle cx="71" cy="54" r="3" fill="#fbbf24"/>' : ''}
+            <path d="M43 59 Q50 65 57 59" fill="none" stroke="#991b1b" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+
+      // 8 Distinct Male & Female Characters (swap `avatarUrl` or `voices` with your own files anytime!)
+      const CHARACTERS = [
+        {
+          id: 'mastan', gender: 'male', name: 'মাস্তান ভাই', subtitle: 'সান্ডে মান্ডে ক্লোজ!',
+          avatarUrl: null,
+          portrait: makePortraitSVG({ id: 'mastan', bg1: '#f59e0b', bg2: '#7c2d12', skin: '#d99b66', hair: '#1c1917', outfit: '#991b1b', glasses: true, mustache: 'thick', accessory: 'chain' }),
+          sfxProfile: { pitchMult: 0.78, timbre: 'triangle', bassBoost: 1.4 },
+          voices: {
+            cut: [
+              './assets/audio/male/mastan_cut_1.mp3',
+              './assets/audio/male/mastan_cut_2.mp3',
+              './assets/audio/male/mastan_cut_3.mp3',
+              './assets/audio/male/m_mastan_cut2.mp3'
+            ],
+            hurt: [
+              './assets/audio/male/mastan_hurt_1.mp3',
+              './assets/audio/male/mastan_hurt_2.mp3',
+              './assets/audio/male/mastan_hurt_3.mp3'
+            ],
+            cry: [
+              './assets/audio/male/mastan_cry_1.mp3',
+              './assets/audio/male/mastan_cry_2.mp3'
+            ],
+            laugh: [
+              './assets/audio/male/mastan_laugh_1.mp3',
+              './assets/audio/male/mastan_laugh_2.mp3'
+            ],
+            warn: [
+              './assets/audio/male/mastan_warn_1.mp3'
+            ],
+            six: [
+              './assets/audio/male/mastan_six_1.mp3',
+              './assets/audio/male/mastan_six_2.mp3',
+              './assets/audio/male/mastan_six_3.mp3',
+              './assets/audio/male/m_mastan_six2.mp3',
+              './assets/audio/male/m_mastan_six3.mp3'
+            ],
+            win: [
+              './assets/audio/male/mastan_win_1.mp3'
+            ]
+          },
+          lines: {
+            six: ["এই যে ছক্কা! মাস্তান ভাইয়ের খেলা দেখ!", "আবার ছক্কা! আজকে কারো রক্ষা নাই মামা!", "বোম! ছক্কা পড়ছে, রাস্তা খালি কর!"],
+            cut: ["সান্ডে মান্ডে ক্লোজ! যা মামা ঘরে যা!", "মাস্তান ভাইয়ের সামনে পড়লি কেন? গুটি শেষ!", "এলাকা আমার, তোর গুটি বাড়ি পাঠাইলাম!"],
+            hurt: ["ওই! আমার গুটি কাটলি? তোর খবর আছে!", "আরে ভাই! পিছন থেকে মারলি? দাঁড়া দেখাইতাছি!", "একটা গুটি গেছে তো কী হইছে? আমি আসতেছি!"],
+            jora: ["জোড়া বাঁধছি! সাহস থাকলে আইসা ছুঁয়ে দেখ!"],
+            paka: ["গুটি পাকা! পুরা মাঠ এখন মাস্তান ভাইয়ের!"],
+            threeSix: ["আরে ধুর! তিন ছক্কায় সব মাটি!"],
+            win: ["গুটি পাকা! পুরা মাঠ এখন মাস্তান ভাইয়ের!"],
+            taunt: ["হা হা হা! কেমন লাগলো মামা? মজা পাইছস?", "হে হে হে! বসকে থামানো এত সহজ না!"]
+          }
+        },
+        {
+          id: 'sultan', gender: 'male', name: 'সুলতান বস্', subtitle: 'ক্ষমতা থাকলে সব সম্ভব!',
+          avatarUrl: null,
+          portrait: makePortraitSVG({ id: 'sultan', bg1: '#ef4444', bg2: '#450a0a', skin: '#dca372', hair: '#111827', outfit: '#1f2937', glasses: false, mustache: 'villain', pomp: true }),
+          sfxProfile: { pitchMult: 0.68, timbre: 'sawtooth', bassBoost: 1.5 },
+          voices: {
+            cut: [
+              './assets/audio/male/sultan_cut_1.mp3',
+              './assets/audio/male/sultan_cut_2.mp3',
+              './assets/audio/male/sultan_cut_3.mp3',
+              './assets/audio/male/m_sultan_cut2.mp3'
+            ],
+            hurt: [
+              './assets/audio/male/sultan_hurt_1.mp3',
+              './assets/audio/male/sultan_hurt_2.mp3',
+              './assets/audio/male/sultan_hurt_3.mp3'
+            ],
+            cry: [
+              './assets/audio/male/sultan_cry_1.mp3',
+              './assets/audio/male/sultan_cry_2.mp3'
+            ],
+            laugh: [
+              './assets/audio/male/sultan_laugh_1.mp3',
+              './assets/audio/male/sultan_laugh_2.mp3'
+            ],
+            warn: [
+              './assets/audio/male/sultan_warn_1.mp3'
+            ],
+            six: [
+              './assets/audio/male/sultan_six_1.mp3',
+              './assets/audio/male/sultan_six_2.mp3',
+              './assets/audio/male/sultan_six_3.mp3',
+              './assets/audio/male/m_sultan_six2.mp3',
+              './assets/audio/male/m_sultan_six3.mp3'
+            ],
+            win: [
+              './assets/audio/male/sultan_win_1.mp3'
+            ]
+          },
+          lines: {
+            six: ["হা হা! ক্ষমতা থাকলে ছক্কা নিজেই আসে!", "আবার ছক্কা! কেউ আমাকে থামাতে পারবে না!", "দেখ! ভাগ্যও সুলতান বসের কথা শোনে!"],
+            cut: ["হা হা হা! সুলতানের সামনে দাঁড়ানোর শাস্তি এইটা!", "তোর গুটি বিদায়! সিংহাসন শুধু আমার!", "খতম! আমার পথে এলে কেউ বাঁচে না!"],
+            hurt: ["কী সাহস! সুলতান বসের গুটিতে হাত দিলি?", "এই অপমানের বদলা আমি নেবই! মনে রাখিস!", "ভুল করলি! এখন আমার আসল রাগ দেখবি!"],
+            jora: ["দুই গুটি একসাথে! এই দেয়াল ভাঙার সাধ্য কারো নাই!"],
+            paka: ["বিজয়! সুলতান বস কখনো হারে না!"],
+            threeSix: ["ধুর! তিন ছক্কায় আমার চাল নষ্ট হলো!"],
+            win: ["বিজয়! সুলতান বস কখনো হারে না!"],
+            taunt: ["হা হা হা! বাচ্চা মানুষ, আমার সাথে খেলবি?", "হুঁ হুঁ! খেলা তো এখন আমার হাতের মুঠোয়!"]
+          }
+        },
+        {
+          id: 'kabila', gender: 'male', name: 'কাবিলা মিয়া', subtitle: 'নোয়াখালীর পাকা খেলোয়াড়',
+          avatarUrl: null,
+          portrait: makePortraitSVG({ id: 'kabila', bg1: '#22c55e', bg2: '#14532d', skin: '#cf9462', hair: '#1c1917', outfit: '#ca8a04', glasses: false, mustache: 'thick', accessory: 'scarf' }),
+          sfxProfile: { pitchMult: 1.25, timbre: 'sine', bassBoost: 0.9 },
+          voices: {
+            cut: [
+              './assets/audio/male/kabila_cut_1.mp3',
+              './assets/audio/male/kabila_cut_2.mp3',
+              './assets/audio/male/kabila_cut_3.mp3',
+              './assets/audio/male/m_kabila_cut2.mp3'
+            ],
+            hurt: [
+              './assets/audio/male/kabila_hurt_1.mp3',
+              './assets/audio/male/kabila_hurt_2.mp3',
+              './assets/audio/male/kabila_hurt_3.mp3'
+            ],
+            cry: [
+              './assets/audio/male/kabila_cry_1.mp3',
+              './assets/audio/male/kabila_cry_2.mp3'
+            ],
+            laugh: [
+              './assets/audio/male/kabila_laugh_1.mp3',
+              './assets/audio/male/kabila_laugh_2.mp3'
+            ],
+            warn: [
+              './assets/audio/male/kabila_warn_1.mp3'
+            ],
+            six: [
+              './assets/audio/male/kabila_six_1.mp3',
+              './assets/audio/male/kabila_six_2.mp3',
+              './assets/audio/male/kabila_six_3.mp3',
+              './assets/audio/male/m_kabila_six2.mp3',
+              './assets/audio/male/m_kabila_six3.mp3'
+            ],
+            win: [
+              './assets/audio/male/kabila_win_1.mp3'
+            ]
+          },
+          lines: {
+            six: ["আরে মিয়া! এক ছক্কায় খেলা জইমা গেছে!", "ওরে ছক্কা! চা-বিস্কুট আনো সবাই!", "হুররে! কাবিলার ভাগ্য আজকে দারুণ খুলছে!"],
+            cut: ["ওরে বাপরে! এক টোকায় তোর গুটি উড়াইয়া দিলাম!", "আরে ভাই, গুটি নিয়া বাড়ি যাও, চা খাও!", "ধপাস! কাবিলার হাতে পড়লে আর বাঁচন নাই!"],
+            hurt: ["হায় হায়! আমার সোনার গুটিডা খাইয়া দিলো রে!", "আরে আরে! এইডা কী করলা ভাই? মায়া দয়া নাই?", "ও মা গো! আমার মাথা ঘুইরা গেলো রে!"],
+            jora: ["দুই ভাই একসাথে! এই জোড়া কেউ ভাঙতে পারবা না!"],
+            paka: ["ইয়েস! কাবিলা মিয়া চ্যাম্পিয়ন! মিষ্টি খাওয়াও!"],
+            threeSix: ["আরে হায়! তিন ছক্কায় সব গেলো রে!"],
+            win: ["ইয়েস! কাবিলা মিয়া চ্যাম্পিয়ন! মিষ্টি খাওয়াও!"],
+            taunt: ["হি হি হি! দেখছো আমার বুদ্ধি কেমন?", "হা হা হা! আজকে সবাইরে হারাইয়া ছাড়ুম!"]
+          }
+        },
+        {
+          id: 'hero', gender: 'male', name: 'অ্যাকশন হিরো', subtitle: 'অন্যায় আমি সইব না!',
+          avatarUrl: null,
+          portrait: makePortraitSVG({ id: 'hero', bg1: '#3b82f6', bg2: '#1e3a8a', skin: '#e2ad7d', hair: '#171717', outfit: '#1d4ed8', glasses: true, pomp: true }),
+          sfxProfile: { pitchMult: 0.92, timbre: 'square', bassBoost: 1.2 },
+          voices: {
+            cut: [
+              './assets/audio/male/hero_cut_1.mp3',
+              './assets/audio/male/hero_cut_2.mp3',
+              './assets/audio/male/hero_cut_3.mp3',
+              './assets/audio/male/m_hero_cut2.mp3'
+            ],
+            hurt: [
+              './assets/audio/male/hero_hurt_1.mp3',
+              './assets/audio/male/hero_hurt_2.mp3',
+              './assets/audio/male/hero_hurt_3.mp3'
+            ],
+            cry: [
+              './assets/audio/male/hero_cry_1.mp3',
+              './assets/audio/male/hero_cry_2.mp3'
+            ],
+            laugh: [
+              './assets/audio/male/hero_laugh_1.mp3',
+              './assets/audio/male/hero_laugh_2.mp3'
+            ],
+            warn: [
+              './assets/audio/male/hero_warn_1.mp3'
+            ],
+            six: [
+              './assets/audio/male/hero_six_1.mp3',
+              './assets/audio/male/hero_six_2.mp3',
+              './assets/audio/male/hero_six_3.mp3',
+              './assets/audio/male/m_hero_six2.mp3',
+              './assets/audio/male/m_hero_six3.mp3'
+            ],
+            win: [
+              './assets/audio/male/hero_win_1.mp3'
+            ]
+          },
+          lines: {
+            six: ["দারুণ ছক্কা! আসল খেলা তো এখন শুরু!", "আবার ছক্কা! হিরো কখনো থেমে থাকে না!", "চমৎকার! সাহস থাকলে পথ নিজেই খুলে যায়!"],
+            cut: ["ডিশুম! অন্যায়ের শাস্তি পেয়েছো, সোজা ঘরে যাও!", "হিরোর সামনে টিকতে পারবে না! বিদায়!", "এক ঘুষিতে খেলা শেষ! এবার বাড়ি গিয়ে ভাবো!"],
+            hurt: ["পিছন থেকে আঘাত? সাহস থাকলে সামনে এসো!", "একটা ধাক্কায় হিরো থামে না! আবার আসছি!", "ঠিক আছে, হিসাবটা আমি পরে চুকিয়ে দেবো!"],
+            jora: ["আমার জোড়া তৈরি! এখন আর ভয় নেই!"],
+            paka: ["সত্য আর সাহসের জয়! সবাই তালি বাজান!"],
+            threeSix: ["উফ! তিন ছক্কায় চালটা হাতছাড়া হলো!"],
+            win: ["সত্য আর সাহসের জয়! সবাই তালি বাজান!"],
+            taunt: ["হা হা! এই না হলে আসল লড়াই!", "বাহ! খেলাটা দারুণ জমে উঠেছে!"]
+          }
+        },
+        {
+          id: 'shabnur', gender: 'female', name: 'শাবনূর পরী', subtitle: 'দেখো কেমন ছক্কা মারি!',
+          avatarUrl: null,
+          portrait: makePortraitSVG({ id: 'shabnur', bg1: '#a855f7', bg2: '#4c1d95', skin: '#ecc096', hair: '#1c1917', outfit: '#7e22ce', longHair: true, bindi: true, earring: true }),
+          sfxProfile: { pitchMult: 1.48, timbre: 'sine', bassBoost: 0.7 },
+          voices: {
+            cut: [
+              './assets/audio/female/shabnur_cut_1.mp3',
+              './assets/audio/female/shabnur_cut_2.mp3',
+              './assets/audio/female/shabnur_cut_3.mp3',
+              './assets/audio/female/f_shabnur_cut2.mp3'
+            ],
+            hurt: [
+              './assets/audio/female/shabnur_hurt_1.mp3',
+              './assets/audio/female/shabnur_hurt_2.mp3',
+              './assets/audio/female/shabnur_hurt_3.mp3'
+            ],
+            cry: [
+              './assets/audio/female/shabnur_cry_1.mp3',
+              './assets/audio/female/shabnur_cry_2.mp3'
+            ],
+            laugh: [
+              './assets/audio/female/shabnur_laugh_1.mp3',
+              './assets/audio/female/shabnur_laugh_2.mp3'
+            ],
+            warn: [
+              './assets/audio/female/shabnur_warn_1.mp3'
+            ],
+            six: [
+              './assets/audio/female/shabnur_six_1.mp3',
+              './assets/audio/female/shabnur_six_2.mp3',
+              './assets/audio/female/shabnur_six_3.mp3',
+              './assets/audio/female/f_shabnur_six2.mp3',
+              './assets/audio/female/f_shabnur_six3.mp3'
+            ],
+            win: [
+              './assets/audio/female/shabnur_win_1.mp3'
+            ]
+          },
+          lines: {
+            six: ["ইয়েস! দেখেছো আমার সুন্দর ছক্কা!", "হুররে! আবার ছক্কা! আজকে আমার দিন!", "ওয়াও! দারুণ ছক্কা পড়েছে তো!"],
+            cut: ["হাহা! বলেছিলাম না, আমার সামনে থেকো না!", "সরি গো! তোমার গুটিটা বাড়ি পাঠিয়ে দিলাম!", "টাটা! পরীর সাথে লাগলে এমনই হয়!"],
+            hurt: ["ইশ! এত দুষ্টু তুমি? আমার গুটি কেটে দিলে!", "আরে! একটুও মায়া হলো না তোমার?", "দেখো, আমি কিন্তু আর কথা বলবো না!"],
+            jora: ["আমার জোড়া হয়ে গেছে! এবার ছুঁয়ে দেখাও!"],
+            paka: ["আমি জিতে গেছি! সবাই এখন ট্রিট দাও!"],
+            threeSix: ["উফ! তিন ছক্কায় সব নষ্ট হয়ে গেলো!"],
+            win: ["আমি জিতে গেছি! সবাই এখন ট্রিট দাও!"],
+            taunt: ["হি হি! আমি কিন্তু দারুণ খেলছি!", "হা হা! কেউ আমাকে ধরতে পারবে না!"]
+          }
+        },
+        {
+          id: 'momtaz', gender: 'female', name: 'মমতাজ আপা', subtitle: 'ধৈর্যই আসল শক্তি',
+          avatarUrl: null,
+          portrait: makePortraitSVG({ id: 'momtaz', bg1: '#ec4899', bg2: '#831843', skin: '#e5b285', hair: '#1c1917', outfit: '#be185d', longHair: true, bindi: true, earring: true }),
+          sfxProfile: { pitchMult: 1.18, timbre: 'triangle', bassBoost: 0.85 },
+          voices: {
+            cut: [
+              './assets/audio/female/momtaz_cut_1.mp3',
+              './assets/audio/female/momtaz_cut_2.mp3',
+              './assets/audio/female/momtaz_cut_3.mp3',
+              './assets/audio/female/f_momtaz_cut2.mp3'
+            ],
+            hurt: [
+              './assets/audio/female/momtaz_hurt_1.mp3',
+              './assets/audio/female/momtaz_hurt_2.mp3',
+              './assets/audio/female/momtaz_hurt_3.mp3'
+            ],
+            cry: [
+              './assets/audio/female/momtaz_cry_1.mp3',
+              './assets/audio/female/momtaz_cry_2.mp3'
+            ],
+            laugh: [
+              './assets/audio/female/momtaz_laugh_1.mp3',
+              './assets/audio/female/momtaz_laugh_2.mp3'
+            ],
+            warn: [
+              './assets/audio/female/momtaz_warn_1.mp3'
+            ],
+            six: [
+              './assets/audio/female/momtaz_six_1.mp3',
+              './assets/audio/female/momtaz_six_2.mp3',
+              './assets/audio/female/momtaz_six_3.mp3',
+              './assets/audio/female/f_momtaz_six2.mp3',
+              './assets/audio/female/f_momtaz_six3.mp3'
+            ],
+            win: [
+              './assets/audio/female/momtaz_win_1.mp3'
+            ]
+          },
+          lines: {
+            six: ["ধৈর্যের ফল মিষ্টি, এই যে ছক্কা!", "আলহামদুলিল্লাহ! আবার ছক্কা পেয়ে গেলাম!", "দেখলে তো? মাথা ঠান্ডা রাখলে ছক্কা আসে!"],
+            cut: ["বেশি বাড়াবাড়ি করলে এমনই হয়! ঘরে যাও!", "বড় আপার সাথে চালাকি? গুটি নিয়ে বাড়ি যাও!", "শান্ত হয়ে ঘরে বসো বাবু, পরে আবার এসো!"],
+            hurt: ["হায় রে কপাল! আমার গুটিটা কেটে দিলো!", "বাহ! বড়দের গুটি কাটতে একটুও লজ্জা নেই?", "আচ্ছা ঠিক আছে, ধৈর্য ধরছি, সময় আমারও আসবে!"],
+            jora: ["জোড়া বেঁধে দিলাম! এবার নিরাপদে থাকবো!"],
+            paka: ["ধৈর্য ধরে খেললে জয় আসবেই! সাবাশ!"],
+            threeSix: ["হায় রে! তিন ছক্কায় চাল বাতিল হয়ে গেলো!"],
+            win: ["ধৈর্য ধরে খেললে জয় আসবেই! সাবাশ!"],
+            taunt: ["হুঁ হুঁ! অভিজ্ঞতার দাম আছে বাবু!", "হা হা! তাড়াহুড়ো করে কেউ জেতে না!"]
+          }
+        },
+        {
+          id: 'purnima', gender: 'female', name: 'চঞ্চলা পূর্ণিমা', subtitle: 'জোড়া ভেঙে দেখাও দেখি!',
+          avatarUrl: null,
+          portrait: makePortraitSVG({ id: 'purnima', bg1: '#14b8a6', bg2: '#134e4a', skin: '#ecc096', hair: '#1c1917', outfit: '#0d9488', longHair: true, bindi: true, earring: true }),
+          sfxProfile: { pitchMult: 1.62, timbre: 'sine', bassBoost: 0.65 },
+          voices: {
+            cut: [
+              './assets/audio/female/purnima_cut_1.mp3',
+              './assets/audio/female/purnima_cut_2.mp3',
+              './assets/audio/female/purnima_cut_3.mp3',
+              './assets/audio/female/f_purnima_cut2.mp3'
+            ],
+            hurt: [
+              './assets/audio/female/purnima_hurt_1.mp3',
+              './assets/audio/female/purnima_hurt_2.mp3',
+              './assets/audio/female/purnima_hurt_3.mp3'
+            ],
+            cry: [
+              './assets/audio/female/purnima_cry_1.mp3',
+              './assets/audio/female/purnima_cry_2.mp3'
+            ],
+            laugh: [
+              './assets/audio/female/purnima_laugh_1.mp3',
+              './assets/audio/female/purnima_laugh_2.mp3'
+            ],
+            warn: [
+              './assets/audio/female/purnima_warn_1.mp3'
+            ],
+            six: [
+              './assets/audio/female/purnima_six_1.mp3',
+              './assets/audio/female/purnima_six_2.mp3',
+              './assets/audio/female/purnima_six_3.mp3',
+              './assets/audio/female/f_purnima_six2.mp3',
+              './assets/audio/female/f_purnima_six3.mp3'
+            ],
+            win: [
+              './assets/audio/female/purnima_win_1.mp3'
+            ]
+          },
+          lines: {
+            six: ["ইয়েস ইয়েস! ছক্কা! ধরতে পারলে ধরো!", "উহু! আবার ছক্কা! আমি কিন্তু ছুটছি!", "মজা তো! ছক্কার ওপর ছক্কা!"],
+            cut: ["টাটা বাই বাই! তোমার গুটি উড়ে গেলো!", "ধপাস! আমার সাথে দুষ্টুমি করতে এসো না!", "হে হে! ধরতে গিয়ে নিজেই কাটা পড়লে!"],
+            hurt: ["ধ্যাৎ! এটা একদম ভালো করলে না তুমি!", "উফ! আমার গুটিটা কেন কাটলে গো?", "দাঁড়াও, এবার আমি তোমার পিছু ছাড়ছি না!"],
+            jora: ["জোড়া বানিয়েছি! পারলে ভেঙে দেখাও তো!"],
+            paka: ["হুররে! পূর্ণিমা জিতেছে! নাচো সবাই!"],
+            threeSix: ["ধ্যাৎ! তিন ছক্কায় চালটাই গেলো!"],
+            win: ["হুররে! পূর্ণিমা জিতেছে! নাচো সবাই!"],
+            taunt: ["হি হি হি! আমাকে আটকানো অসম্ভব!", "হা হা! কেমন জব্দ করলাম বলো!"]
+          }
+        },
+        {
+          id: 'moushumi', gender: 'female', name: 'মৌসুমী রানি', subtitle: 'পিছে আমি আছি!',
+          avatarUrl: null,
+          portrait: makePortraitSVG({ id: 'moushumi', bg1: '#f97316', bg2: '#7c2d12', skin: '#e8ba90', hair: '#1c1917', outfit: '#c2410c', longHair: true, bindi: true, earring: true }),
+          sfxProfile: { pitchMult: 1.35, timbre: 'triangle', bassBoost: 0.9 },
+          voices: {
+            cut: [
+              './assets/audio/female/moushumi_cut_1.mp3',
+              './assets/audio/female/moushumi_cut_2.mp3',
+              './assets/audio/female/moushumi_cut_3.mp3',
+              './assets/audio/female/f_moushumi_cut2.mp3'
+            ],
+            hurt: [
+              './assets/audio/female/moushumi_hurt_1.mp3',
+              './assets/audio/female/moushumi_hurt_2.mp3',
+              './assets/audio/female/moushumi_hurt_3.mp3'
+            ],
+            cry: [
+              './assets/audio/female/moushumi_cry_1.mp3',
+              './assets/audio/female/moushumi_cry_2.mp3'
+            ],
+            laugh: [
+              './assets/audio/female/moushumi_laugh_1.mp3',
+              './assets/audio/female/moushumi_laugh_2.mp3'
+            ],
+            warn: [
+              './assets/audio/female/moushumi_warn_1.mp3'
+            ],
+            six: [
+              './assets/audio/female/moushumi_six_1.mp3',
+              './assets/audio/female/moushumi_six_2.mp3',
+              './assets/audio/female/moushumi_six_3.mp3',
+              './assets/audio/female/f_moushumi_six2.mp3',
+              './assets/audio/female/f_moushumi_six3.mp3'
+            ],
+            win: [
+              './assets/audio/female/moushumi_win_1.mp3'
+            ]
+          },
+          lines: {
+            six: ["দারুণ! রানির হাতে ছক্কা মানায় ভালো!", "আবার ছক্কা! একদম রাজকীয় চাল!", "বাহ! ঠিক সময়েই ছক্কাটা এলো!"],
+            cut: ["রানির সাথে পাল্লা? এবার ঘরে গিয়ে বিশ্রাম নাও!", "চমৎকার! তোমার গুটিটা সরিয়ে দিলাম!", "এটাই আমার স্টাইল! সোজা বাড়ি ফিরে যাও!"],
+            hurt: ["বেশ! ভালো চাল দিয়েছো, এবার আমার পালা!", "রানির গুটি কাটলে? এর জবাব পাবে!", "একটা গুটি গেছে, খেলা এখনো শেষ হয়নি!"],
+            jora: ["রানির জোড়া! এখান থেকে নড়ানো সহজ নয়!"],
+            paka: ["রাজকীয় জয়! মুকুটটা আমারই থাকলো!"],
+            threeSix: ["উফ! তিন ছক্কায় চাল বাতিল!"],
+            win: ["রাজকীয় জয়! মুকুটটা আমারই থাকলো!"],
+            taunt: ["হা হা! এতো সহজ খেলা!", "হুঁ! বুদ্ধি থাকলে সবই সহজ!"]
+          }
+        }
+      ];
+
+      function renderCharAvatarHTML(charObj) {
+        if (charObj.avatarUrl) {
+          return `<img src="${charObj.avatarUrl}" alt="${charObj.name}" class="w-full h-full object-cover" />`;
+        }
+        return charObj.portrait;
+      }
+
+      /* =====================================================================
+         2. INITIALIZE AAA AUDIO + NON-OVERLAPPING VOICE QUEUE + VFX ENGINE
+      ===================================================================== */
+      const fx = window.LudoAAAFX.createEngine();
+      const sound = fx.sound;
+      const vfx = fx.vfx;
+      let voiceEnabled = true;
+      let muted = false;
+
+      function pickVoiceClip(slot) {
+        if (!slot) return null;
+        if (!Array.isArray(slot)) return slot;
+        if (slot.length === 0) return null;
+        if (slot.length === 1) return slot[0];
+        let idx = Math.floor(Math.random() * slot.length);
+        if (idx === slot._lastIdx) idx = (idx + 1 + Math.floor(Math.random() * (slot.length - 1))) % slot.length;
+        slot._lastIdx = idx;
+        return slot[idx];
+      }
+
+      let lastNormalVoiceTs = 0;
+      function playVoiceSafe(src, opts = {}) {
+        const clip = pickVoiceClip(src);
+        if (!voiceEnabled || muted || !clip) return;
+        const priority = opts.priority || 'normal';
+        // ZERO-LAG POLICY: Normal voiceovers NEVER queue behind an active clip (skip if busy or within 1.4s cooldown)
+        if (priority !== 'high') {
+          if (sound.voiceQueue && (sound.voiceQueue.isPlaying() || sound.voiceQueue.getQueueLength() > 0)) return;
+          const now = performance.now();
+          if (now - lastNormalVoiceTs < 3500) return;
+          lastNormalVoiceTs = now;
+        } else {
+          // High-priority moments (KO, Paka, Victory, Emotes) clear stale chatter immediately
+          if (sound.voiceQueue) sound.voiceQueue.clear();
+        }
+        sound.playVoice(clip, opts);
+      }
+
+      /* =====================================================================
+         3. EXACT 15x15 LUDO BOARD GEOMETRY
+      ===================================================================== */
+      const MAIN_TRACK = [
+        [1,6],[2,6],[3,6],[4,6],[5,6],
+        [6,5],[6,4],[6,3],[6,2],[6,1],[6,0],
+        [7,0],
+        [8,0],[8,1],[8,2],[8,3],[8,4],[8,5],
+        [9,6],[10,6],[11,6],[12,6],[13,6],[14,6],
+        [14,7],
+        [14,8],[13,8],[12,8],[11,8],[10,8],[9,8],
+        [8,9],[8,10],[8,11],[8,12],[8,13],[8,14],
+        [7,14],
+        [6,14],[6,13],[6,12],[6,11],[6,10],[6,9],
+        [5,8],[4,8],[3,8],[2,8],[1,8],[0,8],
+        [0,7],
+        [0,6]
+      ];
+
+      const SINGLE_SAFE_INDICES = new Set([0, 13, 26, 39]);
+      const DOUBLE_SAFE_INDICES = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
+      const STAR_INDICES = new Set([8, 21, 34, 47]);
+      function isSafeSquare(gIdx) {
+        return state.safeMode === 'double' ? DOUBLE_SAFE_INDICES.has(gIdx) : SINGLE_SAFE_INDICES.has(gIdx);
+      }
+
+      const SEAT_DEFS = [
+        {
+          id: 0, key: 'red', bnName: 'লাল ঘর',
+          color: '#dc2626', dark: '#7f1d1d', light: '#fee2e2',
+          startIdx: 39, yardBox: { x: 0, y: 9 },
+          yardSlots: [[1.65, 10.65], [4.35, 10.65], [1.65, 13.35], [4.35, 13.35]],
+          homePath: [[7,13],[7,12],[7,11],[7,10],[7,9]],
+          finishPos: [7, 7.85]
+        },
+        {
+          id: 1, key: 'green', bnName: 'সবুজ ঘর',
+          color: '#16a34a', dark: '#14532d', light: '#dcfce7',
+          startIdx: 0, yardBox: { x: 0, y: 0 },
+          yardSlots: [[1.65, 1.65], [4.35, 1.65], [1.65, 4.35], [4.35, 4.35]],
+          homePath: [[1,7],[2,7],[3,7],[4,7],[5,7]],
+          finishPos: [6.15, 7]
+        },
+        {
+          id: 2, key: 'yellow', bnName: 'হলুদ ঘর',
+          color: '#eab308', dark: '#a16207', light: '#fef9c3',
+          startIdx: 13, yardBox: { x: 9, y: 0 },
+          yardSlots: [[10.65, 1.65], [13.35, 1.65], [10.65, 4.35], [13.35, 4.35]],
+          homePath: [[7,1],[7,2],[7,3],[7,4],[7,5]],
+          finishPos: [7, 6.15]
+        },
+        {
+          id: 3, key: 'blue', bnName: 'নীল ঘর',
+          color: '#2563eb', dark: '#1e3a8a', light: '#dbeafe',
+          startIdx: 26, yardBox: { x: 9, y: 9 },
+          yardSlots: [[10.65, 10.65], [13.35, 10.65], [10.65, 13.35], [13.35, 13.35]],
+          homePath: [[13,7],[12,7],[11,7],[10,7],[9,7]],
+          finishPos: [7.85, 7]
+        }
+      ];
+
+      /* =====================================================================
+         4. APPLICATION & GAME STATE
+      ===================================================================== */
+      const lobbyConfig = {
+        ruleMode: 'bangla',
+        safeMode: 'single',
+        theme: 'antique',
+        playerCount: 4,
+        teamMode: false,
+        seats: [
+          { seatId: 0, type: 'human', charId: 'mastan' },
+          { seatId: 1, type: 'ai', charId: 'shabnur' },
+          { seatId: 2, type: 'ai', charId: 'sultan' },
+          { seatId: 3, type: 'ai', charId: 'purnima' }
+        ]
+      };
+
+      const state = {
+        active: false,
+        ruleMode: 'bangla',
+        safeMode: 'single',
+        teamMode: false,
+        theme: 'antique',
+        cutLockedToken: null,
+        fastSpeed: false,
+        players: [],
+        turnIdx: 0,
+        phase: 'WAIT_ROLL',
+        diceValue: 6,
+        sixStreak: 0,
+        bonusRolls: 0,
+        legalMoves: [],
+        pendingChoiceMoves: null,
+        finishOrder: [],
+        animToken: null,
+        rollAnim: { active: false, seatId: -1, startTs: 0, duration: 520, landTs: 0, rollingFace: 6, lastFaceSwapTs: 0 },
+        pulseTime: 0,
+        lastFrameTs: 0,
+        inStrikeCutscene: false
+      };
+
+      let rafId = null;
+      let aiTimer = null;
+      let toastTimer = null;
+      let strikeFallbackTimer = null;
+      let pendingAfterStrike = null;
+
+      /* =====================================================================
+         5. DOM REFERENCES
+      ===================================================================== */
+      const homeView = document.getElementById('homeView');
+      const btnHomeResume = document.getElementById('btnHomeResume');
+      const lobbyView = document.getElementById('lobbyView');
+      const gameView = document.getElementById('gameView');
+      const seatConfigGrid = document.getElementById('seatConfigGrid');
+      const boardStage = document.getElementById('boardStage');
+      const boardWrapper = document.getElementById('boardWrapper');
+      const canvas = document.getElementById('ludoCanvas');
+      const ctx = canvas.getContext('2d');
+      const turnStatusText = document.getElementById('turnStatusText');
+      const joraChoiceBar = document.getElementById('joraChoiceBar');
+      const choicePopupTitle = document.getElementById('choicePopupTitle');
+      const choicePopupButtons = document.getElementById('choicePopupButtons');
+      const btnCloseChoicePopup = document.getElementById('btnCloseChoicePopup');
+      const ruleBadge = document.getElementById('ruleBadge');
+
+      const strikeCutscene = document.getElementById('strikeCutscene');
+      const strikeTitleBanner = document.getElementById('strikeTitleBanner');
+      const strikeAttackerCard = document.getElementById('strikeAttackerCard');
+      const strikeVictimCard = document.getElementById('strikeVictimCard');
+      const strikeAttackerAvatar = document.getElementById('strikeAttackerAvatar');
+      const strikeVictimAvatar = document.getElementById('strikeVictimAvatar');
+      const strikeAttackerName = document.getElementById('strikeAttackerName');
+      const strikeVictimName = document.getElementById('strikeVictimName');
+      const strikeAttackerBubble = document.getElementById('strikeAttackerBubble');
+      const strikeVictimBubble = document.getElementById('strikeVictimBubble');
+
+      const dramaToast = document.getElementById('dramaToast');
+      const toastAvatar = document.getElementById('toastAvatar');
+      const toastSpeaker = document.getElementById('toastSpeaker');
+      const toastLine = document.getElementById('toastLine');
+
+      const rulesModal = document.getElementById('rulesModal');
+      const victoryModal = document.getElementById('victoryModal');
+      const victoryRankList = document.getElementById('victoryRankList');
+      const victoryQuote = document.getElementById('victoryQuote');
+
+      /* =====================================================================
+         6. LOBBY RENDERING & CONTROLS
+      ===================================================================== */
+      function activeSeatIdsForCount(count) {
+        if (count === 2) return [0, 2];
+        if (count === 3) return [0, 1, 2];
+        return [0, 1, 2, 3];
+      }
+
+      function renderLobbySeats() {
+        const activeIds = activeSeatIdsForCount(lobbyConfig.playerCount);
+        seatConfigGrid.innerHTML = '';
+
+        activeIds.forEach((seatId) => {
+          const def = SEAT_DEFS[seatId];
+          const seatCfg = lobbyConfig.seats[seatId];
+          const charObj = CHARACTERS.find((c) => c.id === seatCfg.charId) || CHARACTERS[0];
+
+          const card = document.createElement('div');
+          card.className = 'bg-amber-50/95 border-2 rounded-xl p-2 flex items-center gap-2.5 shadow-sm';
+          card.style.borderColor = def.color;
+
+          const charOptions = CHARACTERS.map((c) =>
+            `<option value="${c.id}" ${c.id === seatCfg.charId ? 'selected' : ''}>${c.gender === 'female' ? '👩' : '👨'} ${c.name}</option>`
+          ).join('');
+
+          card.innerHTML = `
+            <div class="w-11 h-11 rounded-full border-2 overflow-hidden shrink-0 shadow" style="border-color:${def.color}">
+              ${renderCharAvatarHTML(charObj)}
+            </div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full text-white" style="background:${def.color}">${def.bnName}${lobbyConfig.teamMode ? (seatId === 0 || seatId === 2 ? ' • দল ক' : ' • দল খ') : ''}</span>
+                <div class="inline-flex rounded-lg overflow-hidden border border-stone-300 text-[10px] font-bold shadow-xs">
+                  <button type="button" data-seat="${seatId}" data-type="human" class="seat-type-btn px-2.5 py-0.5 transition ${seatCfg.type === 'human' ? 'bg-emerald-600 text-white shadow-inner' : 'bg-stone-100 text-stone-400 hover:text-stone-700'}">👤 মানুষ</button>
+                  <button type="button" data-seat="${seatId}" data-type="ai" class="seat-type-btn px-2.5 py-0.5 transition ${seatCfg.type === 'ai' ? 'bg-blue-600 text-white shadow-inner' : 'bg-stone-100 text-stone-400 hover:text-stone-700'}">🤖 এআই</button>
+                </div>
+              </div>
+              <select data-seat="${seatId}" class="seat-char-select w-full text-xs font-semibold bg-white border border-amber-900/30 rounded-lg px-2 py-1 text-stone-900">
+                ${charOptions}
+              </select>
+            </div>
+          `;
+          seatConfigGrid.appendChild(card);
+        });
+
+        seatConfigGrid.querySelectorAll('.seat-type-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            sound.playUiClick();
+            lobbyConfig.seats[Number(btn.dataset.seat)].type = btn.dataset.type;
+            renderLobbySeats();
+          });
+        });
+
+        seatConfigGrid.querySelectorAll('.seat-char-select').forEach((sel) => {
+          sel.addEventListener('change', () => {
+            sound.playUiClick();
+            const cid = sel.value;
+            lobbyConfig.seats[Number(sel.dataset.seat)].charId = cid;
+            const chosen = CHARACTERS.find((c) => c.id === cid);
+            if (chosen && chosen.voices.cut) {
+              playVoiceSafe(chosen.voices.cut, { priority: 'high' });
+            }
+            renderLobbySeats();
+          });
+        });
+      }
+
+      document.querySelectorAll('.rule-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sound.playUiClick();
+          lobbyConfig.ruleMode = btn.dataset.rule;
+          document.querySelectorAll('.rule-btn').forEach((b) => {
+            const on = b.dataset.rule === lobbyConfig.ruleMode;
+            b.className = `rule-btn btn-3d py-1.5 px-1 rounded-lg text-[11px] font-bold border ${on ? 'bg-red-700 text-white border-red-900' : 'bg-white text-stone-800 border-amber-900/20'}`;
+          });
+        });
+      });
+
+      document.querySelectorAll('.safe-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sound.playUiClick();
+          lobbyConfig.safeMode = btn.dataset.safe;
+          document.querySelectorAll('.safe-btn').forEach((b) => {
+            const on = b.dataset.safe === lobbyConfig.safeMode;
+            b.className = `safe-btn btn-3d py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold border ${on ? 'bg-sky-700 text-white border-sky-950' : 'bg-white text-stone-800 border-amber-900/20'}`;
+          });
+        });
+      });
+
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sound.playUiClick();
+          lobbyConfig.theme = btn.dataset.theme;
+          document.body.classList.toggle('theme-rickshaw', lobbyConfig.theme === 'rickshaw');
+          document.querySelectorAll('.theme-btn').forEach((b) => {
+            const on = b.dataset.theme === lobbyConfig.theme;
+            b.className = `theme-btn btn-3d py-1.5 px-1 rounded-lg text-[11px] font-bold border ${on ? 'bg-amber-700 text-white border-amber-950' : 'bg-white text-stone-800 border-amber-900/20'}`;
+          });
+        });
+      });
+
+      document.querySelectorAll('.count-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sound.playUiClick();
+          const mode = btn.dataset.mode;
+          if (mode === '2v2') {
+            lobbyConfig.playerCount = 4;
+            lobbyConfig.teamMode = true;
+            // Automatically set all 4 seats to Human for local 2v2!
+            lobbyConfig.seats.forEach((st) => { st.type = 'human'; });
+          } else {
+            lobbyConfig.playerCount = Number(mode);
+            lobbyConfig.teamMode = false;
+          }
+          document.querySelectorAll('.count-btn').forEach((b) => {
+            const on = b.dataset.mode === mode;
+            b.className = `count-btn btn-3d py-1.5 rounded-lg text-[10px] font-bold border ${on ? 'bg-emerald-700 text-white border-emerald-950' : 'bg-white text-stone-800 border-amber-900/20'}`;
+          });
+          renderLobbySeats();
+        });
+      });
+
+      /* =====================================================================
+         7. START GAME & CORE LOGIC (BANGLA NIYOM + STANDARD)
+      ===================================================================== */
+      function startGame() {
+        sound.playLobbyStart();
+        if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+        closeStrikeCutscene(false);
+
+        state.active = true;
+        state.ruleMode = lobbyConfig.ruleMode;
+        state.safeMode = lobbyConfig.safeMode;
+        state.teamMode = lobbyConfig.teamMode;
+        state.cutLockedToken = null;
+        state.theme = lobbyConfig.theme;
+        document.body.classList.toggle('theme-rickshaw', state.theme === 'rickshaw');
+        rickshawCacheKey = '';
+        state.finishOrder = [];
+        state.turnIdx = 0;
+        state.phase = 'WAIT_ROLL';
+        state.diceValue = 6;
+        state.sixStreak = 0;
+        state.bonusRolls = 0;
+        state.legalMoves = [];
+        state.pendingChoiceMoves = null;
+        state.animToken = null;
+
+        const activeIds = activeSeatIdsForCount(lobbyConfig.playerCount);
+        state.players = activeIds.map((seatId) => {
+          const def = SEAT_DEFS[seatId];
+          const cfg = lobbyConfig.seats[seatId];
+          const charObj = CHARACTERS.find((c) => c.id === cfg.charId) || CHARACTERS[0];
+          return {
+            seatId, def, type: cfg.type, char: charObj,
+            teamId: (seatId === 0 || seatId === 2) ? 0 : 1,
+            hasOpened: false,
+            drySixCount: 0,
+            lastRoll: 0,
+            finished: false, kills: 0,
+            tokens: [{ id: 0, pos: -1 }, { id: 1, pos: -1 }, { id: 2, pos: -1 }, { id: 3, pos: -1 }]
+          };
+        });
+
+        homeView.classList.add('hidden');
+        lobbyView.classList.add('hidden');
+        victoryModal.classList.add('hidden');
+        gameView.classList.remove('hidden');
+        joraChoiceBar.classList.add('hidden');
+
+        ruleBadge.textContent = (state.ruleMode === 'bangla' ? 'বাংলা (জোড়া)' : 'সাধারণ') + (state.teamMode ? ' • ২v২ জুটি' : '');
+
+        for (let sid = 0; sid < 4; sid++) {
+          const pod = document.getElementById(`pod_${sid}`);
+          const p = state.players.find((pl) => pl.seatId === sid);
+          const diceEl = document.getElementById(`podDice_${sid}`);
+          if (p) {
+            pod.classList.remove('seat-empty');
+            document.getElementById(`podAvatar_${sid}`).innerHTML = renderCharAvatarHTML(p.char);
+            document.getElementById(`podName_${sid}`).textContent = state.teamMode ? `${p.char.name} (${p.teamId === 0 ? 'দল ক' : 'দল খ'})` : p.char.name;
+            renderDiceFace(diceEl, 6);
+          } else {
+            pod.classList.add('seat-empty');
+            document.getElementById(`podAvatar_${sid}`).innerHTML = '';
+            document.getElementById(`podName_${sid}`).textContent = 'খালি';
+            document.getElementById(`podMeta_${sid}`).textContent = '—';
+          }
+        }
+
+        requestAnimationFrame(() => {
+          resizeCanvas();
+          updateTurnUI();
+          startLoop();
+          const firstP = state.players[0];
+          showDrama(firstP, 'আসর শুরু! দেখি আজ কার কপালে ছক্কা আছে!');
+          if (firstP.type === 'ai') scheduleAI();
+        });
+      }
+
+      function globalSquareOf(player, pos) {
+        if (pos < 0 || pos > 50) return -1;
+        return (player.def.startIdx + pos) % 52;
+      }
+
+      function getMainTrackOccupancy() {
+        const map = new Map();
+        for (const p of state.players) {
+          for (const t of p.tokens) {
+            if (t.pos >= 0 && t.pos <= 50) {
+              const g = globalSquareOf(p, t.pos);
+              if (!map.has(g)) map.set(g, []);
+              map.get(g).push({ player: p, token: t });
+            }
+          }
+        }
+        return map;
+      }
+
+      function getPlayerTokensAtPos(player, pos) {
+        return player.tokens.filter((t) => t.pos === pos);
+      }
+
+      function isEnemy(p1, p2) {
+        if (p1.seatId === p2.seatId) return false;
+        if (state.teamMode && p1.teamId === p2.teamId) return false;
+        return true;
+      }
+
+      function getTeammate(player) {
+        if (!state.teamMode) return null;
+        return state.players.find((p) => p.teamId === player.teamId && p.seatId !== player.seatId) || null;
+      }
+
+      function isTeamSharedUnlocked(player) {
+        if (!state.teamMode) return false;
+        const mate = getTeammate(player);
+        return Boolean(mate && player.hasOpened && mate.hasOpened && !mate.finished);
+      }
+
+      function hasOpponentJoraAt(player, g, occMap) {
+        if (state.ruleMode !== 'bangla' || isSafeSquare(g)) return false;
+        const list = occMap.get(g);
+        if (!list) return false;
+        const counts = new Map();
+        for (const item of list) {
+          if (isEnemy(player, item.player)) {
+            counts.set(item.player.seatId, (counts.get(item.player.seatId) || 0) + 1);
+          }
+        }
+        for (const c of counts.values()) if (c >= 2) return true;
+        return false;
+      }
+
+      function computeMovesForOwner(ownerPlayer, dice, occ) {
+        const moves = [];
+        const isBangla = state.ruleMode === 'bangla';
+        const byPos = new Map();
+        for (const t of ownerPlayer.tokens) {
+          if (!byPos.has(t.pos)) byPos.set(t.pos, []);
+          byPos.get(t.pos).push(t);
+        }
+
+        for (const [pos, group] of byPos.entries()) {
+          if (pos === 56) continue;
+          if (pos === -1) {
+            if (dice === 6) {
+              for (const tok of group) {
+                moves.push({ ownerSeatId: ownerPlayer.seatId, tokenIds: [tok.id], fromPos: -1, targetPos: 0, steps: 1, isJoraMove: false, splitsJora: false });
+              }
+            }
+            continue;
+          }
+          if (pos >= 51) {
+            if (pos + dice <= 56) {
+              moves.push({ ownerSeatId: ownerPlayer.seatId, tokenIds: [group[0].id], fromPos: pos, targetPos: pos + dice, steps: dice, isJoraMove: false, splitsJora: false });
+            }
+            continue;
+          }
+
+          const gStart = globalSquareOf(ownerPlayer, pos);
+          const isSafe = isSafeSquare(gStart);
+          // RULE: On EVERY Safe Stop (including Start Square!), tokens are ALWAYS SINGLE!
+          // Jora ONLY forms on non-stop open squares!
+          const isJora = isBangla && !isSafe && group.length >= 2;
+
+          if (isJora) {
+            if (dice % 2 === 0) {
+              const halfSteps = dice / 2;
+              const target = pos + halfSteps;
+              if (target <= 56) {
+                moves.push({ ownerSeatId: ownerPlayer.seatId, tokenIds: [group[0].id, group[1].id], fromPos: pos, targetPos: target, steps: halfSteps, isJoraMove: true, splitsJora: false });
+              }
+            }
+            // If 3 tokens on an open square, the 3rd single token can still move normally
+            if (group.length === 3) {
+              const target = pos + dice;
+              if (target <= 56 && canSinglePassPath(ownerPlayer, pos, target, occ)) {
+                moves.push({ ownerSeatId: ownerPlayer.seatId, tokenIds: [group[2].id], fromPos: pos, targetPos: target, steps: dice, isJoraMove: false, splitsJora: false });
+              }
+            }
+          } else {
+            const target = pos + dice;
+            if (target <= 56 && canSinglePassPath(ownerPlayer, pos, target, occ)) {
+              moves.push({ ownerSeatId: ownerPlayer.seatId, tokenIds: [group[0].id], fromPos: pos, targetPos: target, steps: dice, isJoraMove: false, splitsJora: false });
+            }
+          }
+        }
+        return moves;
+      }
+
+      function computeLegalMoves(actingPlayer, dice) {
+        const occ = getMainTrackOccupancy();
+        // In 2v2: if actingPlayer has NOT rolled their first 6 yet, they MUST open their own token first!
+        if (state.teamMode && !actingPlayer.hasOpened) {
+          if (dice !== 6) return [];
+          return actingPlayer.tokens
+            .filter((t) => t.pos === -1)
+            .map((t) => ({ ownerSeatId: actingPlayer.seatId, tokenIds: [t.id], fromPos: -1, targetPos: 0, steps: 1, isJoraMove: false, splitsJora: false }));
+        }
+
+        const moves = computeMovesForOwner(actingPlayer, dice, occ);
+        // Once BOTH teammates have opened with a 6 (and teammate isn't finished), you can ALSO move teammate's tokens!
+        if (isTeamSharedUnlocked(actingPlayer)) {
+          const mate = getTeammate(actingPlayer);
+          if (mate) {
+            moves.push(...computeMovesForOwner(mate, dice, occ));
+          }
+        }
+        // Cut-Piece Cooldown Rule: the piece that just made a cut cannot move on the very next roll
+        // (unless all other pieces have already finished the journey!)
+        if (state.cutLockedToken) {
+          const lock = state.cutLockedToken;
+          return moves.filter((m) => !(m.ownerSeatId === lock.seatId && m.tokenIds.some((tid) => lock.tokenIds.includes(tid))));
+        }
+        return moves;
+      }
+
+      function canSinglePassPath(player, fromPos, toPos, occ) {
+        if (state.ruleMode !== 'bangla') return true;
+        const limit = Math.min(toPos, 50);
+        for (let p = fromPos + 1; p <= limit; p++) {
+          if (hasOpponentJoraAt(player, globalSquareOf(player, p), occ)) return false;
+        }
+        return true;
+      }
+
+      /* =====================================================================
+         8. CORNER DICE ROLL & TURN FLOW
+      ===================================================================== */
+      const CUBE_ROTATIONS = {
+        1: 'rotateX(0deg) rotateY(0deg)',
+        2: 'rotateX(0deg) rotateY(-90deg)',
+        3: 'rotateX(-90deg) rotateY(0deg)',
+        4: 'rotateX(90deg) rotateY(0deg)',
+        5: 'rotateX(0deg) rotateY(90deg)',
+        6: 'rotateX(0deg) rotateY(180deg)'
+      };
+      function renderDiceFace(diceEl, val) {
+        if (!diceEl) return;
+        diceEl.style.transform = CUBE_ROTATIONS[val] || CUBE_ROTATIONS[6];
+      }
+
+      function triggerRoll(clickedSeatId = null) {
+        if (!state.active || state.phase !== 'WAIT_ROLL' || state.inStrikeCutscene) return;
+        const player = state.players[state.turnIdx];
+        if (!player || player.finished) return;
+        if (clickedSeatId !== null && clickedSeatId !== player.seatId) return;
+
+        sound.playDiceCupShake();
+        state.phase = 'ROLLING';
+        joraChoiceBar.classList.add('hidden');
+
+        const rollDuration = state.fastSpeed ? 340 : 560;
+        const nowTs = performance.now();
+        state.rollAnim = {
+          active: true,
+          seatId: player.seatId,
+          startTs: nowTs,
+          duration: rollDuration,
+          landTs: 0,
+          rollingFace: 1 + Math.floor(Math.random() * 6),
+          lastFaceSwapTs: nowTs
+        };
+
+        const activeDice = document.getElementById(`podDice_${player.seatId}`);
+        const activeStage = document.getElementById(`diceStage_${player.seatId}`);
+        activeDice.classList.remove('ready-pulse', 'rolling', 'land-pop', 'six-glow');
+        if (activeStage) activeStage.classList.remove('shaking', 'land-slam');
+        void activeDice.offsetWidth;
+        if (activeStage) void activeStage.offsetWidth;
+        activeDice.classList.add('rolling');
+        if (activeStage) activeStage.classList.add('shaking');
+        activeDice.disabled = true;
+
+        setTimeout(() => {
+          activeDice.classList.remove('rolling');
+          if (activeStage) activeStage.classList.remove('shaking');
+          state.rollAnim.active = false;
+          state.rollAnim.landTs = performance.now();
+          finishDiceRoll();
+        }, rollDuration);
+      }
+
+      function finishDiceRoll() {
+        const player = state.players[state.turnIdx];
+        const activeDice = document.getElementById(`podDice_${player.seatId}`);
+        const val = rollSmartDice(player);
+        state.diceValue = val;
+        player.lastRoll = val;
+        renderDiceFace(activeDice, val);
+        activeDice.classList.remove('land-pop', 'six-glow');
+        void activeDice.offsetWidth;
+        activeDice.classList.add('land-pop');
+        if (val === 6) activeDice.classList.add('six-glow');
+        const stage = document.getElementById(`diceStage_${player.seatId}`);
+        if (stage) {
+          stage.classList.remove('land-slam');
+          void stage.offsetWidth;
+          stage.classList.add('land-slam');
+          const pop = document.createElement('span');
+          pop.className = 'dice-num-pop';
+          pop.textContent = val === 6 ? '৬! ★' : toBn(val);
+          stage.appendChild(pop);
+          setTimeout(() => pop.remove(), 860);
+        }
+        // Impact shockwave right at the active player's center yard die!
+        vfx.spawnShockwave(player.def.yardBox.x + 3, player.def.yardBox.y + 3, val === 6 ? '#fde047' : player.def.color, val === 6 ? 2.4 : 1.35);
+        if (val >= 4 && val < 6) {
+          vfx.spawnStarBurst(player.def.yardBox.x + 3, player.def.yardBox.y + 3, '#fbbf24', 7);
+        }
+        sound.playDiceLand(val);
+
+        if (val === 6) {
+          player.drySixCount = 0;
+          state.sixStreak++;
+          if (state.sixStreak >= 3) {
+            sound.playThreeSixCancel();
+            showDrama(player, pickRandom(player.char.lines.threeSix));
+            playVoiceSafe(player.char.gender === 'female' ? EVENT_VOICES.f_three_six : EVENT_VOICES.m_three_six, { priority: 'high' });
+            turnStatusText.textContent = `${player.char.name}: পরপর ৩ ছক্কা! সব দান বাতিল!`;
+            state.sixStreak = 0;
+            state.bonusRolls = 0;
+            setTimeout(() => advanceTurn(), state.fastSpeed ? 700 : 1200);
+            return;
+          }
+          vfx.spawnFloatingText(7.5, 7.5, 'ছক্কা! ★', '#fbbf24');
+          vfx.spawnStarBurst(player.def.yardBox.x + 3, player.def.yardBox.y + 3, '#fde047', 16);
+          vfx.spawnShockwave(player.def.yardBox.x + 3, player.def.yardBox.y + 3, '#fde047', 2.4);
+          showDrama(player, pickRandom(player.char.lines.six));
+          // Play character's own varied Six voiceover ~42% of the time (otherwise crisp varied SFX fanfare only!)
+          if (Math.random() < (state.sixStreak === 2 ? 0.65 : 0.42)) {
+            const pool = state.sixStreak === 2 ? player.char.voices.laugh : player.char.voices.six;
+            playVoiceSafe(pool, { priority: 'normal' });
+          }
+        } else {
+          player.drySixCount++;
+          state.sixStreak = 0;
+        }
+
+        const moves = computeLegalMoves(player, val);
+        state.legalMoves = moves;
+
+        if (moves.length === 0) {
+          const wasCutLocked = Boolean(state.cutLockedToken);
+          state.cutLockedToken = null;
+          if (val === 6) state.bonusRolls += 1;
+          if (state.bonusRolls > 0 && !player.finished) {
+            state.bonusRolls -= 1;
+            const totalLeft = state.bonusRolls + 1;
+            turnStatusText.textContent = wasCutLocked
+              ? `${player.char.name} ফেললেন ${toBn(val)} — কাটা গুটি এ দানে চলবে না! আরও ${toBn(totalLeft)}টি বোনাস দান আছে!`
+              : `${player.char.name} ফেললেন ${toBn(val)} — চাল নেই, তবে আরও ${toBn(totalLeft)}টি বোনাস দান আছে!`;
+            setTimeout(() => {
+              state.phase = 'WAIT_ROLL';
+              updateTurnUI(true);
+              if (player.type === 'ai') scheduleAI();
+            }, state.fastSpeed ? 500 : 900);
+            return;
+          }
+          turnStatusText.textContent = wasCutLocked
+            ? `${player.char.name} ফেললেন ${toBn(val)} — কাটা গুটি এ দানে চলবে না, অন্য চাল নেই! দান বাতিল!`
+            : `${player.char.name} ফেললেন ${toBn(val)} — কোনো চাল নেই!`;
+          setTimeout(() => advanceTurn(), state.fastSpeed ? 560 : 980);
+          return;
+        }
+
+        state.phase = 'SELECT_MOVE';
+        if (player.type === 'ai') {
+          turnStatusText.textContent = `${player.char.name} (${toBn(val)}) চালছেন...`;
+          aiTimer = setTimeout(() => {
+            executeMove(player, pickAIMove(player, moves));
+          }, state.fastSpeed ? 250 : 480);
+        } else {
+          if (moves.length === 1) {
+            turnStatusText.textContent = `দান ${toBn(val)} — গুটি এগোচ্ছে!`;
+            setTimeout(() => executeMove(player, moves[0]), 200);
+          } else {
+            turnStatusText.textContent = `দান ${toBn(val)}! হাইলাইট হওয়া গুটিতে ট্যাপ করুন।`;
+          }
+        }
+      }
+
+      /* =====================================================================
+         9. SMART AI MOVE EVALUATOR
+      ===================================================================== */
+      /* --- EXCITING DRAMA-WEIGHTED LUDO DICE ALGORITHM (UNPREDICTABLE, FAIR, THRILLING) --- */
+      function rollSmartDice(player) {
+        const occ = getMainTrackOccupancy();
+        const tokensOnBoard = player.tokens.filter((t) => t.pos >= 0 && t.pos < 56).length;
+        const tokensInYard = player.tokens.filter((t) => t.pos === -1).length;
+        const anyoneOpened = state.players.some((p) => p.tokens.some((t) => t.pos >= 0));
+
+        // 1. Base Weights: lively 6s & 1s so opening, escapes, and exact Paka finishes feel dynamic
+        const weights = [1.10, 1.0, 1.0, 1.0, 1.04, 1.24];
+
+        // 2. Opening & Yard-Trapped Pity Escalator (faster early-game action!)
+        if (!anyoneOpened) {
+          weights[5] *= 1.65;
+        } else if (tokensOnBoard === 0 && tokensInYard > 0) {
+          if (player.drySixCount === 1) weights[5] *= 1.35;
+          else if (player.drySixCount === 2) weights[5] *= 2.0;
+          else if (player.drySixCount === 3) weights[5] *= 3.0;
+          else if (player.drySixCount >= 4) weights[5] *= 4.8;
+        } else if (tokensInYard > 0 && player.drySixCount >= 4) {
+          weights[5] *= 1.35;
+        }
+
+        // 3. Unpredictable Drama Spark: probabilistically nudges capture/Paka/stop rolls (NEVER guaranteed!)
+        const allowCaptureSpark = Math.random() < 0.42;
+        for (let d = 1; d <= 6; d++) {
+          const simMoves = computeLegalMoves(player, d);
+          if (simMoves.length === 0) continue;
+          let canCut = false, canPaka = false, canSafe = false;
+          for (const m of simMoves) {
+            const owner = state.players.find((p) => p.seatId === m.ownerSeatId) || player;
+            if (m.targetPos === 56) canPaka = true;
+            if (m.targetPos >= 0 && m.targetPos <= 50) {
+              const gT = globalSquareOf(owner, m.targetPos);
+              if (isSafeSquare(gT)) canSafe = true;
+              else if ((occ.get(gT) || []).some((o) => isEnemy(owner, o.player))) canCut = true;
+            }
+          }
+          if (canCut && allowCaptureSpark) weights[d - 1] += 0.48;
+          if (canPaka && Math.random() < 0.55) weights[d - 1] += 0.34;
+          if (canSafe && Math.random() < 0.35) weights[d - 1] += 0.18;
+        }
+
+        // 4. Gentle Comeback Rubber-Banding (keeps trailing players in the fight!)
+        const myProg = player.tokens.reduce((acc, t) => acc + Math.max(0, t.pos), 0);
+        const maxProg = Math.max(...state.players.map((p) => p.tokens.reduce((acc, t) => acc + Math.max(0, t.pos), 0)));
+        if (maxProg - myProg > 45) {
+          weights[4] *= 1.15;
+          weights[5] *= 1.20;
+        }
+
+        // 5. Bangla Jora Briskness + Anti-Stale Streak Guard
+        if (state.sixStreak === 2) weights[5] *= 0.38;
+        if (state.ruleMode === 'bangla') {
+          const hasLockedJora = player.tokens.some((t) => {
+            if (t.pos < 0 || t.pos > 50) return false;
+            const g = globalSquareOf(player, t.pos);
+            return !isSafeSquare(g) && getPlayerTokensAtPos(player, t.pos).length >= 2;
+          });
+          if (hasLockedJora) {
+            weights[1] *= 1.16; weights[3] *= 1.16; weights[5] *= 1.14;
+          }
+        }
+        if (player.lastRoll >= 1 && player.lastRoll <= 5) {
+          weights[player.lastRoll - 1] *= 0.68;
+        }
+
+        const totalW = weights.reduce((a, b) => a + b, 0);
+        let r = Math.random() * totalW;
+        for (let i = 0; i < 6; i++) {
+          r -= weights[i];
+          if (r <= 0) return i + 1;
+        }
+        return 6;
+      }
+
+      /* --- TACTICAL BANGLADESHI LUDO AI v2 (THREAT RADAR + HUNTER + JORA + 2v2 SYNERGY) --- */
+      function computeThreatAtSquare(owner, gSq, occ, isJora) {
+        if (gSq < 0 || isSafeSquare(gSq)) return 0;
+        let threat = 0;
+        for (let back = 1; back <= 6; back++) {
+          const gBehind = (gSq - back + 52) % 52;
+          const list = occ.get(gBehind);
+          if (!list) continue;
+          const enemyCounts = new Map();
+          for (const item of list) {
+            if (isEnemy(owner, item.player)) {
+              enemyCounts.set(item.player.seatId, (enemyCounts.get(item.player.seatId) || 0) + 1);
+            }
+          }
+          for (const cnt of enemyCounts.values()) {
+            // If we are a Jora, only an enemy Jora can threaten us!
+            if (isJora) {
+              if (cnt >= 2 && back <= 3) threat += 35;
+            } else {
+              threat += (back <= 3 ? 28 : 20);
+            }
+          }
+        }
+        return threat;
+      }
+
+      function pickAIMove(actingPlayer, moves) {
+        const occ = getMainTrackOccupancy();
+        let bestMove = moves[0];
+        let bestScore = -99999;
+
+        for (const m of moves) {
+          const owner = state.players.find((p) => p.seatId === m.ownerSeatId) || actingPlayer;
+          let score = 0;
+          const activeCount = owner.tokens.filter((t) => t.pos >= 0 && t.pos < 56).length;
+
+          // 1. Exact Paka (Home) Finish — huge priority!
+          if (m.targetPos === 56) score += 180;
+
+          // 2. Bringing token out of yard on 6 (stronger when fewer than 3 tokens are out)
+          if (m.fromPos === -1) {
+            score += activeCount === 0 ? 150 : activeCount === 1 ? 105 : activeCount === 2 ? 78 : 52;
+          }
+
+          // 3. Entering Home Safe Stretch (pos 50 -> 51+) — locks token permanently safe!
+          if (m.fromPos <= 50 && m.targetPos >= 51) {
+            score += 120 + m.fromPos * 0.6;
+          }
+
+          // 4. Current Threat Escape Bonus (rescue endangered high-progress tokens!)
+          if (m.fromPos >= 0 && m.fromPos <= 50) {
+            const gFrom = globalSquareOf(owner, m.fromPos);
+            const currThreat = computeThreatAtSquare(owner, gFrom, occ, m.isJoraMove);
+            if (currThreat > 0) {
+              score += currThreat * (1.0 + m.fromPos / 45);
+            }
+            // Penalty for leaving a Safe Stop unless capturing or entering home
+            if (isSafeSquare(gFrom) && m.targetPos <= 50) {
+              score -= 18;
+            }
+          }
+
+          // 5. Target Square Evaluation (Captures, Safe Stops, Jora Defense, Stalking, Danger)
+          if (m.targetPos >= 0 && m.targetPos <= 50) {
+            const gTarget = globalSquareOf(owner, m.targetPos);
+            const targetIsSafe = isSafeSquare(gTarget);
+
+            if (targetIsSafe) {
+              score += 58;
+            } else {
+              const targetOcc = occ.get(gTarget) || [];
+              const enemiesHere = targetOcc.filter((o) => isEnemy(owner, o.player));
+              const distinctEnemySeats = new Set(enemiesHere.map((o) => o.player.seatId));
+              const isMixedStoppage = distinctEnemySeats.size >= 2 || (targetOcc.length >= 2 && !m.isJoraMove);
+              if (isMixedStoppage) {
+                // Mixed 2+ token square acts like a temporary safe stoppage (no capture)
+                score += 32;
+              } else if (enemiesHere.length > 0) {
+                // Capture! Extra bonus for cutting advanced enemies or double Jora kill!
+                const victimProgress = enemiesHere[0].token.pos;
+                score += (enemiesHere.length >= 2 ? 250 : 175) + victimProgress * 1.1;
+              }
+
+              // Forming a Bangla Jora on open square
+              const alliesHere = targetOcc.filter((o) => o.player.seatId === owner.seatId);
+              const willBeJora = state.ruleMode === 'bangla' && (m.isJoraMove || alliesHere.length === 1);
+              if (state.ruleMode === 'bangla' && !m.isJoraMove && alliesHere.length === 1) {
+                // Great in mid-board (pos 10..42), less ideal right next to home entry
+                score += (m.targetPos <= 42 ? 42 : -15);
+              }
+
+              // Threat penalty on landing square!
+              const landThreat = computeThreatAtSquare(owner, gTarget, occ, willBeJora);
+              score -= landThreat * (0.85 + m.targetPos / 55);
+
+              // Stalking Bonus: landing 1..6 squares behind an exposed enemy token
+              for (let ahead = 1; ahead <= 6; ahead++) {
+                const gAhead = (gTarget + ahead) % 52;
+                if (isSafeSquare(gAhead)) continue;
+                const aheadEnemies = (occ.get(gAhead) || []).filter((o) => isEnemy(owner, o.player));
+                if (aheadEnemies.length > 0) {
+                  score += 24 + aheadEnemies[0].token.pos * 0.35;
+                  break;
+                }
+              }
+            }
+          }
+
+          // 6. Progress tie-breaker + tiny organic variance
+          score += m.targetPos * 0.55 + Math.random() * 4;
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestMove = m;
+          }
+        }
+        return bestMove;
+      }
+
+      /* =====================================================================
+         10. STEP-BY-STEP HOP ANIMATION, STRIKE CUTSCENE & VFX
+      ===================================================================== */
+      function getTokenGridXY(player, pos, tokenId) {
+        if (pos === -1) return [...player.def.yardSlots[tokenId]];
+        if (pos >= 0 && pos <= 50) {
+          const g = globalSquareOf(player, pos);
+          return [MAIN_TRACK[g][0] + 0.5, MAIN_TRACK[g][1] + 0.5];
+        }
+        if (pos >= 51 && pos <= 55) {
+          const hp = player.def.homePath[pos - 51];
+          return [hp[0] + 0.5, hp[1] + 0.5];
+        }
+        return [player.def.finishPos[0] + 0.5, player.def.finishPos[1] + 0.5];
+      }
+
+      function executeMove(actingPlayer, move) {
+        if (state.phase !== 'SELECT_MOVE') return;
+        const owner = state.players.find((p) => p.seatId === move.ownerSeatId) || actingPlayer;
+        state.phase = 'ANIMATING';
+        state.legalMoves = [];
+        state.cutLockedToken = null;
+        state.pendingChoiceMoves = null;
+        joraChoiceBar.classList.add('hidden');
+
+        // Mark first-six opening for 2v2 team unlock!
+        const justOpened = (move.fromPos === -1 && !owner.hasOpened);
+        if (justOpened) {
+          owner.hasOpened = true;
+          if (isTeamSharedUnlocked(owner)) {
+            showDrama(owner, 'জুটি চালু! এখন পার্টনারের গুটিও চালানো যাবে!');
+            vfx.spawnFloatingText(7.5, 7.5, 'জুটি চালু! 🤝', '#fbbf24');
+          }
+        }
+
+        const pathPositions = move.fromPos === -1
+          ? [-1, 0]
+          : Array.from({ length: move.targetPos - move.fromPos + 1 }, (_, i) => move.fromPos + i);
+
+        let stepIdx = 0;
+        const stepDuration = state.fastSpeed ? 78 : 140;
+
+        function animateNextStep() {
+          if (stepIdx >= pathPositions.length - 1) {
+            state.animToken = null;
+            move.tokenIds.forEach((tid) => { owner.tokens[tid].pos = move.targetPos; });
+            const landXY = getTokenGridXY(owner, move.targetPos, move.tokenIds[0]);
+            vfx.spawnDustPuff(landXY[0], landXY[1]);
+            resolveLanding(actingPlayer, owner, move);
+            return;
+          }
+
+          const fromP = pathPositions[stepIdx];
+          const toP = pathPositions[stepIdx + 1];
+          const fromXY = getTokenGridXY(owner, fromP, move.tokenIds[0]);
+          const toXY = getTokenGridXY(owner, toP, move.tokenIds[0]);
+          const startTime = performance.now();
+
+          sound.playCharacterHop(stepIdx, owner.char.sfxProfile);
+          if (fromP === 50 && toP === 51) {
+            sound.playHomeStretch();
+            vfx.spawnStarBurst(toXY[0], toXY[1], owner.def.color, 14);
+            vfx.spawnFloatingText(toXY[0], toXY[1], 'নিরাপদ ঘর! 🛡️', '#16a34a');
+            playVoiceSafe(owner.char.voices.laugh, { priority: 'normal' });
+          }
+
+          state.animToken = { seatId: owner.seatId, tokenIds: move.tokenIds, fromXY, toXY, progress: 0 };
+
+          function tickStep(now) {
+            const t = Math.min(1, (now - startTime) / stepDuration);
+            if (state.animToken) state.animToken.progress = t;
+            if (t < 1) {
+              requestAnimationFrame(tickStep);
+            } else {
+              move.tokenIds.forEach((tid) => { owner.tokens[tid].pos = toP; });
+              vfx.spawnDustPuff(toXY[0], toXY[1], owner.def.light);
+              stepIdx++;
+              animateNextStep();
+            }
+          }
+          requestAnimationFrame(tickStep);
+        }
+
+        animateNextStep();
+      }
+
+      function launchStrikeCutscene(attacker, victim, capturedCount, victimMaxPos, onDone) {
+        state.inStrikeCutscene = true;
+        pendingAfterStrike = onDone;
+
+        strikeTitleBanner.textContent = capturedCount >= 2 ? '💥 ডাবল ডিশুম! জোড়া সাফ! 💥' : '💥 ডিশুম! গুটি সাফ! 💥';
+        strikeAttackerAvatar.innerHTML = renderCharAvatarHTML(attacker.char);
+        strikeVictimAvatar.innerHTML = renderCharAvatarHTML(victim.char);
+        strikeAttackerName.textContent = attacker.char.name;
+        strikeVictimName.textContent = victim.char.name;
+
+        const atkLine = pickRandom(attacker.char.lines.cut);
+        const vicLine = pickRandom(victim.char.lines.hurt);
+        strikeAttackerBubble.textContent = `“${atkLine}”`;
+        strikeVictimBubble.textContent = `“${vicLine}”`;
+        strikeAttackerBubble.style.opacity = '0';
+        strikeVictimBubble.style.opacity = '0';
+
+        strikeAttackerCard.classList.remove('anim-slam-left');
+        strikeVictimCard.classList.remove('anim-slam-right');
+        strikeAttackerAvatar.classList.remove('anim-talking');
+        strikeVictimAvatar.classList.remove('anim-talking', 'anim-recoil');
+        void strikeAttackerCard.offsetWidth;
+
+        strikeAttackerCard.classList.add('anim-slam-left');
+        strikeVictimCard.classList.add('anim-slam-right');
+        strikeCutscene.classList.remove('hidden');
+
+        // Synchronized non-overlapping KO Voice Exchange!
+        // Context-accurate reaction: crying/heartbroken ONLY when cut close to home (pos >= 34); otherwise indignant hurt!
+        const victimVoice = (victimMaxPos >= 34 && victim.char.voices.cry) ? victim.char.voices.cry : victim.char.voices.hurt;
+        if (voiceEnabled && !muted && attacker.char.voices.cut && victimVoice) {
+          sound.playKOExchange(pickVoiceClip(attacker.char.voices.cut), pickVoiceClip(victimVoice), {
+            gapMs: 180,
+            onAttackerStart: () => {
+              strikeAttackerBubble.style.opacity = '1';
+              strikeAttackerAvatar.classList.add('anim-talking');
+            },
+            onAttackerEnd: () => {
+              strikeAttackerAvatar.classList.remove('anim-talking');
+            },
+            onVictimStart: () => {
+              strikeVictimBubble.style.opacity = '1';
+              strikeVictimAvatar.classList.add('anim-recoil', 'anim-talking');
+            },
+            onVictimEnd: () => {
+              strikeVictimAvatar.classList.remove('anim-talking');
+              setTimeout(() => closeStrikeCutscene(true), 350);
+            }
+          });
+          // Hard safety cap so game never hangs
+          strikeFallbackTimer = setTimeout(() => closeStrikeCutscene(true), 8500);
+        } else {
+          // Visual-only timing when muted/voice off
+          setTimeout(() => { strikeAttackerBubble.style.opacity = '1'; strikeAttackerAvatar.classList.add('anim-talking'); }, 220);
+          setTimeout(() => {
+            strikeAttackerAvatar.classList.remove('anim-talking');
+            strikeVictimBubble.style.opacity = '1';
+            strikeVictimAvatar.classList.add('anim-recoil', 'anim-talking');
+          }, 1350);
+          strikeFallbackTimer = setTimeout(() => closeStrikeCutscene(true), 2700);
+        }
+      }
+
+      function closeStrikeCutscene(runCallback = true) {
+        if (strikeFallbackTimer) { clearTimeout(strikeFallbackTimer); strikeFallbackTimer = null; }
+        state.inStrikeCutscene = false;
+        strikeCutscene.classList.add('hidden');
+        if (sound.voiceQueue) sound.voiceQueue.clear();
+        strikeAttackerAvatar.classList.remove('anim-talking');
+        strikeVictimAvatar.classList.remove('anim-talking', 'anim-recoil');
+        const cb = pendingAfterStrike;
+        pendingAfterStrike = null;
+        if (runCallback && typeof cb === 'function') cb();
+      }
+
+      function resolveLanding(actingPlayer, owner, move) {
+        let earnedRolls = (state.diceValue === 6 ? 1 : 0);
+        let capturedAny = false;
+        let victimPlayer = null;
+        let capturedCount = 0;
+        let victimMaxPos = 0;
+        const landXY = getTokenGridXY(owner, move.targetPos, move.tokenIds[0]);
+
+        // 1. Reached Home (Paka) -> +1 bonus roll!
+        if (move.targetPos === 56) {
+          earnedRolls += 1;
+          sound.playPaka();
+          playVoiceSafe(EVENT_VOICES.paka, { priority: 'high' });
+          vfx.spawnShockwave(landXY[0], landXY[1], '#fbbf24', 2.4);
+          vfx.spawnStarBurst(landXY[0], landXY[1], owner.def.color, 26);
+          vfx.spawnFloatingText(landXY[0], landXY[1], 'পাকা! ★', '#16a34a');
+          showDrama(owner, pickRandom(owner.char.lines.paka));
+        }
+
+        // 2. Main Track Events (Capture, Safe Stop, Jora)
+        if (move.targetPos >= 0 && move.targetPos <= 50) {
+          const gTarget = globalSquareOf(owner, move.targetPos);
+          const landedOnSafe = isSafeSquare(gTarget);
+
+          if (!landedOnSafe) {
+            // Collect all enemy tokens currently on gTarget & count all other tokens already sitting here
+            const enemyTokensHere = [];
+            let otherTokensCount = 0;
+            for (const pl of state.players) {
+              const plHere = pl.tokens.filter((t) => {
+                if (pl.seatId === owner.seatId && move.tokenIds.includes(t.id)) return false;
+                return t.pos >= 0 && t.pos <= 50 && globalSquareOf(pl, t.pos) === gTarget;
+              });
+              otherTokensCount += plHere.length;
+              if (isEnemy(owner, pl)) {
+                plHere.forEach((t) => enemyTokensHere.push({ opp: pl, token: t }));
+              }
+            }
+
+            const distinctEnemySeats = new Set(enemyTokensHere.map((e) => e.opp.seatId));
+            // Real-life Bangla 2v2 / multi-player rule:
+            // If 2+ tokens from different players (e.g. Blue + Green) or 2+ existing tokens (when landing single)
+            // already occupy this square, it acts as a Stoppage -> NOBODY gets cut!
+            const actsAsStoppage = distinctEnemySeats.size >= 2 || (otherTokensCount >= 2 && !move.isJoraMove);
+
+            if (actsAsStoppage && enemyTokensHere.length > 0) {
+              sound.playSafeStop();
+              vfx.spawnShockwave(landXY[0], landXY[1], '#38bdf8', 1.45);
+              vfx.spawnFloatingText(landXY[0], landXY[1], 'সেফ স্টপেজ! 🛡️', '#0284c7');
+            } else if (enemyTokensHere.length > 0) {
+              enemyTokensHere.forEach(({ opp, token: t }) => {
+                if (t.pos > victimMaxPos) victimMaxPos = t.pos;
+                const yardXY = getTokenGridXY(opp, -1, t.id);
+                t.pos = -1;
+                capturedCount++;
+                vfx.spawnKOTrajectory(landXY, yardXY, opp.def);
+                victimPlayer = opp;
+              });
+              capturedAny = true;
+              actingPlayer.kills += enemyTokensHere.length;
+            }
+          } else {
+            sound.playSafeStop();
+            vfx.spawnShockwave(landXY[0], landXY[1], '#fbbf24', 1.4);
+            if (move.isJoraMove) {
+              vfx.spawnFloatingText(landXY[0], landXY[1], 'স্টপেজে সিঙ্গেল!', '#16a34a');
+            }
+          }
+
+          if (capturedAny) {
+            earnedRolls += 1;
+            // Cut-Piece Cooldown: lock this cutting piece for the very next roll UNLESS all other pieces are already Paka!
+            let otherUnfinished = owner.tokens.filter((t) => t.pos !== 56 && !move.tokenIds.includes(t.id)).length;
+            if (isTeamSharedUnlocked(actingPlayer)) {
+              const mate = getTeammate(actingPlayer);
+              if (mate) {
+                otherUnfinished += mate.tokens.filter((t) => t.pos !== 56 && !(mate.seatId === owner.seatId && move.tokenIds.includes(t.id))).length;
+              }
+            }
+            state.cutLockedToken = otherUnfinished > 0
+              ? { seatId: owner.seatId, tokenIds: [...move.tokenIds] }
+              : null;
+            sound.playMegaStrike(capturedCount >= 2);
+            vfx.triggerFlash('#ffffff', 0.55);
+            vfx.spawnShockwave(landXY[0], landXY[1], '#ef4444', 2.6);
+            vfx.spawnStarBurst(landXY[0], landXY[1], '#fbbf24', 34);
+            vfx.spawnFloatingText(
+              landXY[0],
+              landXY[1],
+              earnedRolls >= 2 ? 'ছক্কা + কাটা! +২ দান! 🔥' : (capturedCount >= 2 ? 'ডাবল ডিশুম!' : 'ডিশুম!'),
+              '#dc2626'
+            );
+            triggerBoardShake();
+
+            updatePodsUI();
+            launchStrikeCutscene(actingPlayer, victimPlayer, capturedCount, victimMaxPos, () => {
+              continueAfterResolution(actingPlayer, owner, earnedRolls);
+            });
+            return;
+          } else if (state.ruleMode === 'bangla' && !landedOnSafe && !move.isJoraMove && getPlayerTokensAtPos(owner, move.targetPos).length === 2) {
+            // One-time dramatic slam + voiceover ONLY when forming a Jora!
+            sound.playJoraLock();
+            playVoiceSafe(EVENT_VOICES.jora, { priority: 'high' });
+            vfx.spawnShockwave(landXY[0], landXY[1], '#facc15', 2.2);
+            vfx.spawnStarBurst(landXY[0], landXY[1], '#f59e0b', 22);
+            vfx.spawnFloatingText(landXY[0], landXY[1], 'জোড়া! ⛓️', '#d97706');
+            showDrama(owner, pickRandom(owner.char.lines.jora));
+          }
+        }
+
+        continueAfterResolution(actingPlayer, owner, earnedRolls);
+      }
+
+      function continueAfterResolution(actingPlayer, owner, earnedRolls) {
+        if (earnedRolls > 0) {
+          state.bonusRolls += earnedRolls;
+        }
+
+        // Check if `owner` just finished all 4 tokens
+        if (!owner.finished && owner.tokens.every((t) => t.pos === 56)) {
+          owner.finished = true;
+          state.finishOrder.push(owner);
+          sound.playVictoryFanfare();
+          playVoiceSafe(owner.char.voices.win, { priority: 'high' });
+          showDrama(owner, pickRandom(owner.char.lines.win));
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
+          }
+
+          if (state.teamMode) {
+            // In 2v2: Team wins ONLY when BOTH teammates have finished all 4 tokens!
+            const mate = getTeammate(owner);
+            if (mate && mate.finished) {
+              showVictoryScreen(owner.teamId);
+              return;
+            }
+            // If actingPlayer themselves finished, they can no longer roll dice!
+            if (owner.seatId === actingPlayer.seatId) {
+              state.bonusRolls = 0;
+            }
+          } else {
+            const remaining = state.players.filter((p) => !p.finished);
+            if (remaining.length <= 1) {
+              if (remaining.length === 1) { remaining[0].finished = true; state.finishOrder.push(remaining[0]); }
+              showVictoryScreen();
+              return;
+            }
+            if (owner.seatId === actingPlayer.seatId) state.bonusRolls = 0;
+          }
+        }
+
+        updatePodsUI();
+
+        if (state.bonusRolls > 0 && !actingPlayer.finished) {
+          // Consume 1 roll from the bonus bank for the upcoming roll; remaining rolls stay banked!
+          state.bonusRolls -= 1;
+          state.phase = 'WAIT_ROLL';
+          if (state.diceValue !== 6) state.sixStreak = 0;
+          updateTurnUI(true);
+          if (actingPlayer.type === 'ai') scheduleAI();
+        } else {
+          state.sixStreak = 0;
+          state.bonusRolls = 0;
+          advanceTurn();
+        }
+      }
+
+      function advanceTurn() {
+        const total = state.players.length;
+        for (let step = 1; step <= total; step++) {
+          const next = (state.turnIdx + step) % total;
+          if (!state.players[next].finished) { state.turnIdx = next; break; }
+        }
+        state.phase = 'WAIT_ROLL';
+        state.bonusRolls = 0;
+        state.cutLockedToken = null;
+        state.legalMoves = [];
+        state.pendingChoiceMoves = null;
+        joraChoiceBar.classList.add('hidden');
+        updateTurnUI(false);
+
+        const curr = state.players[state.turnIdx];
+        if (curr && curr.type === 'ai') scheduleAI();
+      }
+
+      function scheduleAI() {
+        if (aiTimer) clearTimeout(aiTimer);
+        aiTimer = setTimeout(() => {
+          if (state.active && state.phase === 'WAIT_ROLL' && !state.inStrikeCutscene) {
+            triggerRoll(state.players[state.turnIdx].seatId);
+          }
+        }, state.fastSpeed ? 320 : 600);
+      }
+
+      /* =====================================================================
+         11. CANVAS INTERACTION
+      ===================================================================== */
+      canvas.addEventListener('click', (e) => {
+        if (!state.active || state.inStrikeCutscene) return;
+        const player = state.players[state.turnIdx];
+        if (!player || player.type !== 'human') return;
+        const rect = canvas.getBoundingClientRect();
+        const gx = ((e.clientX - rect.left) / rect.width) * 15;
+        const gy = ((e.clientY - rect.top) / rect.height) * 15;
+
+        // Only roll if the player taps directly on their own center-yard die!
+        if (state.phase === 'WAIT_ROLL') {
+          const dieX = player.def.yardBox.x + 3;
+          const dieY = player.def.yardBox.y + 3;
+          if (Math.hypot(gx - dieX, gy - dieY) <= 1.05) {
+            triggerRoll(player.seatId);
+          }
+          return;
+        }
+        if (state.phase !== 'SELECT_MOVE') return;
+
+        const matchingMoves = [];
+        for (const m of state.legalMoves) {
+          const owner = state.players.find((p) => p.seatId === m.ownerSeatId) || player;
+          const [tx, ty] = getTokenGridXY(owner, m.fromPos, m.tokenIds[0]);
+          const dist = Math.hypot(gx - tx, gy - ty);
+          if (dist <= 0.95) matchingMoves.push({ move: m, owner, dist });
+        }
+        if (matchingMoves.length === 0) return;
+
+        matchingMoves.sort((a, b) => a.dist - b.dist);
+
+        // Deduplicate by distinct (ownerSeatId, fromPos, isJoraMove) within the closest tapped square
+        const closestDist = matchingMoves[0].dist;
+        const nearMatches = matchingMoves.filter((x) => x.dist <= Math.max(0.55, closestDist + 0.35));
+        const uniqueMap = new Map();
+        for (const item of nearMatches) {
+          const key = item.move.fromPos === -1 ? `${item.move.ownerSeatId}_Y_${item.move.tokenIds[0]}` : `${item.move.ownerSeatId}_${item.move.fromPos}_${item.move.isJoraMove ? 'J' : 'S'}`;
+          if (!uniqueMap.has(key)) uniqueMap.set(key, item);
+        }
+        const uniqueChoices = Array.from(uniqueMap.values());
+
+        sound.playUiClick();
+        if (uniqueChoices.length > 1) {
+          openTokenChoicePopup(player, uniqueChoices);
+          return;
+        }
+
+        executeMove(player, uniqueChoices[0].move);
+      });
+
+      function openTokenChoicePopup(actingPlayer, choices) {
+        state.pendingChoiceMoves = choices;
+        const hasPartnerChoice = choices.some((c) => c.owner.seatId !== actingPlayer.seatId);
+        choicePopupTitle.textContent = hasPartnerChoice ? '🤝 কোন গুটি চালাবেন?' : '⛓️ কীভাবে চালাবেন?';
+        choicePopupButtons.innerHTML = '';
+
+        // Put acting player's own tokens first for easy thumb access
+        const ordered = [...choices].sort((a, b) => {
+          const aOwn = a.owner.seatId === actingPlayer.seatId ? 0 : 1;
+          const bOwn = b.owner.seatId === actingPlayer.seatId ? 0 : 1;
+          if (aOwn !== bOwn) return aOwn - bOwn;
+          return (b.move.isJoraMove ? 1 : 0) - (a.move.isJoraMove ? 1 : 0);
+        });
+
+        ordered.forEach((item) => {
+          const isOwn = item.owner.seatId === actingPlayer.seatId;
+          const roleLabel = state.teamMode
+            ? (isOwn ? 'নিজের গুটি' : 'পার্টনারের গুটি')
+            : item.owner.def.bnName;
+          const moveTag = item.move.isJoraMove
+            ? `জোড়া ×২ (+${toBn(item.move.steps)} ঘর)`
+            : (item.move.fromPos === -1 ? 'ঘর থেকে বের করুন' : `সিঙ্গেল (+${toBn(item.move.steps)} ঘর)`);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-3d w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-2 text-left transition active:scale-95';
+          btn.style.background = isOwn ? '#fffbeb' : '#f0f9ff';
+          btn.style.borderColor = item.owner.def.color;
+          btn.style.borderBottomColor = item.owner.def.dark;
+          btn.innerHTML = `
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="w-5 h-5 rounded-full shrink-0 border-2 shadow-inner flex items-center justify-center text-[9px] font-extrabold"
+                style="background:${item.owner.def.color}; border-color:${item.owner.def.innerDot || '#ffffff'}; color:${item.owner.def.innerDot || '#ffffff'}">
+                ${item.move.isJoraMove ? '২' : ''}
+              </span>
+              <span class="min-w-0">
+                <span class="block text-xs font-extrabold text-stone-900 truncate">${roleLabel} (${item.owner.def.bnName})</span>
+                <span class="block text-[10px] font-semibold text-stone-600 truncate">${item.owner.char.name} • ${moveTag}</span>
+              </span>
+            </span>
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg shrink-0" style="background:${item.owner.def.color}; color:${item.owner.def.innerDot || '#ffffff'}">চালুন</span>
+          `;
+          btn.addEventListener('click', () => {
+            sound.playUiClick();
+            joraChoiceBar.classList.add('hidden');
+            state.pendingChoiceMoves = null;
+            executeMove(actingPlayer, item.move);
+          });
+          choicePopupButtons.appendChild(btn);
+        });
+
+        joraChoiceBar.classList.remove('hidden');
+      }
+
+      btnCloseChoicePopup.addEventListener('click', () => {
+        sound.playUiClick();
+        joraChoiceBar.classList.add('hidden');
+        state.pendingChoiceMoves = null;
+      });
+      joraChoiceBar.addEventListener('click', (e) => {
+        if (e.target === joraChoiceBar) {
+          joraChoiceBar.classList.add('hidden');
+          state.pendingChoiceMoves = null;
+        }
+      });
+
+      /* =====================================================================
+         12. CANVAS RENDERING (AAA SUPERCELL POLISH + VFX LAYER)
+      ===================================================================== */
+      function resizeCanvas() {
+        const rect = boardStage.getBoundingClientRect();
+        const size = Math.max(250, Math.floor(Math.min(rect.width - 2, rect.height - 2, 620)));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.style.width = `${size}px`;
+        canvas.style.height = `${size}px`;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawBoard(0.016);
+      }
+
+      function startLoop() {
+        if (rafId) cancelAnimationFrame(rafId);
+        state.lastFrameTs = performance.now();
+        function loop(ts) {
+          const dt = Math.min(0.05, (ts - state.lastFrameTs) / 1000);
+          state.lastFrameTs = ts;
+          state.pulseTime = ts * 0.006;
+          drawBoard(dt);
+          if (state.active) rafId = requestAnimationFrame(loop);
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function drawStar(cx, cy, r, color) {
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? r : r * 0.44;
+          const ang = (Math.PI / 5) * i - Math.PI / 2;
+          const x = cx + Math.cos(ang) * rad;
+          const y = cy + Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawCanvasYardDie(cx, cy, size, faceVal, def, opts) {
+        const { isRolling, rollProgress, sinceLand, isWaiting, isSix } = opts;
+        ctx.save();
+
+        // Expanding golden beacon ring when waiting to roll or when rolled a 6
+        if (isWaiting || isSix) {
+          const wave = (state.pulseTime * 0.45) % 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, size * (0.58 + wave * 0.42), 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(250, 204, 21, ${((1 - wave) * 0.85).toFixed(3)})`;
+          ctx.lineWidth = 2.8;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, size * 0.66, 0, Math.PI * 2);
+          ctx.fillStyle = isSix ? 'rgba(250, 204, 21, 0.30)' : 'rgba(250, 204, 21, 0.18)';
+          ctx.fill();
+        }
+
+        // Dynamic shake, jump, tilt, and elastic land squash-stretch
+        let ox = 0, oy = 0, lift = 0, rot = 0, sx = 1, sy = 1;
+        if (isRolling) {
+          const t = state.pulseTime * 5.2;
+          ox = Math.sin(t * 2.7) * size * 0.16;
+          oy = Math.cos(t * 3.1) * size * 0.12;
+          lift = Math.sin(rollProgress * Math.PI) * size * 0.34 + Math.abs(Math.sin(t * 1.9)) * size * 0.1;
+          rot = Math.sin(t * 2.3) * 0.44;
+          sx = 1 + Math.sin(t * 3.4) * 0.12;
+          sy = 1 - Math.sin(t * 3.4) * 0.12;
+        } else if (sinceLand < 320) {
+          const p = sinceLand / 320;
+          if (p < 0.35) {
+            const k = p / 0.35;
+            sx = 1 + 0.24 * Math.sin(k * Math.PI);
+            sy = 1 - 0.20 * Math.sin(k * Math.PI);
+          } else {
+            const k = (p - 0.35) / 0.65;
+            sx = 1 - 0.08 * Math.sin(k * Math.PI);
+            sy = 1 + 0.10 * Math.sin(k * Math.PI);
+            lift = Math.sin(k * Math.PI) * size * 0.12;
+          }
+        } else if (isWaiting) {
+          rot = Math.sin(state.pulseTime * 0.95) * 0.08;
+          const b = 1 + 0.05 * Math.sin(state.pulseTime * 1.3);
+          sx = b; sy = b;
+        }
+
+        // Ground shadow (shrinks & softens when lifted in air)
+        const shadowScale = Math.max(0.6, 1 - lift / (size * 0.9));
+        ctx.beginPath();
+        ctx.ellipse(cx + ox, cy + oy + size * 0.44, size * 0.46 * shadowScale, size * 0.18 * shadowScale, 0, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 0, 0, ${(0.36 * shadowScale).toFixed(3)})`;
+        ctx.fill();
+
+        ctx.translate(cx + ox, cy + oy - lift);
+        ctx.rotate(rot);
+        ctx.scale(sx, sy);
+
+        const half = size * 0.46;
+        const rad = size * 0.18;
+        const depth = size * 0.11;
+
+        function roundedRectPath(rx, ry, rw, rh, rr) {
+          ctx.beginPath();
+          ctx.moveTo(rx + rr, ry);
+          ctx.lineTo(rx + rw - rr, ry);
+          ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rr);
+          ctx.lineTo(rx + rw, ry + rh - rr);
+          ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rr, ry + rh);
+          ctx.lineTo(rx + rr, ry + rh);
+          ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rr);
+          ctx.lineTo(rx, ry + rr);
+          ctx.quadraticCurveTo(rx, ry, rx + rr, ry);
+          ctx.closePath();
+        }
+
+        // Chunky 3D Extruded Bottom Rim (gives solid physical cube feel!)
+        roundedRectPath(-half, -half + depth, half * 2, half * 2, rad);
+        ctx.fillStyle = isSix ? '#b45309' : '#78350f';
+        ctx.fill();
+
+        // Main Ivory Cube Top Face
+        roundedRectPath(-half, -half, half * 2, half * 2, rad);
+        const faceGrad = ctx.createLinearGradient(-half, -half, half, half);
+        faceGrad.addColorStop(0, '#ffffff');
+        faceGrad.addColorStop(0.55, '#fbf1da');
+        faceGrad.addColorStop(1, '#dec496');
+        ctx.fillStyle = faceGrad;
+        ctx.fill();
+        ctx.lineWidth = isSix ? 2.6 : 2;
+        ctx.strokeStyle = isSix ? '#facc15' : def.color;
+        ctx.stroke();
+
+        // Inner glossy top-left bevel highlight
+        roundedRectPath(-half + 2.5, -half + 2.5, half * 2 - 5, half * 2 - 5, rad * 0.8);
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Pips (1..6) with recessed 3D dot look
+        const pipCoords = {
+          1: [[0, 0]],
+          2: [[-0.5, -0.5], [0.5, 0.5]],
+          3: [[-0.5, -0.5], [0, 0], [0.5, 0.5]],
+          4: [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]],
+          5: [[-0.5, -0.5], [0.5, -0.5], [0, 0], [-0.5, 0.5], [0.5, 0.5]],
+          6: [[-0.5, -0.54], [0.5, -0.54], [-0.5, 0], [0.5, 0], [-0.5, 0.54], [0.5, 0.54]]
+        }[faceVal] || [[0, 0]];
+
+        const pipR = faceVal === 1 ? size * 0.125 : size * 0.088;
+        const pipColor = (faceVal === 1 || faceVal === 6) ? '#dc2626' : '#1c1917';
+        for (const [px, py] of pipCoords) {
+          const dx = px * half * 0.96;
+          const dy = py * half * 0.96;
+          ctx.beginPath();
+          ctx.arc(dx, dy + 0.8, pipR, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.65)';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(dx, dy, pipR, 0, Math.PI * 2);
+          ctx.fillStyle = pipColor;
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      /* --- AUTHENTIC DHAKA RICKSHAW ART PAINTER (Offscreen Cached at 60fps) --- */
+      const rickshawCacheCanvas = document.createElement('canvas');
+      let rickshawCacheKey = '';
+
+      function paintFolkFlower(g, cx, cy, r, petalColor, centerColor, numPetals = 8, withTicks = true) {
+        g.save();
+        g.translate(cx, cy);
+        if (withTicks) {
+          // Radiating black folk brush-ticks (classic Dhaka rickshaw floral aura)
+          g.strokeStyle = '#18181b';
+          g.lineWidth = Math.max(0.9, r * 0.08);
+          g.lineCap = 'round';
+          const ticks = numPetals * 2;
+          for (let i = 0; i < ticks; i++) {
+            const a = (Math.PI * 2 * i) / ticks;
+            g.beginPath();
+            g.moveTo(Math.cos(a) * r * 1.02, Math.sin(a) * r * 1.02);
+            g.lineTo(Math.cos(a) * r * 1.28, Math.sin(a) * r * 1.28);
+            g.stroke();
+          }
+        }
+        // Outer petals with crisp dark folk outlines
+        for (let i = 0; i < numPetals; i++) {
+          const a = (Math.PI * 2 * i) / numPetals;
+          g.save();
+          g.rotate(a);
+          g.beginPath();
+          g.ellipse(r * 0.56, 0, r * 0.48, r * 0.26, 0, 0, Math.PI * 2);
+          g.fillStyle = petalColor;
+          g.fill();
+          g.lineWidth = Math.max(0.9, r * 0.08);
+          g.strokeStyle = '#18181b';
+          g.stroke();
+          // Bright white/highlight tip stroke inside petal
+          g.beginPath();
+          g.ellipse(r * 0.64, 0, r * 0.24, r * 0.10, 0, 0, Math.PI * 2);
+          g.fillStyle = 'rgba(255,255,255,0.72)';
+          g.fill();
+          g.restore();
+        }
+        // Dotted folk flower center
+        g.beginPath();
+        g.arc(0, 0, r * 0.34, 0, Math.PI * 2);
+        g.fillStyle = centerColor;
+        g.fill();
+        g.lineWidth = Math.max(1, r * 0.09);
+        g.strokeStyle = '#18181b';
+        g.stroke();
+        g.fillStyle = '#ffffff';
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI * 2 * i) / 6;
+          g.beginPath();
+          g.arc(Math.cos(a) * r * 0.16, Math.sin(a) * r * 0.16, Math.max(0.8, r * 0.055), 0, Math.PI * 2);
+          g.fill();
+        }
+        g.restore();
+      }
+
+      function paintFolkLotus(g, cx, cy, r, primaryColor, highlightColor) {
+        g.save();
+        g.translate(cx, cy);
+        // Emerald leaves flanking the lotus
+        [-1, 1].forEach((dir) => {
+          g.save();
+          g.rotate(dir * 0.92);
+          g.beginPath();
+          g.moveTo(0, 0);
+          g.quadraticCurveTo(dir * r * 0.5, -r * 0.9, 0, -r * 1.18);
+          g.quadraticCurveTo(-dir * r * 0.3, -r * 0.7, 0, 0);
+          g.fillStyle = '#15803d';
+          g.fill();
+          g.lineWidth = Math.max(0.9, r * 0.07);
+          g.strokeStyle = '#052e16';
+          g.stroke();
+          g.restore();
+        });
+        // Multi-layer blooming Shapla/Padma petals
+        const angles = [-0.72, -0.36, 0, 0.36, 0.72];
+        angles.forEach((ang, idx) => {
+          const scale = idx === 2 ? 1.05 : (idx === 1 || idx === 3 ? 0.94 : 0.80);
+          g.save();
+          g.rotate(ang);
+          g.beginPath();
+          g.moveTo(0, r * 0.25);
+          g.quadraticCurveTo(-r * 0.34 * scale, -r * 0.45 * scale, 0, -r * 1.08 * scale);
+          g.quadraticCurveTo(r * 0.34 * scale, -r * 0.45 * scale, 0, r * 0.25);
+          g.closePath();
+          g.fillStyle = idx % 2 === 0 ? primaryColor : highlightColor;
+          g.fill();
+          g.lineWidth = Math.max(0.9, r * 0.075);
+          g.strokeStyle = '#18181b';
+          g.stroke();
+          g.restore();
+        });
+        g.restore();
+      }
+
+      function paintWhiteVineEdge(g, x1, y1, x2, y2, amp, waves) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        const ang = Math.atan2(dy, dx);
+        g.save();
+        g.translate(x1, y1);
+        g.rotate(ang);
+        g.beginPath();
+        const steps = waves * 12;
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const px = t * len;
+          const py = Math.sin(t * waves * Math.PI * 2) * amp;
+          if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+        }
+        g.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+        g.lineWidth = Math.max(1.2, amp * 0.42);
+        g.lineCap = 'round';
+        g.stroke();
+        // Alternating golden dots in wave troughs
+        g.fillStyle = '#fde047';
+        for (let i = 0; i < waves; i++) {
+          const px = ((i + 0.5) / waves) * len;
+          g.beginPath();
+          g.arc(px, 0, Math.max(1.2, amp * 0.34), 0, Math.PI * 2);
+          g.fill();
+        }
+        g.restore();
+      }
+
+      function buildRickshawBoardCache(size, dpr) {
+        const key = `${size}_${dpr}_${state.safeMode}`;
+        if (rickshawCacheKey === key) return;
+        rickshawCacheKey = key;
+        rickshawCacheCanvas.width = size * dpr;
+        rickshawCacheCanvas.height = size * dpr;
+        const g = rickshawCacheCanvas.getContext('2d');
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const cell = size / 15;
+
+        // Warm sunlit enamel yellow-cream base
+        g.fillStyle = '#fff5cc';
+        g.fillRect(0, 0, size, size);
+
+        // 1. Hand-Painted Enamel Home Yards with Vine Borders & Corner Lotus Blossoms!
+        const yardPalettes = [
+          { outer1: '#ef4444', outer2: '#b91c1c', flower1: '#38bdf8', flower2: '#fb7185' }, // Red yard
+          { outer1: '#22c55e', outer2: '#15803d', flower1: '#f43f5e', flower2: '#facc15' }, // Green yard
+          { outer1: '#facc15', outer2: '#ea580c', flower1: '#0ea5e9', flower2: '#ef4444' }, // Yellow yard
+          { outer1: '#3b82f6', outer2: '#1d4ed8', flower1: '#f97316', flower2: '#f43f5e' }  // Blue yard
+        ];
+
+        SEAT_DEFS.forEach((def, idx) => {
+          const pal = yardPalettes[idx];
+          const x = def.yardBox.x * cell, y = def.yardBox.y * cell, w = 6 * cell;
+
+          // Rich radial enamel frame
+          const rg = g.createRadialGradient(x + w * 0.5, y + w * 0.5, cell * 1.4, x + w * 0.5, y + w * 0.5, w * 0.72);
+          rg.addColorStop(0, pal.outer1);
+          rg.addColorStop(1, pal.outer2);
+          g.fillStyle = rg;
+          g.fillRect(x, y, w, w);
+
+          // White hand-painted vine-scroll ribbon along all 4 outer frame bands (like 1000038609.jpg!)
+          const band = cell * 0.33;
+          paintWhiteVineEdge(g, x + cell * 0.5, y + band, x + w - cell * 0.5, y + band, cell * 0.11, 5);
+          paintWhiteVineEdge(g, x + cell * 0.5, y + w - band, x + w - cell * 0.5, y + w - band, cell * 0.11, 5);
+          paintWhiteVineEdge(g, x + band, y + cell * 0.5, x + band, y + w - cell * 0.5, cell * 0.11, 5);
+          paintWhiteVineEdge(g, x + w - band, y + cell * 0.5, x + w - band, y + w - cell * 0.5, cell * 0.11, 5);
+
+          // Inner warm enamel yellow-to-cream panel
+          const pad = cell * 0.65;
+          const ix = x + pad, iy = y + pad, iw = w - pad * 2;
+          const ig = g.createRadialGradient(x + w * 0.5, y + w * 0.5, cell * 0.3, x + w * 0.5, y + w * 0.5, iw * 0.72);
+          ig.addColorStop(0, '#fffdf2');
+          ig.addColorStop(0.68, '#fef3c7');
+          ig.addColorStop(1, '#fde047');
+          g.fillStyle = ig;
+          g.fillRect(ix, iy, iw, iw);
+
+          // Decorative emerald vines curving along inner edges
+          g.save();
+          g.beginPath();
+          g.rect(ix + 1, iy + 1, iw - 2, iw - 2);
+          g.clip();
+
+          // 4 subtle folk blossoms tucked neatly in the 4 extreme corners of the inner yard panel
+          const cOff = cell * 0.36;
+          paintFolkFlower(g, ix + cOff, iy + cOff, cell * 0.34, pal.flower1, '#1e1b4b', 6, false);
+          paintFolkFlower(g, ix + iw - cOff, iy + cOff, cell * 0.34, pal.flower2, '#1e1b4b', 6, false);
+          paintFolkFlower(g, ix + cOff, iy + iw - cOff, cell * 0.34, pal.flower2, '#1e1b4b', 6, false);
+          paintFolkFlower(g, ix + iw - cOff, iy + iw - cOff, cell * 0.34, pal.flower1, '#1e1b4b', 6, false);
+
+          // Painted emerald leafy tendrils along top/bottom/side midpoints
+          [[ix + iw * 0.5, iy + cell * 0.24, Math.PI], [ix + iw * 0.5, iy + iw - cell * 0.24, 0],
+           [ix + cell * 0.24, iy + iw * 0.5, Math.PI / 2], [ix + iw - cell * 0.24, iy + iw * 0.5, -Math.PI / 2]
+          ].forEach(([lx, ly, rot]) => {
+            g.save();
+            g.translate(lx, ly);
+            g.rotate(rot);
+            paintFolkLotus(g, 0, 0, cell * 0.30, pal.flower2, '#fef08a');
+            g.restore();
+          });
+          g.restore();
+
+          // Bold ink + gold inner border
+          g.strokeStyle = '#18181b';
+          g.lineWidth = 2.2;
+          g.strokeRect(ix, iy, iw, iw);
+
+          // Token slots with scalloped folk dot-rings
+          for (const [sx, sy] of def.yardSlots) {
+            const scx = sx * cell, scy = sy * cell, sr = cell * 0.52;
+            g.beginPath();
+            g.arc(scx, scy, sr + 3, 0, Math.PI * 2);
+            g.strokeStyle = '#15803d';
+            g.lineWidth = 1.6;
+            g.setLineDash([3, 3]);
+            g.stroke();
+            g.setLineDash([]);
+
+            g.beginPath();
+            g.arc(scx, scy, sr, 0, Math.PI * 2);
+            g.fillStyle = '#ffffff';
+            g.fill();
+            g.lineWidth = 2.4;
+            g.strokeStyle = def.color;
+            g.stroke();
+          }
+        });
+
+        // 2. 52 Track Cells with Vibrant Folk Outlines & Rickshaw Marigold/Lotus Safe Stops
+        MAIN_TRACK.forEach(([col, row], idx) => {
+          const x = col * cell, y = row * cell;
+          let fill = '#fffbeb';
+          if (idx === 0) fill = SEAT_DEFS[1].color;
+          else if (idx === 13) fill = SEAT_DEFS[2].color;
+          else if (idx === 26) fill = SEAT_DEFS[3].color;
+          else if (idx === 39) fill = SEAT_DEFS[0].color;
+          else if (state.safeMode === 'double' && STAR_INDICES.has(idx)) fill = '#fde047';
+
+          g.fillStyle = fill;
+          g.fillRect(x, y, cell, cell);
+          g.strokeStyle = '#1e1b4b';
+          g.lineWidth = 1.25;
+          g.strokeRect(x, y, cell, cell);
+
+          if (state.safeMode === 'double' && STAR_INDICES.has(idx)) {
+            // Iconic Blue & Coral Rickshaw Marigold Flower (like 1000038609.jpg!)
+            paintFolkFlower(g, x + cell / 2, y + cell / 2, cell * 0.34, idx % 2 === 0 ? '#38bdf8' : '#fb7185', '#1e1b4b', 8, true);
+          } else if (idx === 0 || idx === 13 || idx === 26 || idx === 39) {
+            paintFolkFlower(g, x + cell / 2, y + cell / 2, cell * 0.31, '#ffffff', '#dc2626', 6, false);
+          }
+        });
+
+        // 3. 4 Home Stretches with Folk Scallop Dots
+        for (const def of SEAT_DEFS) {
+          def.homePath.forEach(([col, row]) => {
+            const x = col * cell, y = row * cell;
+            g.fillStyle = def.color;
+            g.fillRect(x, y, cell, cell);
+            // Delicate white folk diamond accent inside each home-stretch tile
+            g.beginPath();
+            g.moveTo(x + cell * 0.5, y + cell * 0.24);
+            g.lineTo(x + cell * 0.76, y + cell * 0.5);
+            g.lineTo(x + cell * 0.5, y + cell * 0.76);
+            g.lineTo(x + cell * 0.24, y + cell * 0.5);
+            g.closePath();
+            g.fillStyle = 'rgba(255,255,255,0.22)';
+            g.fill();
+            g.strokeStyle = '#1e1b4b';
+            g.lineWidth = 1.25;
+            g.strokeRect(x, y, cell, cell);
+          });
+        }
+
+        // 4. Center 3x3 Home Triangles + Iconic Blooming Red Shapla/Padma Lotus (1000038611.png!)
+        const cx = 7.5 * cell, cy = 7.5 * cell;
+        const x0 = 6 * cell, y0 = 6 * cell, x1 = 9 * cell, y1 = 9 * cell;
+        [
+          { color: SEAT_DEFS[1].color, pts: [[x0, y0], [x0, y1], [cx, cy]] },
+          { color: SEAT_DEFS[2].color, pts: [[x0, y0], [x1, y0], [cx, cy]] },
+          { color: SEAT_DEFS[3].color, pts: [[x1, y0], [x1, y1], [cx, cy]] },
+          { color: SEAT_DEFS[0].color, pts: [[x0, y1], [x1, y1], [cx, cy]] }
+        ].forEach((tr) => {
+          g.beginPath();
+          g.moveTo(tr.pts[0][0], tr.pts[0][1]);
+          g.lineTo(tr.pts[1][0], tr.pts[1][1]);
+          g.lineTo(tr.pts[2][0], tr.pts[2][1]);
+          g.closePath();
+          g.fillStyle = tr.color;
+          g.fill();
+          g.strokeStyle = '#18181b';
+          g.lineWidth = 1.8;
+          g.stroke();
+        });
+
+        // Sunburst rays behind the center Shapla Lotus
+        g.save();
+        g.translate(cx, cy);
+        g.strokeStyle = 'rgba(254, 240, 138, 0.85)';
+        g.lineWidth = 1.8;
+        for (let i = 0; i < 16; i++) {
+          const a = (Math.PI * 2 * i) / 16;
+          g.beginPath();
+          g.moveTo(Math.cos(a) * cell * 0.55, Math.sin(a) * cell * 0.55);
+          g.lineTo(Math.cos(a) * cell * 1.15, Math.sin(a) * cell * 1.15);
+          g.stroke();
+        }
+        g.restore();
+
+        // Blooming 12-petal Crimson & Gold Shapla Lotus around the Home medallion
+        paintFolkFlower(g, cx, cy, cell * 0.92, '#f43f5e', '#facc15', 10, false);
+
+        g.beginPath();
+        g.arc(cx, cy, cell * 0.58, 0, Math.PI * 2);
+        g.fillStyle = '#fef08a';
+        g.fill();
+        g.lineWidth = 2.4;
+        g.strokeStyle = '#7f1d1d';
+        g.stroke();
+        g.fillStyle = '#7f1d1d';
+        g.font = `800 ${Math.max(9, cell * 0.42)}px "Baloo Da 2", "Noto Sans Bengali", sans-serif`;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText('হোম', cx, cy + 1);
+      }
+
+      function drawBoard(dt) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const size = canvas.width / dpr;
+        const cell = size / 15;
+        const isAntique = state.theme === 'antique';
+        const isRickshaw = state.theme === 'rickshaw';
+        const activeTurnPlayer = state.active ? state.players[state.turnIdx] : null;
+
+        if (isRickshaw) {
+          buildRickshawBoardCache(size, dpr);
+          ctx.drawImage(rickshawCacheCanvas, 0, 0, size, size);
+        } else {
+          ctx.fillStyle = '#f6e7c8';
+          ctx.fillRect(0, 0, size, size);
+
+          for (const def of SEAT_DEFS) {
+            const x = def.yardBox.x * cell, y = def.yardBox.y * cell, w = 6 * cell;
+            ctx.fillStyle = def.color;
+            ctx.fillRect(x, y, w, w);
+
+            const pad = cell * 0.65;
+            ctx.fillStyle = '#faf0d7';
+            ctx.fillRect(x + pad, y + pad, w - pad * 2, w - pad * 2);
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x + pad + 2, y + pad + 2, w - pad * 2 - 4, w - pad * 2 - 4);
+
+            for (const [sx, sy] of def.yardSlots) {
+              ctx.beginPath();
+              ctx.arc(sx * cell, sy * cell, cell * 0.52, 0, Math.PI * 2);
+              ctx.fillStyle = def.light;
+              ctx.fill();
+              ctx.lineWidth = 2;
+              ctx.strokeStyle = def.color;
+              ctx.stroke();
+            }
+          }
+
+          // 52 Track Cells (Antique Cardboard)
+          const lineColor = '#78350f';
+          MAIN_TRACK.forEach(([col, row], idx) => {
+            const x = col * cell, y = row * cell;
+            let fill = '#fbf2dc';
+            if (idx === 0) fill = SEAT_DEFS[1].color;
+            else if (idx === 13) fill = SEAT_DEFS[2].color;
+            else if (idx === 26) fill = SEAT_DEFS[3].color;
+            else if (idx === 39) fill = SEAT_DEFS[0].color;
+            else if (state.safeMode === 'double' && STAR_INDICES.has(idx)) fill = '#fde68a';
+
+            ctx.fillStyle = fill;
+            ctx.fillRect(x, y, cell, cell);
+            ctx.strokeStyle = lineColor;
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x, y, cell, cell);
+
+            if (state.safeMode === 'double' && STAR_INDICES.has(idx)) {
+              const starTwinkle = 1 + 0.06 * Math.sin(state.pulseTime * 0.9 + idx);
+              drawStar(x + cell / 2, y + cell / 2, cell * 0.34 * starTwinkle, '#d97706');
+            }
+            else if (idx === 0 || idx === 13 || idx === 26 || idx === 39) drawStar(x + cell / 2, y + cell / 2, cell * 0.3, '#fef3c7');
+          });
+
+          // 4 Home Stretches
+          for (const def of SEAT_DEFS) {
+            def.homePath.forEach(([col, row]) => {
+              ctx.fillStyle = def.color;
+              ctx.globalAlpha = 0.86;
+              ctx.fillRect(col * cell, row * cell, cell, cell);
+              ctx.globalAlpha = 1;
+              ctx.strokeStyle = lineColor;
+              ctx.lineWidth = 1;
+              ctx.strokeRect(col * cell, row * cell, cell, cell);
+            });
+          }
+
+          // Center Home Triangles
+          const cx = 7.5 * cell, cy = 7.5 * cell;
+          const x0 = 6 * cell, y0 = 6 * cell, x1 = 9 * cell, y1 = 9 * cell;
+          [
+            { color: SEAT_DEFS[1].color, pts: [[x0, y0], [x0, y1], [cx, cy]] },
+            { color: SEAT_DEFS[2].color, pts: [[x0, y0], [x1, y0], [cx, cy]] },
+            { color: SEAT_DEFS[3].color, pts: [[x1, y0], [x1, y1], [cx, cy]] },
+            { color: SEAT_DEFS[0].color, pts: [[x0, y1], [x1, y1], [cx, cy]] }
+          ].forEach((tr) => {
+            ctx.beginPath();
+            ctx.moveTo(tr.pts[0][0], tr.pts[0][1]);
+            ctx.lineTo(tr.pts[1][0], tr.pts[1][1]);
+            ctx.lineTo(tr.pts[2][0], tr.pts[2][1]);
+            ctx.closePath();
+            ctx.fillStyle = tr.color;
+            ctx.fill();
+            ctx.strokeStyle = '#78350f';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          });
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, cell * 0.62, 0, Math.PI * 2);
+          ctx.fillStyle = '#fef3c7';
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = '#b45309';
+          ctx.stroke();
+          ctx.fillStyle = '#7f1d1d';
+          ctx.font = `700 ${Math.max(9, cell * 0.42)}px "Baloo Da 2", "Noto Sans Bengali", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('হোম', cx, cy + 1);
+        }
+
+        // Live Active-Turn Yard Spotlight, Glowing Corner Brackets & REAL Animated Tumbling 3D Die (works on BOTH themes!)
+        if (activeTurnPlayer && !activeTurnPlayer.finished) {
+          const def = activeTurnPlayer.def;
+          const x = def.yardBox.x * cell, y = def.yardBox.y * cell, w = 6 * cell;
+          const pad = cell * 0.65;
+          const ycx = x + w / 2, ycy = y + w / 2;
+          const glowPulse = 0.55 + 0.45 * Math.sin(state.pulseTime * 0.9);
+
+          const yardGrad = ctx.createRadialGradient(ycx, ycy, cell * 0.25, ycx, ycy, w * 0.55);
+          yardGrad.addColorStop(0, `rgba(250, 204, 21, ${(0.24 + glowPulse * 0.14).toFixed(3)})`);
+          yardGrad.addColorStop(1, 'rgba(250, 204, 21, 0.02)');
+          ctx.fillStyle = yardGrad;
+          ctx.fillRect(x + pad, y + pad, w - pad * 2, w - pad * 2);
+
+          ctx.save();
+          ctx.shadowColor = '#facc15';
+          ctx.shadowBlur = 14 + glowPulse * 8;
+          ctx.strokeStyle = '#fef08a';
+          ctx.lineWidth = 3.5;
+          ctx.strokeRect(x + 2.5, y + 2.5, w - 5, w - 5);
+          ctx.restore();
+
+          const bLen = cell * 0.72;
+          const bPulse = 0.65 + 0.35 * Math.sin(state.pulseTime * 1.4);
+          ctx.save();
+          ctx.strokeStyle = `rgba(254, 240, 138, ${bPulse.toFixed(3)})`;
+          ctx.lineWidth = 3.5;
+          ctx.lineCap = 'round';
+          const bx0 = x + pad + 5, by0 = y + pad + 5, bx1 = x + w - pad - 5, by1 = y + w - pad - 5;
+          [[bx0, by0, 1, 1], [bx1, by0, -1, 1], [bx0, by1, 1, -1], [bx1, by1, -1, -1]].forEach(([cxp, cyp, dx, dy]) => {
+            ctx.beginPath();
+            ctx.moveTo(cxp + dx * bLen, cyp);
+            ctx.lineTo(cxp, cyp);
+            ctx.lineTo(cxp, cyp + dy * bLen);
+            ctx.stroke();
+          });
+          ctx.restore();
+
+          const nowMs = performance.now();
+          const isRollingHere = state.rollAnim.active && state.rollAnim.seatId === def.id;
+          const sinceLand = state.rollAnim.landTs ? (nowMs - state.rollAnim.landTs) : 9999;
+
+          if (isRollingHere && nowMs - state.rollAnim.lastFaceSwapTs >= 55) {
+            state.rollAnim.rollingFace = 1 + ((state.rollAnim.rollingFace + Math.floor(Math.random() * 5)) % 6);
+            state.rollAnim.lastFaceSwapTs = nowMs;
+          }
+
+          const dieFace = isRollingHere ? state.rollAnim.rollingFace : (state.diceValue || 6);
+          drawCanvasYardDie(ycx, ycy, cell * 1.38, dieFace, def, {
+            isRolling: isRollingHere,
+            rollProgress: isRollingHere ? Math.min(1, (nowMs - state.rollAnim.startTs) / Math.max(1, state.rollAnim.duration)) : 0,
+            sinceLand,
+            isWaiting: state.phase === 'WAIT_ROLL',
+            isSix: !isRollingHere && state.phase !== 'WAIT_ROLL' && dieFace === 6
+          });
+        }
+
+        const currPlayer = state.players[state.turnIdx];
+
+        // Static Tokens Grouping
+        const cellBuckets = new Map();
+        const animSet = new Set();
+        if (state.animToken) state.animToken.tokenIds.forEach((tid) => animSet.add(`${state.animToken.seatId}_${tid}`));
+
+        for (const p of state.players) {
+          for (const t of p.tokens) {
+            if (animSet.has(`${p.seatId}_${t.id}`)) continue;
+            const [gx, gy] = getTokenGridXY(p, t.pos, t.id);
+            const key = `${gx.toFixed(2)}_${gy.toFixed(2)}`;
+            if (!cellBuckets.has(key)) cellBuckets.set(key, []);
+            cellBuckets.get(key).push({ player: p, token: t, gx, gy });
+          }
+        }
+
+        const movableTokenSet = new Set();
+        if (state.phase === 'SELECT_MOVE' && currPlayer && currPlayer.type === 'human') {
+          state.legalMoves.forEach((m) => m.tokenIds.forEach((tid) => movableTokenSet.add(`${m.ownerSeatId}_${tid}`)));
+        }
+
+        for (const items of cellBuckets.values()) {
+          const bySeat = new Map();
+          items.forEach((it) => {
+            if (!bySeat.has(it.player.seatId)) bySeat.set(it.player.seatId, []);
+            bySeat.get(it.player.seatId).push(it);
+          });
+
+          const renderUnits = [];
+          for (const list of bySeat.values()) {
+            const pos = list[0].token.pos;
+            const isBanglaJora = state.ruleMode === 'bangla' && pos >= 0 && pos <= 50 && !isSafeSquare(globalSquareOf(list[0].player, pos)) && list.length >= 2;
+            if (isBanglaJora) {
+              renderUnits.push({ player: list[0].player, tokens: list.slice(0, 2), isJora: true, gx: list[0].gx, gy: list[0].gy });
+              for (let k = 2; k < list.length; k++) renderUnits.push({ player: list[k].player, tokens: [list[k]], isJora: false, gx: list[k].gx, gy: list[k].gy });
+            } else {
+              list.forEach((it) => renderUnits.push({ player: it.player, tokens: [it], isJora: false, gx: it.gx, gy: it.gy }));
+            }
+          }
+
+          const n = renderUnits.length;
+          renderUnits.forEach((u, idx) => {
+            let ox = 0, oy = 0;
+            if (n === 2) { ox = (idx === 0 ? -0.2 : 0.2) * cell; oy = (idx === 0 ? -0.12 : 0.12) * cell; }
+            else if (n >= 3) {
+              const ang = (Math.PI * 2 * idx) / n;
+              ox = Math.cos(ang) * cell * 0.22;
+              oy = Math.sin(ang) * cell * 0.22;
+            }
+            const isMovable = u.tokens.some((it) => movableTokenSet.has(`${u.player.seatId}_${it.token.id}`));
+            const isPartnerToken = Boolean(state.teamMode && currPlayer && u.player.seatId !== currPlayer.seatId);
+            const breathe = isMovable ? (1 + 0.09 * (0.5 + 0.5 * Math.sin(state.pulseTime * 1.35))) : 1;
+            const gentleFloat = isMovable ? (0.045 * cell * (0.5 + 0.5 * Math.sin(state.pulseTime * 1.35))) : 0;
+            const isCutLocked = Boolean(
+              state.cutLockedToken &&
+              u.player.seatId === state.cutLockedToken.seatId &&
+              u.tokens.some((it) => state.cutLockedToken.tokenIds.includes(it.token.id))
+            );
+            drawTokenPiece(u.gx * cell + ox, u.gy * cell + oy - gentleFloat, cell * 0.37 * (n > 1 ? 0.82 : 1) * breathe, u.player.def, u.isJora, isMovable, isPartnerToken, isCutLocked);
+          });
+        }
+
+        // Animating Hopping Token (parabolic arc + dynamic ground shadow + glossy squash-stretch!)
+        if (state.animToken) {
+          const at = state.animToken;
+          const p = state.players.find((pl) => pl.seatId === at.seatId);
+          if (p) {
+            const x = (at.fromXY[0] + (at.toXY[0] - at.fromXY[0]) * at.progress) * cell;
+            const yBase = (at.fromXY[1] + (at.toXY[1] - at.fromXY[1]) * at.progress) * cell;
+            const arc = Math.sin(at.progress * Math.PI);
+            const hopLift = arc * cell * 0.56;
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(x, yBase + cell * 0.14, cell * (0.36 - arc * 0.12), cell * (0.18 - arc * 0.06), 0, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(0,0,0,${(0.36 - arc * 0.16).toFixed(3)})`;
+            ctx.fill();
+            ctx.translate(x, yBase - hopLift);
+            const stretchY = 1 + arc * 0.14 - (1 - arc) * 0.08;
+            const squashX = 1 / Math.sqrt(stretchY);
+            ctx.scale(squashX, stretchY);
+            drawTokenPiece(0, 0, cell * 0.42, p.def, at.tokenIds.length >= 2, false);
+            ctx.restore();
+          }
+        }
+
+        // AAA VFX Layer (Shockwaves, Dust Puffs, Star Bursts, Fiery KO Trajectories, Floating Text, Screen Flash!)
+        vfx.updateAndDraw(ctx, cell, dt);
+      }
+
+      function drawTokenPiece(x, y, r, def, isJora, isMovable, isPartnerToken = false, isCutLocked = false) {
+        ctx.save();
+        if (isMovable) {
+          // Lively, tactile AAA double-ripple + luminous aura (no frantic jumping!)
+          const wave1 = (state.pulseTime * 0.42) % 1;
+          const wave2 = (state.pulseTime * 0.42 + 0.5) % 1;
+          const pulseGlow = 0.65 + 0.35 * Math.sin(state.pulseTime * 1.15);
+
+          for (const w of [wave1, wave2]) {
+            const waveRadius = r * (1.12 + w * 0.72);
+            const waveAlpha = (1 - w) * 0.82;
+            ctx.beginPath();
+            ctx.arc(x, y, waveRadius, 0, Math.PI * 2);
+            ctx.strokeStyle = isPartnerToken
+              ? `rgba(56, 189, 248, ${waveAlpha.toFixed(3)})`
+              : `rgba(250, 204, 21, ${waveAlpha.toFixed(3)})`;
+            ctx.lineWidth = 2.6;
+            ctx.stroke();
+          }
+
+          // Luminous base halo around token (solid gold for own, dashed sky-blue for 2v2 partner)
+          ctx.save();
+          ctx.shadowColor = isPartnerToken ? '#38bdf8' : '#facc15';
+          ctx.shadowBlur = 10 + pulseGlow * 6;
+          ctx.beginPath();
+          ctx.arc(x, y, r * 1.26, 0, Math.PI * 2);
+          ctx.fillStyle = isPartnerToken
+            ? `rgba(56, 189, 248, ${(0.22 + pulseGlow * 0.14).toFixed(3)})`
+            : `rgba(250, 204, 21, ${(0.26 + pulseGlow * 0.16).toFixed(3)})`;
+          ctx.fill();
+          ctx.lineWidth = 2.6;
+          if (isPartnerToken) ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = isPartnerToken ? '#7dd3fc' : '#fef08a';
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+        }
+        // Clean static golden double-shield rim for Bangla Jora (no distracting spinning!)
+        if (isJora) {
+          ctx.beginPath();
+          ctx.arc(x, y, r * 1.18, 0, Math.PI * 2);
+          ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+        }
+
+        // 3D Ground Shadow
+        ctx.beginPath();
+        ctx.arc(x, y + r * 0.25, r * 0.98, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.38)';
+        ctx.fill();
+
+        // 3D Glossy Pawn Body
+        const grad = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.28, def.color);
+        grad.addColorStop(1, def.dark);
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.lineWidth = isJora ? 3 : 2.2;
+        ctx.strokeStyle = isJora ? '#fbbf24' : (def.innerDot ? '#422006' : '#ffffff');
+        ctx.stroke();
+
+        if (isJora) {
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = `800 ${Math.max(8, r * 1.08)}px "Baloo Da 2", "Noto Sans Bengali", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('×২', x, y + 1);
+        } else {
+          ctx.beginPath();
+          ctx.arc(x, y, r * 0.42, 0, Math.PI * 2);
+          ctx.fillStyle = def.innerDot || 'rgba(255,255,255,0.92)';
+          ctx.fill();
+        }
+        if (isMovable) {
+          // Crisp floating pointer chevron above movable token (arcade polish without frantic jumping!)
+          const chevBob = Math.sin(state.pulseTime * 1.65) * (r * 0.22);
+          const cyTop = y - r * 1.55 - chevBob;
+          ctx.beginPath();
+          ctx.moveTo(x - r * 0.42, cyTop - r * 0.34);
+          ctx.lineTo(x + r * 0.42, cyTop - r * 0.34);
+          ctx.lineTo(x, cyTop + r * 0.16);
+          ctx.closePath();
+          ctx.fillStyle = isPartnerToken ? '#38bdf8' : '#fde047';
+          ctx.fill();
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = '#78350f';
+          ctx.stroke();
+        }
+        if (isCutLocked) {
+          ctx.beginPath();
+          ctx.arc(x + r * 0.65, y - r * 0.65, r * 0.48, 0, Math.PI * 2);
+          ctx.fillStyle = '#1c1917';
+          ctx.fill();
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = '#facc15';
+          ctx.stroke();
+          ctx.font = `${Math.max(8, r * 0.58)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🔒', x + r * 0.65, y - r * 0.62);
+        }
+        ctx.restore();
+      }
+
+      /* =====================================================================
+         13. CORNER PODS UI & DRAMA TOASTS
+      ===================================================================== */
+      function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+      function triggerBoardShake() {
+        boardWrapper.classList.remove('shake-board');
+        void boardWrapper.offsetWidth;
+        boardWrapper.classList.add('shake-board');
+      }
+
+      const podBubbleTimers = {};
+      function showDrama(player, line) {
+        if (!player || !line) return;
+        const bubble = document.getElementById(`podBubble_${player.seatId}`);
+        const avatar = document.getElementById(`podAvatar_${player.seatId}`);
+        if (!bubble) return;
+        bubble.textContent = `“${line}”`;
+        bubble.classList.remove('hidden', 'show');
+        void bubble.offsetWidth;
+        bubble.classList.add('show');
+        if (avatar) avatar.classList.add('anim-talking');
+
+        if (podBubbleTimers[player.seatId]) clearTimeout(podBubbleTimers[player.seatId]);
+        podBubbleTimers[player.seatId] = setTimeout(() => {
+          bubble.classList.add('hidden');
+          bubble.classList.remove('show');
+          if (avatar) avatar.classList.remove('anim-talking');
+        }, 2850);
+      }
+
+      function updatePodsUI() {
+        const curr = state.players[state.turnIdx];
+        state.players.forEach((p) => {
+          const pod = document.getElementById(`pod_${p.seatId}`);
+          const meta = document.getElementById(`podMeta_${p.seatId}`);
+          const dice = document.getElementById(`podDice_${p.seatId}`);
+          const pakaCount = p.tokens.filter((t) => t.pos === 56).length;
+          meta.textContent = `পাকা: ${toBn(pakaCount)}/৪ • কাটা: ${toBn(p.kills)}`;
+
+          const isTurn = curr && curr.seatId === p.seatId && state.active && !p.finished;
+          pod.classList.toggle('active-turn', isTurn);
+
+          const canRoll = isTurn && p.type === 'human' && state.phase === 'WAIT_ROLL' && !state.inStrikeCutscene;
+          dice.disabled = !canRoll;
+          dice.classList.toggle('ready-pulse', canRoll);
+        });
+      }
+
+      function updateTurnUI(isBonus = false) {
+        updatePodsUI();
+        const p = state.players[state.turnIdx];
+        if (!p) return;
+        if (isBonus) {
+          const totalQueued = state.bonusRolls + 1;
+          const countTag = totalQueued > 1 ? ` (${toBn(totalQueued)}টি দান বাকি!)` : '';
+          turnStatusText.textContent = p.type === 'human'
+            ? `🎉 ${p.char.name}: বোনাস দান${countTag} ডাইসে ট্যাপ করুন!`
+            : `🎉 ${p.char.name} বোনাস দান পেয়েছেন${countTag}`;
+        } else {
+          turnStatusText.textContent = p.type === 'human'
+            ? `${p.char.name}-এর চাল — আপনার ডাইসে ট্যাপ করুন!`
+            : `${p.char.name} ডাইস চালছেন...`;
+        }
+      }
+
+      function showVictoryScreen(winningTeamId = null) {
+        state.phase = 'GAME_OVER';
+        state.active = false;
+        const winner = state.finishOrder[0] || state.players[0];
+        const medals = ['🥇 ১ম', '🥈 ২য়', '🥉 ৩য়', '৪র্থ'];
+        const listToShow = state.teamMode
+          ? [...state.players].sort((a, b) => (a.teamId === winningTeamId ? -1 : 1))
+          : state.finishOrder;
+        victoryRankList.innerHTML = (state.teamMode
+          ? `<div class="text-center font-bold text-sm text-emerald-900 bg-emerald-100 border border-emerald-500 rounded-xl py-1.5 mb-2">🏆 ${winningTeamId === 0 ? 'দল ক (লাল + হলুদ)' : 'দল খ (সবুজ + নীল)'} চ্যাম্পিয়ন!</div>`
+          : '') + listToShow.map((p, idx) => `
+          <div class="flex items-center justify-between bg-amber-50 border border-amber-700/30 rounded-xl px-2.5 py-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-amber-950">${medals[idx] || ''}</span>
+              <div class="w-8 h-8 rounded-full border-2 overflow-hidden" style="border-color:${p.def.color}">${renderCharAvatarHTML(p.char)}</div>
+              <div>
+                <div class="text-xs font-bold text-stone-900">${p.char.name}</div>
+                <div class="text-[10px] text-stone-600">${p.def.bnName}</div>
+              </div>
+            </div>
+            <div class="text-[11px] font-bold text-red-800">কাটা: ${toBn(p.kills)}</div>
+          </div>
+        `).join('');
+
+        victoryQuote.textContent = `“${pickRandom(winner.char.lines.win)}” — ${winner.char.name}`;
+        victoryModal.classList.remove('hidden');
+      }
+
+      /* =====================================================================
+         14. GLOBAL EVENT LISTENERS & INITIALIZATION
+      ===================================================================== */
+      document.getElementById('btnStartMatch').addEventListener('click', startGame);
+
+      [0, 1, 2, 3].forEach((sid) => {
+        document.getElementById(`diceStage_${sid}`).addEventListener('click', () => triggerRoll(sid));
+      });
+
+      document.getElementById('btnSkipStrike').addEventListener('click', () => {
+        sound.playUiClick();
+        closeStrikeCutscene(true);
+      });
+      strikeCutscene.addEventListener('click', (e) => {
+        if (e.target === strikeCutscene) closeStrikeCutscene(true);
+      });
+
+      function triggerEmote(type, label) {
+        if (!state.active) return;
+        const p = state.players[state.turnIdx];
+        if (!p) return;
+        sound.playUiClick();
+        showDrama(p, label);
+        playVoiceSafe(p.char.voices[type], { priority: 'high' });
+      }
+      document.getElementById('btnEmoteLaugh').addEventListener('click', () => triggerEmote('laugh', 'হা হা হা! দেখো আমার খেলা! 😂'));
+      document.getElementById('btnEmoteCry').addEventListener('click', () => triggerEmote('cry', 'হায় হায়! আজ কপালটাই খারাপ! 😭'));
+      document.getElementById('btnEmoteWarn').addEventListener('click', () => triggerEmote('warn', 'সাবধান! সামনে পড়লেই খবর আছে! ⚠️'));
+
+      document.getElementById('btnMute').addEventListener('click', (e) => {
+        muted = !muted;
+        sound.setMuted(muted);
+        e.currentTarget.textContent = muted ? '🔇' : '🔊';
+      });
+
+      document.getElementById('btnVoice').addEventListener('click', (e) => {
+        sound.playUiClick();
+        voiceEnabled = !voiceEnabled;
+        e.currentTarget.textContent = voiceEnabled ? '🗣️ ভয়েস: চালু' : '🗣️ ভয়েস: বন্ধ';
+        e.currentTarget.className = voiceEnabled
+          ? 'btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-700 hover:bg-emerald-600 border border-emerald-400/50 border-b-emerald-950 text-white'
+          : 'btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-amber-900/70 hover:bg-amber-800 border border-amber-500/40 border-b-amber-950 text-amber-100';
+      });
+
+      document.getElementById('btnToggleSpeed').addEventListener('click', (e) => {
+        sound.playUiClick();
+        state.fastSpeed = !state.fastSpeed;
+        e.currentTarget.textContent = state.fastSpeed ? '⚡ ২x' : '⚡ ১x';
+      });
+
+      document.getElementById('btnRules').addEventListener('click', () => {
+        sound.playUiClick();
+        rulesModal.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseRules').addEventListener('click', () => {
+        sound.playUiClick();
+        rulesModal.classList.add('hidden');
+      });
+      rulesModal.addEventListener('click', (e) => { if (e.target === rulesModal) rulesModal.classList.add('hidden'); });
+
+      function goToHome(keepMatchPaused = true) {
+        sound.playUiClick();
+        if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+        closeStrikeCutscene(false);
+        if (!keepMatchPaused) {
+          state.active = false;
+        }
+        const canResume = Boolean(state.active && state.players.length > 0 && state.phase !== 'GAME_OVER');
+        btnHomeResume.classList.toggle('hidden', !canResume);
+        gameView.classList.add('hidden');
+        lobbyView.classList.add('hidden');
+        victoryModal.classList.add('hidden');
+        homeView.classList.remove('hidden');
+      }
+
+      document.getElementById('btnHome').addEventListener('click', () => goToHome(true));
+      document.getElementById('btnBrandHome').addEventListener('click', () => goToHome(true));
+      document.getElementById('btnLobbyBackHome').addEventListener('click', () => goToHome(true));
+      document.getElementById('btnVictoryHome').addEventListener('click', () => goToHome(false));
+
+      btnHomeResume.addEventListener('click', () => {
+        if (!state.active || state.players.length === 0) return;
+        sound.playUiClick();
+        homeView.classList.add('hidden');
+        lobbyView.classList.add('hidden');
+        gameView.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          resizeCanvas();
+          startLoop();
+          const curr = state.players[state.turnIdx];
+          if (curr && curr.type === 'ai' && state.phase === 'WAIT_ROLL') scheduleAI();
+        });
+      });
+
+      document.getElementById('btnHomePlay').addEventListener('click', () => {
+        sound.playUiClick();
+        homeView.classList.add('hidden');
+        randomizeLobbyCharacters();
+        renderLobbySeats();
+        lobbyView.classList.remove('hidden');
+      });
+
+      document.getElementById('btnHome2v2').addEventListener('click', () => {
+        sound.playUiClick();
+        lobbyConfig.playerCount = 4;
+        lobbyConfig.teamMode = true;
+        lobbyConfig.seats.forEach((st) => { st.type = 'human'; });
+        document.querySelectorAll('.count-btn').forEach((b) => {
+          const on = b.dataset.mode === '2v2';
+          b.className = `count-btn btn-3d py-1.5 rounded-lg text-[10px] font-bold border ${on ? 'bg-emerald-700 text-white border-emerald-950' : 'bg-white text-stone-800 border-amber-900/20'}`;
+        });
+        homeView.classList.add('hidden');
+        randomizeLobbyCharacters();
+        renderLobbySeats();
+        lobbyView.classList.remove('hidden');
+      });
+
+      document.getElementById('btnHomeRules').addEventListener('click', () => {
+        sound.playUiClick();
+        rulesModal.classList.remove('hidden');
+      });
+
+      function handleSocialInvite(channelLabel) {
+        sound.playUiClick();
+        const inviteMsg = '🎲 লুডু মাস্তান — আসল বাংলা জোড়া নিয়ম, ২v২ জুটি খেলা আর ঢালিউড ভয়েসওভার নিয়ে জমজমাট আড্ডা! চলো খেলি!';
+        if (navigator.share) {
+          navigator.share({ title: 'লুডু মাস্তান — আসল বাংলা লুডু', text: inviteMsg }).catch(() => {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(inviteMsg).catch(() => {});
+        }
+      }
+
+      document.getElementById('btnNewGame').addEventListener('click', () => {
+        sound.playUiClick();
+        if (aiTimer) clearTimeout(aiTimer);
+        closeStrikeCutscene(false);
+        state.active = false;
+        homeView.classList.add('hidden');
+        gameView.classList.add('hidden');
+        victoryModal.classList.add('hidden');
+        randomizeLobbyCharacters(); renderLobbySeats(); lobbyView.classList.remove('hidden');
+      });
+
+      document.getElementById('btnPlayAgainSame').addEventListener('click', startGame);
+      document.getElementById('btnBackLobby').addEventListener('click', () => {
+        sound.playUiClick();
+        victoryModal.classList.add('hidden');
+        gameView.classList.add('hidden');
+        homeView.classList.add('hidden');
+        randomizeLobbyCharacters(); renderLobbySeats(); lobbyView.classList.remove('hidden');
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && state.active && state.phase === 'WAIT_ROLL' && !state.inStrikeCutscene) {
+          const p = state.players[state.turnIdx];
+          if (p && p.type === 'human') { e.preventDefault(); triggerRoll(p.seatId); }
+        }
+      });
+
+      window.addEventListener('resize', () => { if (state.active) resizeCanvas(); });
+      function randomizeLobbyCharacters() {
+        const pool = [...CHARACTERS].sort(() => Math.random() - 0.5);
+        lobbyConfig.seats.forEach((st, idx) => { st.charId = pool[idx % pool.length].id; });
+      }
+      window.addEventListener('load', () => { randomizeLobbyCharacters(); renderLobbySeats(); });
+    })();
+  </script>
+</body>
+</html>
