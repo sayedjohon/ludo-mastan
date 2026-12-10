@@ -1992,8 +1992,10 @@
 
       function canSinglePassPath(player, fromPos, toPos, occ) {
         if (state.ruleMode !== 'bangla') return true;
-        const limit = Math.min(toPos, 50);
-        for (let p = fromPos + 1; p <= limit; p++) {
+        // A single token cannot jump OVER an opponent's 2x (Jora) on intermediate squares,
+        // but CAN land ON TOP of the 2x (toPos) without cutting it, and then pass it next turn.
+        const endCheck = toPos > 50 ? 50 : toPos - 1;
+        for (let p = fromPos + 1; p <= endCheck; p++) {
           if (hasOpponentJoraAt(player, globalSquareOf(player, p), occ)) return false;
         }
         return true;
