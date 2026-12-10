@@ -1,5 +1,5 @@
 /* Ludo Mastan Offline & Asset Cache Service Worker */
-const CACHE_NAME = 'ludo-mastan-v3';
+const CACHE_NAME = 'ludo-mastan-v4';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -362,24 +362,63 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
-async function warmAudioCacheInBackground() {
+let cacheProgress = { loaded: 0, total: AUDIO_ASSETS.length, done: false };
+let warmingStarted = false;
+
+async function broadcastProgress() {
   try {
-    const cache = await caches.open(CACHE_NAME);
-    const BATCH = 4;
-    for (let i = 0; i < AUDIO_ASSETS.length; i += BATCH) {
-      const slice = AUDIO_ASSETS.slice(i, i + BATCH);
-      await Promise.all(slice.map(async (url) => {
-        const hit = await cache.match(url);
-        if (!hit) {
-          try {
-            const res = await fetch(url);
-            if (res && res.ok) await cache.put(url, res);
-          } catch (_) {}
-        }
-      }));
+    const clients = await self.clients.matchAll({ includeUncontrolled: true, type: 'window' });
+    for (const client of clients) {
+      client.postMessage({ type: 'VOICE_CACHE_PROGRESS', ...cacheProgress });
     }
   } catch (_) {}
 }
+
+async function warmAudioCacheInBackground() {
+  if (warmingStarted) return;
+  warmingStarted = true;
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    let loaded = 0;
+    const missing = [];
+    for (const url of AUDIO_ASSETS) {
+      if (await cache.match(url)) loaded++;
+      else missing.push(url);
+    }
+    cacheProgress = { loaded, total: AUDIO_ASSETS.length, done: missing.length === 0 };
+    await broadcastProgress();
+    if (missing.length === 0) return;
+
+    const BATCH = 2;
+    for (let i = 0; i < missing.length; i += BATCH) {
+      const slice = missing.slice(i, i + BATCH);
+      await Promise.all(slice.map(async (url) => {
+        try {
+          const res = await fetch(url);
+          if (res && res.ok) {
+            await cache.put(url, res);
+            loaded++;
+          }
+        } catch (_) {}
+      }));
+      cacheProgress = { loaded, total: AUDIO_ASSETS.length, done: i + BATCH >= missing.length };
+      await broadcastProgress();
+      // Yield 60ms so live game audio never competes with background precache
+      await new Promise((r) => setTimeout(r, 60));
+    }
+  } catch (_) {}
+}
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'GET_VOICE_CACHE_STATUS') {
+    warmAudioCacheInBackground();
+    if (event.source) {
+      event.source.postMessage({ type: 'VOICE_CACHE_PROGRESS', ...cacheProgress });
+    } else {
+      broadcastProgress();
+    }
+  }
+});
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;

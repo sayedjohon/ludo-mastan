@@ -209,7 +209,6 @@
 
     unlock() {
       if (this._unlocked || !this._sharedAudio || this._isPlaying) return;
-      this._unlocked = true;
       var self = this;
       try {
         var a = this._sharedAudio;
@@ -220,6 +219,7 @@
         var p = a.play();
         if (p && typeof p.then === 'function') {
           p.then(function () {
+            self._unlocked = true;
             try {
               // Never pause if a real voiceover started playing on _sharedAudio!
               if (!self._isPlaying && a.src && a.src.indexOf('data:audio/wav') === 0) {
@@ -228,8 +228,11 @@
               a.volume = prevVol;
             } catch (_) {}
           }).catch(function () {
+            self._unlocked = false;
             try { a.volume = prevVol; } catch (_) {}
           });
+        } else {
+          this._unlocked = true;
         }
       } catch (_) {}
     }
@@ -372,7 +375,8 @@
         var playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(function () {
-            // Autoplay blocked or unsupported source — release immediately without deadlock
+            // Autoplay blocked or unsupported source — allow retry on next gesture and release queue
+            self._unlocked = false;
             finish(true);
           });
         }

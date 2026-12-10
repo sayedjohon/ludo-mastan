@@ -380,7 +380,9 @@
 
   <!-- Compact Top Header -->
   <header class="w-full bg-[#160b06]/95 border-b border-amber-600/50 shrink-0 z-40">
-    <div class="rickshaw-strip"></div>
+    <div class="w-full h-[5px] bg-stone-900/95 overflow-hidden relative">
+      <div id="voiceCacheBar" class="rickshaw-strip transition-[width] duration-300 ease-out" style="width: 100%"></div>
+    </div>
     <div class="max-w-5xl mx-auto px-2.5 py-1.5 flex items-center justify-between gap-1.5">
       <button id="btnBrandHome" type="button" class="flex items-center gap-2 min-w-0 text-left group cursor-pointer bg-transparent border-0 p-0">
         <svg class="w-7 h-7 shrink-0 drop-shadow group-hover:scale-105 transition" viewBox="0 0 64 64" aria-hidden="true">
@@ -398,6 +400,9 @@
         <h1 class="font-display text-lg sm:text-xl text-amber-300 truncate">লুডু মাস্তান</h1>
         <span id="ruleBadge" class="hidden sm:inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-900/70 border border-amber-500/40 text-amber-200">
           আসল বাংলা নিয়ম
+        </span>
+        <span id="voiceCachePill" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-950/90 border border-amber-400/50 text-amber-200 shrink-0">
+          ⏳ ভয়েস লোড হচ্ছে...
         </span>
       </button>
 
@@ -3949,13 +3954,57 @@
         lobbyConfig.seats.forEach((st, idx) => { st.charId = pool[idx % pool.length].id; });
       }
       window.addEventListener('load', () => { randomizeLobbyCharacters(); renderLobbySeats(); });
-      document.addEventListener('pointerdown', () => { if (sound && typeof sound.unlock === 'function') sound.unlock(); }, { once: true, passive: true });
+      function unlockAudioOnGesture() {
+        if (sound && typeof sound.unlock === 'function') sound.unlock();
+        if (sound && sound.voiceQueue && sound.voiceQueue._unlocked) {
+          document.removeEventListener('click', unlockAudioOnGesture);
+          document.removeEventListener('touchend', unlockAudioOnGesture);
+          document.removeEventListener('keydown', unlockAudioOnGesture);
+        }
+      }
+      document.addEventListener('click', unlockAudioOnGesture, { passive: true });
+      document.addEventListener('touchend', unlockAudioOnGesture, { passive: true });
+      document.addEventListener('keydown', unlockAudioOnGesture, { passive: true });
     })();
   </script>
   <script>
     if ('serviceWorker' in navigator) {
+      const voiceBar = document.getElementById('voiceCacheBar');
+      const voicePill = document.getElementById('voiceCachePill');
+      let hidePillTimer = null;
+
+      function updateVoiceProgressUI(data) {
+        if (!data || !data.total) return;
+        const pct = Math.min(100, Math.round((data.loaded / data.total) * 100));
+        if (data.done || pct >= 100) {
+          if (voiceBar) voiceBar.style.width = '100%';
+          if (voicePill && !voicePill.classList.contains('hidden')) {
+            voicePill.textContent = '🔊 ভয়েস রেডি!';
+            voicePill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-900/90 border border-emerald-400/60 text-emerald-100 shrink-0';
+            if (hidePillTimer) clearTimeout(hidePillTimer);
+            hidePillTimer = setTimeout(() => voicePill.classList.add('hidden'), 2500);
+          }
+        } else {
+          if (voiceBar) voiceBar.style.width = `${Math.max(4, pct)}%`;
+          if (voicePill) {
+            voicePill.classList.remove('hidden');
+            voicePill.textContent = `⏳ ভয়েস ${pct}%`;
+          }
+        }
+      }
+
+      navigator.serviceWorker.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'VOICE_CACHE_PROGRESS') {
+          updateVoiceProgressUI(e.data);
+        }
+      });
+
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        navigator.serviceWorker.register('/sw.js').then((reg) => {
+          const askStatus = (sw) => { if (sw) sw.postMessage({ type: 'GET_VOICE_CACHE_STATUS' }); };
+          if (navigator.serviceWorker.controller) askStatus(navigator.serviceWorker.controller);
+          navigator.serviceWorker.ready.then((r) => askStatus(r.active));
+        }).catch(() => {});
       });
     }
   </script>
