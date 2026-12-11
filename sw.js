@@ -1,5 +1,5 @@
 /* Ludo Mastan Offline & Asset Cache Service Worker */
-const CACHE_NAME = 'ludo-mastan-v8';
+const CACHE_NAME = 'ludo-mastan-v9';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -16,20 +16,6 @@ const CDN_ASSETS = [
 ];
 
 const AUDIO_ASSETS = [
-  "/assets/audio/events/evt_jora.mp3",
-  "/assets/audio/events/evt_win.mp3",
-  "/assets/audio/events/f_double_six.mp3",
-  "/assets/audio/events/f_first_six.mp3",
-  "/assets/audio/events/f_three_six.mp3",
-  "/assets/audio/events/m_double_six.mp3",
-  "/assets/audio/events/m_first_six.mp3",
-  "/assets/audio/events/m_three_six.mp3",
-  "/assets/audio/events/voice_cut.mp3",
-  "/assets/audio/events/voice_got_cut.mp3",
-  "/assets/audio/events/voice_jora.mp3",
-  "/assets/audio/events/voice_paka.mp3",
-  "/assets/audio/events/voice_six.mp3",
-  "/assets/audio/events/voice_win.mp3",
   "/assets/audio/dialogue/d_01.mp3",
   "/assets/audio/dialogue/d_02.mp3",
   "/assets/audio/dialogue/d_03.mp3",

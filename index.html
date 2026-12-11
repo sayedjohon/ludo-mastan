@@ -848,21 +848,6 @@
          >>> When you download this HTML file, swap any `avatarUrl` (PNG/JPG)
              or `voices` (MP3/WAV) here with your own local AI assets!
       ===================================================================== */
-      const EVENT_VOICES = {
-        six: './assets/audio/events/voice_six.mp3',
-        paka: './assets/audio/events/voice_paka.mp3',
-        jora: ['./assets/audio/events/evt_jora.mp3', './assets/audio/events/voice_jora.mp3'],
-        win: ['./assets/audio/events/evt_win.mp3', './assets/audio/events/voice_win.mp3'],
-        cut: './assets/audio/events/voice_cut.mp3',
-        got_cut: './assets/audio/events/voice_got_cut.mp3',
-        m_first_six: './assets/audio/events/m_first_six.mp3',
-        f_first_six: './assets/audio/events/f_first_six.mp3',
-        m_double_six: './assets/audio/events/m_double_six.mp3',
-        f_double_six: './assets/audio/events/f_double_six.mp3',
-        m_three_six: './assets/audio/events/m_three_six.mp3',
-        f_three_six: './assets/audio/events/f_three_six.mp3'
-      };
-
       const SHARED_VOICES = {
               "cut": [
                       "./assets/audio/dialogue/d_02.mp3",
@@ -940,6 +925,21 @@
                       "./assets/audio/dialogue/d_41.mp3",
                       "./assets/audio/dialogue/d_48.mp3"
               ]
+      };
+
+      const EVENT_VOICES = {
+        six: SHARED_VOICES.six,
+        paka: SHARED_VOICES.win,
+        jora: SHARED_VOICES.laugh,
+        win: SHARED_VOICES.win,
+        cut: SHARED_VOICES.cut,
+        got_cut: SHARED_VOICES.hurt,
+        m_first_six: SHARED_VOICES.six,
+        f_first_six: SHARED_VOICES.six,
+        m_double_six: SHARED_VOICES.laugh,
+        f_double_six: SHARED_VOICES.laugh,
+        m_three_six: SHARED_VOICES.cry,
+        f_three_six: SHARED_VOICES.cry
       };
 
 
