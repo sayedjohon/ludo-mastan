@@ -2109,14 +2109,14 @@
           vfx.spawnStarBurst(player.def.yardBox.x + 3, player.def.yardBox.y + 3, '#fde047', 16);
           vfx.spawnShockwave(player.def.yardBox.x + 3, player.def.yardBox.y + 3, '#fde047', 2.4);
           showDrama(player, pickRandom(player.char.lines.six));
-          // Always play varied character or event Six voiceover without random skipping
-          const evtSix = state.sixStreak === 2
-            ? (player.char.gender === 'female' ? EVENT_VOICES.f_double_six : EVENT_VOICES.m_double_six)
-            : (player.char.gender === 'female' ? EVENT_VOICES.f_first_six : EVENT_VOICES.m_first_six);
-          const pool = state.sixStreak === 2
-            ? [...player.char.voices.laugh, evtSix]
-            : [...player.char.voices.six, evtSix, EVENT_VOICES.six];
-          playVoiceSafe(pool, { priority: 'normal' });
+          // First 6 plays varied six voiceover; Double 6 interrupts with high priority and plays the dedicated double-six voice!
+          if (state.sixStreak === 2) {
+            const dblVoice = player.char.gender === 'female' ? EVENT_VOICES.f_double_six : EVENT_VOICES.m_double_six;
+            playVoiceSafe(dblVoice, { priority: 'high' });
+          } else {
+            const firstSix = player.char.gender === 'female' ? EVENT_VOICES.f_first_six : EVENT_VOICES.m_first_six;
+            playVoiceSafe([...player.char.voices.six, firstSix, EVENT_VOICES.six], { priority: 'normal' });
+          }
         } else {
           player.drySixCount++;
           state.sixStreak = 0;
