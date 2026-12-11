@@ -1998,7 +1998,9 @@
               const distinctEnemySeats = new Set(enemiesHere.map((o) => o.player.seatId));
               const alliesHere = targetOcc.filter((o) => o.player.seatId === owner.seatId);
               const willBeJora = state.ruleMode === 'bangla' && (m.isJoraMove || alliesHere.length >= 1);
-              const isMixedStoppage = distinctEnemySeats.size >= 2 || (targetOcc.length >= 2 && !willBeJora);
+              const isMixedStoppage = distinctEnemySeats.size >= 2
+                || (state.ruleMode === 'bangla' && willBeJora && enemiesHere.length === 1)
+                || (targetOcc.length >= 2 && !willBeJora);
               if (isMixedStoppage) {
                 // Mixed 2+ token square acts like a temporary safe stoppage (no capture)
                 score += 32;
@@ -2198,10 +2200,13 @@
             const ownerTokensAtTarget = getPlayerTokensAtPos(owner, move.targetPos).length;
             const ownerFormsOrMovesJora = state.ruleMode === 'bangla' && (move.isJoraMove || ownerTokensAtTarget >= 2);
             // Real-life Bangla rule:
-            // 2+ different enemy teams (e.g. Blue + Green) form a mixed stoppage,
-            // OR 2+ tokens block a single landing token.
-            // Forming your own 2x (Jora) on top of a single opponent's 2x cuts their 2x!
-            const actsAsStoppage = distinctEnemySeats.size >= 2 || (otherTokensCount >= 2 && !ownerFormsOrMovesJora);
+            // - 2+ different enemy teams (e.g. Blue + Green) form a mixed stoppage (no cut).
+            // - A 2x (Jora) CANNOT cut a single opponent piece (1x) — it sits on top!
+            // - A single (1x) CANNOT cut an opponent's 2x — it sits on top!
+            // - A 2x CAN cut an opponent's 2x (and a 1x CAN cut a 1x)!
+            const actsAsStoppage = distinctEnemySeats.size >= 2
+              || (ownerFormsOrMovesJora && enemyTokensHere.length === 1)
+              || (otherTokensCount >= 2 && !ownerFormsOrMovesJora);
 
             if (actsAsStoppage && enemyTokensHere.length > 0) {
               sound.playSafeStop();
