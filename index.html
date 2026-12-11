@@ -109,6 +109,7 @@
 
     .corner-pod.active-turn {
       opacity: 1;
+      cursor: pointer;
       border-color: #fde047;
       background: linear-gradient(135deg, rgba(161, 74, 14, 0.96), rgba(66, 26, 10, 0.98));
       animation: activePodPulse 1.6s ease-in-out infinite;
@@ -123,15 +124,16 @@
 
     /* Real 6-Sided 3D Cube Dice inside each Corner Pod */
     .corner-pod { position: relative; overflow: visible; }
-    .dice-stage { position: relative; width: 46px; height: 46px; perspective: 280px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .dice-stage { position: relative; z-index: 20; width: 52px; height: 52px; padding: 3px; perspective: 280px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .mini-dice {
       width: 42px; height: 42px;
       padding: 0; border: none; background: transparent;
-      cursor: pointer; position: relative;
+      cursor: pointer; position: relative; z-index: 21;
+      opacity: 1;
       transform-style: preserve-3d;
       transition: transform 0.36s cubic-bezier(0.2, 1.35, 0.35, 1), opacity 0.2s ease;
     }
-    .mini-dice:disabled { opacity: 0.42; cursor: default; }
+    .mini-dice:disabled { opacity: 0.82; cursor: pointer; }
     .mini-dice.ready-pulse { opacity: 1 !important; filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.9)); }
     .mini-dice.six-glow { filter: drop-shadow(0 0 12px rgba(250, 204, 21, 1)); }
     .dice-stage.shaking {
@@ -401,8 +403,8 @@
         <span id="ruleBadge" class="hidden sm:inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-900/70 border border-amber-500/40 text-amber-200">
           আসল বাংলা নিয়ম
         </span>
-        <span id="voiceCachePill" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-950/90 border border-amber-400/50 text-amber-200 shrink-0">
-          ⏳ ভয়েস লোড হচ্ছে...
+        <span id="voiceCachePill" class="hidden text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-950/90 border border-amber-400/50 text-amber-200 shrink-0">
+          42%
         </span>
       </button>
 
@@ -861,6 +863,86 @@
         f_three_six: './assets/audio/events/f_three_six.mp3'
       };
 
+      const SHARED_VOICES = {
+              "cut": [
+                      "./assets/audio/dialogue/d_02.mp3",
+                      "./assets/audio/dialogue/d_13.mp3",
+                      "./assets/audio/dialogue/d_26.mp3",
+                      "./assets/audio/dialogue/d_27.mp3",
+                      "./assets/audio/dialogue/d_28.mp3",
+                      "./assets/audio/dialogue/d_29.mp3",
+                      "./assets/audio/dialogue/d_30.mp3",
+                      "./assets/audio/dialogue/d_31.mp3",
+                      "./assets/audio/dialogue/d_32.mp3",
+                      "./assets/audio/dialogue/d_38.mp3",
+                      "./assets/audio/dialogue/d_40.mp3",
+                      "./assets/audio/dialogue/d_56.mp3"
+              ],
+              "hurt": [
+                      "./assets/audio/dialogue/d_14.mp3",
+                      "./assets/audio/dialogue/d_21.mp3",
+                      "./assets/audio/dialogue/d_37.mp3",
+                      "./assets/audio/dialogue/d_43.mp3",
+                      "./assets/audio/dialogue/d_45.mp3",
+                      "./assets/audio/dialogue/d_49.mp3",
+                      "./assets/audio/dialogue/d_54.mp3",
+                      "./assets/audio/dialogue/d_61.mp3"
+              ],
+              "cry": [
+                      "./assets/audio/dialogue/d_06.mp3",
+                      "./assets/audio/dialogue/d_10.mp3",
+                      "./assets/audio/dialogue/d_53.mp3",
+                      "./assets/audio/dialogue/d_62.mp3"
+              ],
+              "laugh": [
+                      "./assets/audio/dialogue/d_11.mp3",
+                      "./assets/audio/dialogue/d_12.mp3",
+                      "./assets/audio/dialogue/d_16.mp3",
+                      "./assets/audio/dialogue/d_19.mp3",
+                      "./assets/audio/dialogue/d_52.mp3",
+                      "./assets/audio/dialogue/d_55.mp3"
+              ],
+              "warn": [
+                      "./assets/audio/dialogue/d_01.mp3",
+                      "./assets/audio/dialogue/d_03.mp3",
+                      "./assets/audio/dialogue/d_04.mp3",
+                      "./assets/audio/dialogue/d_05.mp3",
+                      "./assets/audio/dialogue/d_07.mp3",
+                      "./assets/audio/dialogue/d_08.mp3",
+                      "./assets/audio/dialogue/d_09.mp3",
+                      "./assets/audio/dialogue/d_17.mp3",
+                      "./assets/audio/dialogue/d_18.mp3",
+                      "./assets/audio/dialogue/d_20.mp3",
+                      "./assets/audio/dialogue/d_23.mp3",
+                      "./assets/audio/dialogue/d_24.mp3",
+                      "./assets/audio/dialogue/d_34.mp3",
+                      "./assets/audio/dialogue/d_35.mp3",
+                      "./assets/audio/dialogue/d_42.mp3",
+                      "./assets/audio/dialogue/d_44.mp3",
+                      "./assets/audio/dialogue/d_46.mp3",
+                      "./assets/audio/dialogue/d_47.mp3",
+                      "./assets/audio/dialogue/d_50.mp3",
+                      "./assets/audio/dialogue/d_51.mp3",
+                      "./assets/audio/dialogue/d_58.mp3",
+                      "./assets/audio/dialogue/d_59.mp3",
+                      "./assets/audio/dialogue/d_60.mp3"
+              ],
+              "six": [
+                      "./assets/audio/dialogue/d_15.mp3",
+                      "./assets/audio/dialogue/d_22.mp3",
+                      "./assets/audio/dialogue/d_25.mp3",
+                      "./assets/audio/dialogue/d_33.mp3",
+                      "./assets/audio/dialogue/d_57.mp3"
+              ],
+              "win": [
+                      "./assets/audio/dialogue/d_36.mp3",
+                      "./assets/audio/dialogue/d_39.mp3",
+                      "./assets/audio/dialogue/d_41.mp3",
+                      "./assets/audio/dialogue/d_48.mp3"
+              ]
+      };
+
+
       const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
       const toBn = (n) => String(n).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
 
@@ -924,60 +1006,7 @@
           avatarUrl: null,
           portrait: makePortraitSVG({ id: 'mastan', bg1: '#f59e0b', bg2: '#7c2d12', skin: '#d99b66', hair: '#1c1917', outfit: '#991b1b', glasses: true, mustache: 'thick', accessory: 'chain' }),
           sfxProfile: { pitchMult: 0.78, timbre: 'triangle', bassBoost: 1.4 },
-          voices: {
-            cut: [
-              './assets/audio/male/m_mastan_cut.mp3',
-              './assets/audio/male/m_mastan_cut2.mp3',
-              './assets/audio/male/m_mastan_cut_v2.mp3',
-              './assets/audio/male/m_mastan_cut_v3.mp3',
-              './assets/audio/male/mastan_cut_1.mp3',
-              './assets/audio/male/mastan_cut_2.mp3',
-              './assets/audio/male/mastan_cut_3.mp3'
-            ],
-            hurt: [
-              './assets/audio/male/m_mastan_hurt.mp3',
-              './assets/audio/male/m_mastan_hurt2.mp3',
-              './assets/audio/male/m_mastan_hurt_v2.mp3',
-              './assets/audio/male/m_mastan_hurt_v3.mp3',
-              './assets/audio/male/mastan_hurt_1.mp3',
-              './assets/audio/male/mastan_hurt_2.mp3',
-              './assets/audio/male/mastan_hurt_3.mp3'
-            ],
-            cry: [
-              './assets/audio/male/m_mastan_cry.mp3',
-              './assets/audio/male/m_mastan_cry_v2.mp3',
-              './assets/audio/male/m_mastan_cry_v3.mp3',
-              './assets/audio/male/mastan_cry_1.mp3',
-              './assets/audio/male/mastan_cry_2.mp3'
-            ],
-            laugh: [
-              './assets/audio/male/m_mastan_laugh.mp3',
-              './assets/audio/male/m_mastan_laugh_v2.mp3',
-              './assets/audio/male/m_mastan_laugh_v3.mp3',
-              './assets/audio/male/mastan_laugh_1.mp3',
-              './assets/audio/male/mastan_laugh_2.mp3'
-            ],
-            warn: [
-              './assets/audio/male/m_mastan_warn.mp3',
-              './assets/audio/male/m_mastan_warn_v2.mp3',
-              './assets/audio/male/mastan_warn_1.mp3'
-            ],
-            six: [
-              './assets/audio/male/m_mastan_six.mp3',
-              './assets/audio/male/m_mastan_six2.mp3',
-              './assets/audio/male/m_mastan_six3.mp3',
-              './assets/audio/male/m_mastan_six_v2.mp3',
-              './assets/audio/male/m_mastan_six_v3.mp3',
-              './assets/audio/male/mastan_six_1.mp3',
-              './assets/audio/male/mastan_six_2.mp3',
-              './assets/audio/male/mastan_six_3.mp3'
-            ],
-            win: [
-              './assets/audio/male/m_mastan_win.mp3',
-              './assets/audio/male/m_mastan_win_v2.mp3',
-              './assets/audio/male/mastan_win_1.mp3'
-            ]
-          },
+          voices: SHARED_VOICES,
           lines: {
             six: ["এই যে ছক্কা! মাস্তান ভাইয়ের খেলা দেখ!", "আবার ছক্কা! আজকে কারো রক্ষা নাই মামা!", "বোম! ছক্কা পড়ছে, রাস্তা খালি কর!"],
             cut: ["সান্ডে মান্ডে ক্লোজ! যা মামা ঘরে যা!", "মাস্তান ভাইয়ের সামনে পড়লি কেন? গুটি শেষ!", "এলাকা আমার, তোর গুটি বাড়ি পাঠাইলাম!"],
@@ -994,60 +1023,7 @@
           avatarUrl: null,
           portrait: makePortraitSVG({ id: 'sultan', bg1: '#ef4444', bg2: '#450a0a', skin: '#dca372', hair: '#111827', outfit: '#1f2937', glasses: false, mustache: 'villain', pomp: true }),
           sfxProfile: { pitchMult: 0.68, timbre: 'sawtooth', bassBoost: 1.5 },
-          voices: {
-            cut: [
-              './assets/audio/male/m_sultan_cut.mp3',
-              './assets/audio/male/m_sultan_cut2.mp3',
-              './assets/audio/male/m_sultan_cut_v2.mp3',
-              './assets/audio/male/m_sultan_cut_v3.mp3',
-              './assets/audio/male/sultan_cut_1.mp3',
-              './assets/audio/male/sultan_cut_2.mp3',
-              './assets/audio/male/sultan_cut_3.mp3'
-            ],
-            hurt: [
-              './assets/audio/male/m_sultan_hurt.mp3',
-              './assets/audio/male/m_sultan_hurt2.mp3',
-              './assets/audio/male/m_sultan_hurt_v2.mp3',
-              './assets/audio/male/m_sultan_hurt_v3.mp3',
-              './assets/audio/male/sultan_hurt_1.mp3',
-              './assets/audio/male/sultan_hurt_2.mp3',
-              './assets/audio/male/sultan_hurt_3.mp3'
-            ],
-            cry: [
-              './assets/audio/male/m_sultan_cry.mp3',
-              './assets/audio/male/m_sultan_cry_v2.mp3',
-              './assets/audio/male/m_sultan_cry_v3.mp3',
-              './assets/audio/male/sultan_cry_1.mp3',
-              './assets/audio/male/sultan_cry_2.mp3'
-            ],
-            laugh: [
-              './assets/audio/male/m_sultan_laugh.mp3',
-              './assets/audio/male/m_sultan_laugh_v2.mp3',
-              './assets/audio/male/m_sultan_laugh_v3.mp3',
-              './assets/audio/male/sultan_laugh_1.mp3',
-              './assets/audio/male/sultan_laugh_2.mp3'
-            ],
-            warn: [
-              './assets/audio/male/m_sultan_warn.mp3',
-              './assets/audio/male/m_sultan_warn_v2.mp3',
-              './assets/audio/male/sultan_warn_1.mp3'
-            ],
-            six: [
-              './assets/audio/male/m_sultan_six.mp3',
-              './assets/audio/male/m_sultan_six2.mp3',
-              './assets/audio/male/m_sultan_six3.mp3',
-              './assets/audio/male/m_sultan_six_v2.mp3',
-              './assets/audio/male/m_sultan_six_v3.mp3',
-              './assets/audio/male/sultan_six_1.mp3',
-              './assets/audio/male/sultan_six_2.mp3',
-              './assets/audio/male/sultan_six_3.mp3'
-            ],
-            win: [
-              './assets/audio/male/m_sultan_win.mp3',
-              './assets/audio/male/m_sultan_win_v2.mp3',
-              './assets/audio/male/sultan_win_1.mp3'
-            ]
-          },
+          voices: SHARED_VOICES,
           lines: {
             six: ["হা হা! ক্ষমতা থাকলে ছক্কা নিজেই আসে!", "আবার ছক্কা! কেউ আমাকে থামাতে পারবে না!", "দেখ! ভাগ্যও সুলতান বসের কথা শোনে!"],
             cut: ["হা হা হা! সুলতানের সামনে দাঁড়ানোর শাস্তি এইটা!", "তোর গুটি বিদায়! সিংহাসন শুধু আমার!", "খতম! আমার পথে এলে কেউ বাঁচে না!"],
@@ -1064,60 +1040,7 @@
           avatarUrl: null,
           portrait: makePortraitSVG({ id: 'kabila', bg1: '#22c55e', bg2: '#14532d', skin: '#cf9462', hair: '#1c1917', outfit: '#ca8a04', glasses: false, mustache: 'thick', accessory: 'scarf' }),
           sfxProfile: { pitchMult: 1.25, timbre: 'sine', bassBoost: 0.9 },
-          voices: {
-            cut: [
-              './assets/audio/male/kabila_cut_1.mp3',
-              './assets/audio/male/kabila_cut_2.mp3',
-              './assets/audio/male/kabila_cut_3.mp3',
-              './assets/audio/male/m_kabila_cut.mp3',
-              './assets/audio/male/m_kabila_cut2.mp3',
-              './assets/audio/male/m_kabila_cut_v2.mp3',
-              './assets/audio/male/m_kabila_cut_v3.mp3'
-            ],
-            hurt: [
-              './assets/audio/male/kabila_hurt_1.mp3',
-              './assets/audio/male/kabila_hurt_2.mp3',
-              './assets/audio/male/kabila_hurt_3.mp3',
-              './assets/audio/male/m_kabila_hurt.mp3',
-              './assets/audio/male/m_kabila_hurt2.mp3',
-              './assets/audio/male/m_kabila_hurt_v2.mp3',
-              './assets/audio/male/m_kabila_hurt_v3.mp3'
-            ],
-            cry: [
-              './assets/audio/male/kabila_cry_1.mp3',
-              './assets/audio/male/kabila_cry_2.mp3',
-              './assets/audio/male/m_kabila_cry.mp3',
-              './assets/audio/male/m_kabila_cry_v2.mp3',
-              './assets/audio/male/m_kabila_cry_v3.mp3'
-            ],
-            laugh: [
-              './assets/audio/male/kabila_laugh_1.mp3',
-              './assets/audio/male/kabila_laugh_2.mp3',
-              './assets/audio/male/m_kabila_laugh.mp3',
-              './assets/audio/male/m_kabila_laugh_v2.mp3',
-              './assets/audio/male/m_kabila_laugh_v3.mp3'
-            ],
-            warn: [
-              './assets/audio/male/kabila_warn_1.mp3',
-              './assets/audio/male/m_kabila_warn.mp3',
-              './assets/audio/male/m_kabila_warn_v2.mp3'
-            ],
-            six: [
-              './assets/audio/male/kabila_six_1.mp3',
-              './assets/audio/male/kabila_six_2.mp3',
-              './assets/audio/male/kabila_six_3.mp3',
-              './assets/audio/male/m_kabila_six.mp3',
-              './assets/audio/male/m_kabila_six2.mp3',
-              './assets/audio/male/m_kabila_six3.mp3',
-              './assets/audio/male/m_kabila_six_v2.mp3',
-              './assets/audio/male/m_kabila_six_v3.mp3'
-            ],
-            win: [
-              './assets/audio/male/kabila_win_1.mp3',
-              './assets/audio/male/m_kabila_win.mp3',
-              './assets/audio/male/m_kabila_win_v2.mp3'
-            ]
-          },
+          voices: SHARED_VOICES,
           lines: {
             six: ["আরে মিয়া! এক ছক্কায় খেলা জইমা গেছে!", "ওরে ছক্কা! চা-বিস্কুট আনো সবাই!", "হুররে! কাবিলার ভাগ্য আজকে দারুণ খুলছে!"],
             cut: ["ওরে বাপরে! এক টোকায় তোর গুটি উড়াইয়া দিলাম!", "আরে ভাই, গুটি নিয়া বাড়ি যাও, চা খাও!", "ধপাস! কাবিলার হাতে পড়লে আর বাঁচন নাই!"],
@@ -1134,60 +1057,7 @@
           avatarUrl: null,
           portrait: makePortraitSVG({ id: 'hero', bg1: '#3b82f6', bg2: '#1e3a8a', skin: '#e2ad7d', hair: '#171717', outfit: '#1d4ed8', glasses: true, pomp: true }),
           sfxProfile: { pitchMult: 0.92, timbre: 'square', bassBoost: 1.2 },
-          voices: {
-            cut: [
-              './assets/audio/male/hero_cut_1.mp3',
-              './assets/audio/male/hero_cut_2.mp3',
-              './assets/audio/male/hero_cut_3.mp3',
-              './assets/audio/male/m_hero_cut.mp3',
-              './assets/audio/male/m_hero_cut2.mp3',
-              './assets/audio/male/m_hero_cut_v2.mp3',
-              './assets/audio/male/m_hero_cut_v3.mp3'
-            ],
-            hurt: [
-              './assets/audio/male/hero_hurt_1.mp3',
-              './assets/audio/male/hero_hurt_2.mp3',
-              './assets/audio/male/hero_hurt_3.mp3',
-              './assets/audio/male/m_hero_hurt.mp3',
-              './assets/audio/male/m_hero_hurt2.mp3',
-              './assets/audio/male/m_hero_hurt_v2.mp3',
-              './assets/audio/male/m_hero_hurt_v3.mp3'
-            ],
-            cry: [
-              './assets/audio/male/hero_cry_1.mp3',
-              './assets/audio/male/hero_cry_2.mp3',
-              './assets/audio/male/m_hero_cry.mp3',
-              './assets/audio/male/m_hero_cry_v2.mp3',
-              './assets/audio/male/m_hero_cry_v3.mp3'
-            ],
-            laugh: [
-              './assets/audio/male/hero_laugh_1.mp3',
-              './assets/audio/male/hero_laugh_2.mp3',
-              './assets/audio/male/m_hero_laugh.mp3',
-              './assets/audio/male/m_hero_laugh_v2.mp3',
-              './assets/audio/male/m_hero_laugh_v3.mp3'
-            ],
-            warn: [
-              './assets/audio/male/hero_warn_1.mp3',
-              './assets/audio/male/m_hero_warn.mp3',
-              './assets/audio/male/m_hero_warn_v2.mp3'
-            ],
-            six: [
-              './assets/audio/male/hero_six_1.mp3',
-              './assets/audio/male/hero_six_2.mp3',
-              './assets/audio/male/hero_six_3.mp3',
-              './assets/audio/male/m_hero_six.mp3',
-              './assets/audio/male/m_hero_six2.mp3',
-              './assets/audio/male/m_hero_six3.mp3',
-              './assets/audio/male/m_hero_six_v2.mp3',
-              './assets/audio/male/m_hero_six_v3.mp3'
-            ],
-            win: [
-              './assets/audio/male/hero_win_1.mp3',
-              './assets/audio/male/m_hero_win.mp3',
-              './assets/audio/male/m_hero_win_v2.mp3'
-            ]
-          },
+          voices: SHARED_VOICES,
           lines: {
             six: ["দারুণ ছক্কা! আসল খেলা তো এখন শুরু!", "আবার ছক্কা! হিরো কখনো থেমে থাকে না!", "চমৎকার! সাহস থাকলে পথ নিজেই খুলে যায়!"],
             cut: ["ডিশুম! অন্যায়ের শাস্তি পেয়েছো, সোজা ঘরে যাও!", "হিরোর সামনে টিকতে পারবে না! বিদায়!", "এক ঘুষিতে খেলা শেষ! এবার বাড়ি গিয়ে ভাবো!"],
@@ -1204,60 +1074,7 @@
           avatarUrl: null,
           portrait: makePortraitSVG({ id: 'shabnur', bg1: '#a855f7', bg2: '#4c1d95', skin: '#ecc096', hair: '#1c1917', outfit: '#7e22ce', longHair: true, bindi: true, earring: true }),
           sfxProfile: { pitchMult: 1.48, timbre: 'sine', bassBoost: 0.7 },
-          voices: {
-            cut: [
-              './assets/audio/female/f_shabnur_cut.mp3',
-              './assets/audio/female/f_shabnur_cut2.mp3',
-              './assets/audio/female/f_shabnur_cut_v2.mp3',
-              './assets/audio/female/f_shabnur_cut_v3.mp3',
-              './assets/audio/female/shabnur_cut_1.mp3',
-              './assets/audio/female/shabnur_cut_2.mp3',
-              './assets/audio/female/shabnur_cut_3.mp3'
-            ],
-            hurt: [
-              './assets/audio/female/f_shabnur_hurt.mp3',
-              './assets/audio/female/f_shabnur_hurt2.mp3',
-              './assets/audio/female/f_shabnur_hurt_v2.mp3',
-              './assets/audio/female/f_shabnur_hurt_v3.mp3',
-              './assets/audio/female/shabnur_hurt_1.mp3',
-              './assets/audio/female/shabnur_hurt_2.mp3',
-              './assets/audio/female/shabnur_hurt_3.mp3'
-            ],
-            cry: [
-              './assets/audio/female/f_shabnur_cry.mp3',
-              './assets/audio/female/f_shabnur_cry_v2.mp3',
-              './assets/audio/female/f_shabnur_cry_v3.mp3',
-              './assets/audio/female/shabnur_cry_1.mp3',
-              './assets/audio/female/shabnur_cry_2.mp3'
-            ],
-            laugh: [
-              './assets/audio/female/f_shabnur_laugh.mp3',
-              './assets/audio/female/f_shabnur_laugh_v2.mp3',
-              './assets/audio/female/f_shabnur_laugh_v3.mp3',
-              './assets/audio/female/shabnur_laugh_1.mp3',
-              './assets/audio/female/shabnur_laugh_2.mp3'
-            ],
-            warn: [
-              './assets/audio/female/f_shabnur_warn.mp3',
-              './assets/audio/female/f_shabnur_warn_v2.mp3',
-              './assets/audio/female/shabnur_warn_1.mp3'
-            ],
-            six: [
-              './assets/audio/female/f_shabnur_six.mp3',
-              './assets/audio/female/f_shabnur_six2.mp3',
-              './assets/audio/female/f_shabnur_six3.mp3',
-              './assets/audio/female/f_shabnur_six_v2.mp3',
-              './assets/audio/female/f_shabnur_six_v3.mp3',
-              './assets/audio/female/shabnur_six_1.mp3',
-              './assets/audio/female/shabnur_six_2.mp3',
-              './assets/audio/female/shabnur_six_3.mp3'
-            ],
-            win: [
-              './assets/audio/female/f_shabnur_win.mp3',
-              './assets/audio/female/f_shabnur_win_v2.mp3',
-              './assets/audio/female/shabnur_win_1.mp3'
-            ]
-          },
+          voices: SHARED_VOICES,
           lines: {
             six: ["ইয়েস! দেখেছো আমার সুন্দর ছক্কা!", "হুররে! আবার ছক্কা! আজকে আমার দিন!", "ওয়াও! দারুণ ছক্কা পড়েছে তো!"],
             cut: ["হাহা! বলেছিলাম না, আমার সামনে থেকো না!", "সরি গো! তোমার গুটিটা বাড়ি পাঠিয়ে দিলাম!", "টাটা! পরীর সাথে লাগলে এমনই হয়!"],
@@ -1274,60 +1091,7 @@
           avatarUrl: null,
           portrait: makePortraitSVG({ id: 'momtaz', bg1: '#ec4899', bg2: '#831843', skin: '#e5b285', hair: '#1c1917', outfit: '#be185d', longHair: true, bindi: true, earring: true }),
           sfxProfile: { pitchMult: 1.18, timbre: 'triangle', bassBoost: 0.85 },
-          voices: {
-            cut: [
-              './assets/audio/female/f_momtaz_cut.mp3',
-              './assets/audio/female/f_momtaz_cut2.mp3',
-              './assets/audio/female/f_momtaz_cut_v2.mp3',
-              './assets/audio/female/f_momtaz_cut_v3.mp3',
-              './assets/audio/female/momtaz_cut_1.mp3',
-              './assets/audio/female/momtaz_cut_2.mp3',
-              './assets/audio/female/momtaz_cut_3.mp3'
-            ],
-            hurt: [
-              './assets/audio/female/f_momtaz_hurt.mp3',
-              './assets/audio/female/f_momtaz_hurt2.mp3',
-              './assets/audio/female/f_momtaz_hurt_v2.mp3',
-              './assets/audio/female/f_momtaz_hurt_v3.mp3',
-              './assets/audio/female/momtaz_hurt_1.mp3',
-              './assets/audio/female/momtaz_hurt_2.mp3',
-              './assets/audio/female/momtaz_hurt_3.mp3'
-            ],
-            cry: [
-              './assets/audio/female/f_momtaz_cry.mp3',
-              './assets/audio/female/f_momtaz_cry_v2.mp3',
-              './assets/audio/female/f_momtaz_cry_v3.mp3',
-              './assets/audio/female/momtaz_cry_1.mp3',
-              './assets/audio/female/momtaz_cry_2.mp3'
-            ],
-            laugh: [
-              './assets/audio/female/f_momtaz_laugh.mp3',
-              './assets/audio/female/f_momtaz_laugh_v2.mp3',
-              './assets/audio/female/f_momtaz_laugh_v3.mp3',
-              './assets/audio/female/momtaz_laugh_1.mp3',
-              './assets/audio/female/momtaz_laugh_2.mp3'
-            ],
-            warn: [
-              './assets/audio/female/f_momtaz_warn.mp3',
-              './assets/audio/female/f_momtaz_warn_v2.mp3',
-              './assets/audio/female/momtaz_warn_1.mp3'
-            ],
-            six: [
-              './assets/audio/female/f_momtaz_six.mp3',
-              './assets/audio/female/f_momtaz_six2.mp3',
-              './assets/audio/female/f_momtaz_six3.mp3',
-              './assets/audio/female/f_momtaz_six_v2.mp3',
-              './assets/audio/female/f_momtaz_six_v3.mp3',
-              './assets/audio/female/momtaz_six_1.mp3',
-              './assets/audio/female/momtaz_six_2.mp3',
-              './assets/audio/female/momtaz_six_3.mp3'
-            ],
-            win: [
-              './assets/audio/female/f_momtaz_win.mp3',
-              './assets/audio/female/f_momtaz_win_v2.mp3',
-              './assets/audio/female/momtaz_win_1.mp3'
-            ]
-          },
+          voices: SHARED_VOICES,
           lines: {
             six: ["ধৈর্যের ফল মিষ্টি, এই যে ছক্কা!", "আলহামদুলিল্লাহ! আবার ছক্কা পেয়ে গেলাম!", "দেখলে তো? মাথা ঠান্ডা রাখলে ছক্কা আসে!"],
             cut: ["বেশি বাড়াবাড়ি করলে এমনই হয়! ঘরে যাও!", "বড় আপার সাথে চালাকি? গুটি নিয়ে বাড়ি যাও!", "শান্ত হয়ে ঘরে বসো বাবু, পরে আবার এসো!"],
@@ -1344,60 +1108,7 @@
           avatarUrl: null,
           portrait: makePortraitSVG({ id: 'purnima', bg1: '#14b8a6', bg2: '#134e4a', skin: '#ecc096', hair: '#1c1917', outfit: '#0d9488', longHair: true, bindi: true, earring: true }),
           sfxProfile: { pitchMult: 1.62, timbre: 'sine', bassBoost: 0.65 },
-          voices: {
-            cut: [
-              './assets/audio/female/f_purnima_cut.mp3',
-              './assets/audio/female/f_purnima_cut2.mp3',
-              './assets/audio/female/f_purnima_cut_v2.mp3',
-              './assets/audio/female/f_purnima_cut_v3.mp3',
-              './assets/audio/female/purnima_cut_1.mp3',
-              './assets/audio/female/purnima_cut_2.mp3',
-              './assets/audio/female/purnima_cut_3.mp3'
-            ],
-            hurt: [
-              './assets/audio/female/f_purnima_hurt.mp3',
-              './assets/audio/female/f_purnima_hurt2.mp3',
-              './assets/audio/female/f_purnima_hurt_v2.mp3',
-              './assets/audio/female/f_purnima_hurt_v3.mp3',
-              './assets/audio/female/purnima_hurt_1.mp3',
-              './assets/audio/female/purnima_hurt_2.mp3',
-              './assets/audio/female/purnima_hurt_3.mp3'
-            ],
-            cry: [
-              './assets/audio/female/f_purnima_cry.mp3',
-              './assets/audio/female/f_purnima_cry_v2.mp3',
-              './assets/audio/female/f_purnima_cry_v3.mp3',
-              './assets/audio/female/purnima_cry_1.mp3',
-              './assets/audio/female/purnima_cry_2.mp3'
-            ],
-            laugh: [
-              './assets/audio/female/f_purnima_laugh.mp3',
-              './assets/audio/female/f_purnima_laugh_v2.mp3',
-              './assets/audio/female/f_purnima_laugh_v3.mp3',
-              './assets/audio/female/purnima_laugh_1.mp3',
-              './assets/audio/female/purnima_laugh_2.mp3'
-            ],
-            warn: [
-              './assets/audio/female/f_purnima_warn.mp3',
-              './assets/audio/female/f_purnima_warn_v2.mp3',
-              './assets/audio/female/purnima_warn_1.mp3'
-            ],
-            six: [
-              './assets/audio/female/f_purnima_six.mp3',
-              './assets/audio/female/f_purnima_six2.mp3',
-              './assets/audio/female/f_purnima_six3.mp3',
-              './assets/audio/female/f_purnima_six_v2.mp3',
-              './assets/audio/female/f_purnima_six_v3.mp3',
-              './assets/audio/female/purnima_six_1.mp3',
-              './assets/audio/female/purnima_six_2.mp3',
-              './assets/audio/female/purnima_six_3.mp3'
-            ],
-            win: [
-              './assets/audio/female/f_purnima_win.mp3',
-              './assets/audio/female/f_purnima_win_v2.mp3',
-              './assets/audio/female/purnima_win_1.mp3'
-            ]
-          },
+          voices: SHARED_VOICES,
           lines: {
             six: ["ইয়েস ইয়েস! ছক্কা! ধরতে পারলে ধরো!", "উহু! আবার ছক্কা! আমি কিন্তু ছুটছি!", "মজা তো! ছক্কার ওপর ছক্কা!"],
             cut: ["টাটা বাই বাই! তোমার গুটি উড়ে গেলো!", "ধপাস! আমার সাথে দুষ্টুমি করতে এসো না!", "হে হে! ধরতে গিয়ে নিজেই কাটা পড়লে!"],
@@ -1414,60 +1125,7 @@
           avatarUrl: null,
           portrait: makePortraitSVG({ id: 'moushumi', bg1: '#f97316', bg2: '#7c2d12', skin: '#e8ba90', hair: '#1c1917', outfit: '#c2410c', longHair: true, bindi: true, earring: true }),
           sfxProfile: { pitchMult: 1.35, timbre: 'triangle', bassBoost: 0.9 },
-          voices: {
-            cut: [
-              './assets/audio/female/f_moushumi_cut.mp3',
-              './assets/audio/female/f_moushumi_cut2.mp3',
-              './assets/audio/female/f_moushumi_cut_v2.mp3',
-              './assets/audio/female/f_moushumi_cut_v3.mp3',
-              './assets/audio/female/moushumi_cut_1.mp3',
-              './assets/audio/female/moushumi_cut_2.mp3',
-              './assets/audio/female/moushumi_cut_3.mp3'
-            ],
-            hurt: [
-              './assets/audio/female/f_moushumi_hurt.mp3',
-              './assets/audio/female/f_moushumi_hurt2.mp3',
-              './assets/audio/female/f_moushumi_hurt_v2.mp3',
-              './assets/audio/female/f_moushumi_hurt_v3.mp3',
-              './assets/audio/female/moushumi_hurt_1.mp3',
-              './assets/audio/female/moushumi_hurt_2.mp3',
-              './assets/audio/female/moushumi_hurt_3.mp3'
-            ],
-            cry: [
-              './assets/audio/female/f_moushumi_cry.mp3',
-              './assets/audio/female/f_moushumi_cry_v2.mp3',
-              './assets/audio/female/f_moushumi_cry_v3.mp3',
-              './assets/audio/female/moushumi_cry_1.mp3',
-              './assets/audio/female/moushumi_cry_2.mp3'
-            ],
-            laugh: [
-              './assets/audio/female/f_moushumi_laugh.mp3',
-              './assets/audio/female/f_moushumi_laugh_v2.mp3',
-              './assets/audio/female/f_moushumi_laugh_v3.mp3',
-              './assets/audio/female/moushumi_laugh_1.mp3',
-              './assets/audio/female/moushumi_laugh_2.mp3'
-            ],
-            warn: [
-              './assets/audio/female/f_moushumi_warn.mp3',
-              './assets/audio/female/f_moushumi_warn_v2.mp3',
-              './assets/audio/female/moushumi_warn_1.mp3'
-            ],
-            six: [
-              './assets/audio/female/f_moushumi_six.mp3',
-              './assets/audio/female/f_moushumi_six2.mp3',
-              './assets/audio/female/f_moushumi_six3.mp3',
-              './assets/audio/female/f_moushumi_six_v2.mp3',
-              './assets/audio/female/f_moushumi_six_v3.mp3',
-              './assets/audio/female/moushumi_six_1.mp3',
-              './assets/audio/female/moushumi_six_2.mp3',
-              './assets/audio/female/moushumi_six_3.mp3'
-            ],
-            win: [
-              './assets/audio/female/f_moushumi_win.mp3',
-              './assets/audio/female/f_moushumi_win_v2.mp3',
-              './assets/audio/female/moushumi_win_1.mp3'
-            ]
-          },
+          voices: SHARED_VOICES,
           lines: {
             six: ["দারুণ! রানির হাতে ছক্কা মানায় ভালো!", "আবার ছক্কা! একদম রাজকীয় চাল!", "বাহ! ঠিক সময়েই ছক্কাটা এলো!"],
             cut: ["রানির সাথে পাল্লা? এবার ঘরে গিয়ে বিশ্রাম নাও!", "চমৎকার! তোমার গুটিটা সরিয়ে দিলাম!", "এটাই আমার স্টাইল! সোজা বাড়ি ফিরে যাও!"],
@@ -2424,7 +2082,7 @@
             state.animToken = null;
             move.tokenIds.forEach((tid) => { owner.tokens[tid].pos = move.targetPos; });
             const landXY = getTokenGridXY(owner, move.targetPos, move.tokenIds[0]);
-            vfx.spawnDustPuff(landXY[0], landXY[1]);
+            vfx.spawnDustPuff(landXY[0], landXY[1], owner.def.color);
             resolveLanding(actingPlayer, owner, move);
             return;
           }
@@ -2464,66 +2122,21 @@
       }
 
       function launchStrikeCutscene(attacker, victim, capturedCount, victimMaxPos, onDone) {
-        state.inStrikeCutscene = true;
-        pendingAfterStrike = onDone;
+        state.inStrikeCutscene = false;
+        pendingAfterStrike = null;
+        strikeCutscene.classList.add('hidden');
 
-        strikeTitleBanner.textContent = capturedCount >= 2 ? '💥 ডাবল ডিশুম! জোড়া সাফ! 💥' : '💥 ডিশুম! গুটি সাফ! 💥';
-        strikeAttackerAvatar.innerHTML = renderCharAvatarHTML(attacker.char);
-        strikeVictimAvatar.innerHTML = renderCharAvatarHTML(victim.char);
-        strikeAttackerName.textContent = attacker.char.name;
-        strikeVictimName.textContent = victim.char.name;
+        showDrama(attacker, pickRandom(attacker.char.lines.cut));
 
-        const atkLine = pickRandom(attacker.char.lines.cut);
-        const vicLine = pickRandom(victim.char.lines.hurt);
-        strikeAttackerBubble.textContent = `“${atkLine}”`;
-        strikeVictimBubble.textContent = `“${vicLine}”`;
-        strikeAttackerBubble.style.opacity = '0';
-        strikeVictimBubble.style.opacity = '0';
-
-        strikeAttackerCard.classList.remove('anim-slam-left');
-        strikeVictimCard.classList.remove('anim-slam-right');
-        strikeAttackerAvatar.classList.remove('anim-talking');
-        strikeVictimAvatar.classList.remove('anim-talking', 'anim-recoil');
-        void strikeAttackerCard.offsetWidth;
-
-        strikeAttackerCard.classList.add('anim-slam-left');
-        strikeVictimCard.classList.add('anim-slam-right');
-        strikeCutscene.classList.remove('hidden');
-
-        // Synchronized non-overlapping KO Voice Exchange!
-        // Context-accurate reaction: crying/heartbroken ONLY when cut close to home (pos >= 34); otherwise indignant hurt!
+        // Non-blocking KO Voice Exchange (gameplay continues immediately without a modal popup)
         const victimVoice = (victimMaxPos >= 34 && victim.char.voices.cry) ? victim.char.voices.cry : victim.char.voices.hurt;
         if (voiceEnabled && !muted && attacker.char.voices.cut && victimVoice) {
           sound.playKOExchange(pickVoiceClip(attacker.char.voices.cut), pickVoiceClip(victimVoice), {
-            gapMs: 180,
-            onAttackerStart: () => {
-              strikeAttackerBubble.style.opacity = '1';
-              strikeAttackerAvatar.classList.add('anim-talking');
-            },
-            onAttackerEnd: () => {
-              strikeAttackerAvatar.classList.remove('anim-talking');
-            },
-            onVictimStart: () => {
-              strikeVictimBubble.style.opacity = '1';
-              strikeVictimAvatar.classList.add('anim-recoil', 'anim-talking');
-            },
-            onVictimEnd: () => {
-              strikeVictimAvatar.classList.remove('anim-talking');
-              setTimeout(() => closeStrikeCutscene(true), 350);
-            }
+            gapMs: 180
           });
-          // Hard safety cap so game never hangs
-          strikeFallbackTimer = setTimeout(() => closeStrikeCutscene(true), 8500);
-        } else {
-          // Visual-only timing when muted/voice off
-          setTimeout(() => { strikeAttackerBubble.style.opacity = '1'; strikeAttackerAvatar.classList.add('anim-talking'); }, 220);
-          setTimeout(() => {
-            strikeAttackerAvatar.classList.remove('anim-talking');
-            strikeVictimBubble.style.opacity = '1';
-            strikeVictimAvatar.classList.add('anim-recoil', 'anim-talking');
-          }, 1350);
-          strikeFallbackTimer = setTimeout(() => closeStrikeCutscene(true), 2700);
         }
+
+        if (typeof onDone === 'function') onDone();
       }
 
       function closeStrikeCutscene(runCallback = true) {
@@ -2743,11 +2356,10 @@
         const gx = ((e.clientX - rect.left) / rect.width) * 15;
         const gy = ((e.clientY - rect.top) / rect.height) * 15;
 
-        // Only roll if the player taps directly on their own center-yard die!
+        // Roll if the player taps anywhere inside their own yard box!
         if (state.phase === 'WAIT_ROLL') {
-          const dieX = player.def.yardBox.x + 3;
-          const dieY = player.def.yardBox.y + 3;
-          if (Math.hypot(gx - dieX, gy - dieY) <= 1.05) {
+          const yb = player.def.yardBox;
+          if (gx >= yb.x && gx <= yb.x + 6 && gy >= yb.y && gy <= yb.y + 6) {
             triggerRoll(player.seatId);
           }
           return;
@@ -2759,7 +2371,7 @@
           const owner = state.players.find((p) => p.seatId === m.ownerSeatId) || player;
           const [tx, ty] = getTokenGridXY(owner, m.fromPos, m.tokenIds[0]);
           const dist = Math.hypot(gx - tx, gy - ty);
-          if (dist <= 0.95) matchingMoves.push({ move: m, owner, dist });
+          if (dist <= 1.35) matchingMoves.push({ move: m, owner, dist });
         }
         if (matchingMoves.length === 0) return;
 
@@ -3812,7 +3424,12 @@
       document.getElementById('btnStartMatch').addEventListener('click', startGame);
 
       [0, 1, 2, 3].forEach((sid) => {
-        document.getElementById(`diceStage_${sid}`).addEventListener('click', () => triggerRoll(sid));
+        document.getElementById(`pod_${sid}`).addEventListener('click', () => {
+          const curr = state.players[state.turnIdx];
+          if (curr && curr.seatId === sid && curr.type === 'human') {
+            triggerRoll(sid);
+          }
+        });
       });
 
       document.getElementById('btnSkipStrike').addEventListener('click', () => {
@@ -3996,16 +3613,16 @@
         if (data.done || pct >= 100) {
           if (voiceBar) voiceBar.style.width = '100%';
           if (voicePill && !voicePill.classList.contains('hidden')) {
-            voicePill.textContent = '🔊 ভয়েস রেডি!';
-            voicePill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-900/90 border border-emerald-400/60 text-emerald-100 shrink-0';
+            voicePill.textContent = '✓ রেডি';
+            voicePill.className = 'text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-900/90 border border-emerald-400/60 text-emerald-100 shrink-0';
             if (hidePillTimer) clearTimeout(hidePillTimer);
-            hidePillTimer = setTimeout(() => voicePill.classList.add('hidden'), 2500);
+            hidePillTimer = setTimeout(() => voicePill.classList.add('hidden'), 2000);
           }
         } else {
           if (voiceBar) voiceBar.style.width = `${Math.max(4, pct)}%`;
           if (voicePill) {
             voicePill.classList.remove('hidden');
-            voicePill.textContent = `⏳ ভয়েস ${pct}%`;
+            voicePill.textContent = `⏳${pct}%`;
           }
         }
       }

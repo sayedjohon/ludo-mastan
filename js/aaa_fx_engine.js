@@ -1665,34 +1665,41 @@
     }
 
     /**
-     * Spawns a soft radial puff of landing dust clouds around (gx, gy).
+     * Spawns crisp, high-contrast team-colored & gold-rimmed landing sparkles and ring around (gx, gy).
      * @param {number} gx
      * @param {number} gy
+     * @param {string} [color='#d97706']
      */
-    spawnDustPuff(gx, gy) {
-      var count = 9;
+    spawnDustPuff(gx, gy, color) {
+      var count = 10;
       var x0 = Number(gx) || 0;
       var y0 = Number(gy) || 0;
+      var baseColor = color || '#d97706';
+
+      // Crisp team-colored landing ring
+      this.spawnShockwave(x0, y0, baseColor, 0.88);
+
       for (var i = 0; i < count; i++) {
         var p = this._acquire(this._particles);
-        var angle = (i / count) * Math.PI * 2 + randRange(-0.25, 0.25);
-        var speed = randRange(0.7, 1.75);
+        var angle = (i / count) * Math.PI * 2 + randRange(-0.2, 0.2);
+        var speed = randRange(0.95, 2.05);
         p.active = true;
-        p.kind = 'dust';
-        p.x = x0 + Math.cos(angle) * 0.1;
-        p.y = y0 + Math.sin(angle) * 0.1;
+        p.kind = 'sparkle';
+        p.x = x0 + Math.cos(angle) * 0.12;
+        p.y = y0 + Math.sin(angle) * 0.12;
         p.vx = Math.cos(angle) * speed;
-        p.vy = Math.sin(angle) * speed - 0.18;
-        p.gravity = -0.35; // gentle float upward
-        p.drag = 0.88;
-        p.size = randRange(0.12, 0.2);
-        p.endSize = randRange(0.28, 0.42);
+        p.vy = Math.sin(angle) * speed - 0.12;
+        p.gravity = -0.25;
+        p.drag = 0.87;
+        p.size = randRange(0.11, 0.17);
+        p.endSize = randRange(0.03, 0.06);
         p.rotation = randRange(0, Math.PI * 2);
-        p.vRot = randRange(-1.5, 1.5);
+        p.vRot = randRange(-3.5, 3.5);
         p.age = 0;
-        p.life = randRange(0.32, 0.48);
-        p.color = i % 2 === 0 ? '#f5efe2' : '#e6dcc8';
-        p.alpha = 0.72;
+        p.life = randRange(0.28, 0.42);
+        p.color = i % 2 === 0 ? baseColor : '#f59e0b';
+        p.secondaryColor = '#fbbf24';
+        p.alpha = 0.96;
       }
     }
 
@@ -1957,6 +1964,9 @@
             ctx.rotate(p.rotation);
             ctx.fillStyle = p.color;
             this._drawFourPointStar(ctx, curSize);
+            ctx.strokeStyle = p.secondaryColor || '#fbbf24';
+            ctx.lineWidth = Math.max(1, curSize * 0.16);
+            ctx.stroke();
           } else {
             // 5-point spinning star
             ctx.translate(px2, py2);
@@ -1977,7 +1987,7 @@
 
         if (tr.age >= tr.life) {
           tr.active = false;
-          this.spawnDustPuff(tr.toX, tr.toY);
+          this.spawnDustPuff(tr.toX, tr.toY, tr.colorDef && tr.colorDef.main);
           this.spawnShockwave(tr.toX, tr.toY, tr.colorDef.main, 1.35);
           if (tr.onArrive) {
             try { tr.onArrive(); } catch (_) {}
