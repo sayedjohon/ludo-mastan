@@ -684,14 +684,17 @@
       <div id="boardWrapper" class="relative flex items-center justify-center">
         <canvas id="ludoCanvas"></canvas>
 
-        <!-- Floating Token / Partner / Jora Choice Popup (Centered Over Board) -->
-        <div id="joraChoiceBar" class="hidden absolute inset-0 z-40 bg-black/45 backdrop-blur-[1.5px] flex items-center justify-center p-3 rounded-xl">
-          <div class="poster-card w-full max-w-[285px] rounded-2xl border-2 border-amber-500 p-3 shadow-2xl">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span id="choicePopupTitle" class="text-xs sm:text-sm font-extrabold text-amber-950">কোন গুটি চালাবেন?</span>
-              <button id="btnCloseChoicePopup" type="button" aria-label="বন্ধ করুন" class="w-6 h-6 rounded-full bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 text-xs font-bold flex items-center justify-center">✕</button>
+        <!-- Zoomed-In Interactive Board + Clean Tap Cards -->
+        <div id="joraChoiceBar" class="hidden absolute inset-0 z-40 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-2 rounded-xl">
+          <div class="poster-card w-full max-w-[296px] rounded-2xl border-2 border-amber-400 p-2.5 shadow-2xl flex flex-col gap-2">
+            <div class="w-full flex items-center justify-between gap-2 px-1">
+              <span id="choicePopupTitle" class="text-xs sm:text-sm font-extrabold text-amber-950">🔍 কোন গুটি চালাবেন?</span>
+              <button id="btnCloseChoicePopup" type="button" aria-label="বন্ধ করুন" class="w-7 h-7 rounded-full bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 text-xs font-bold flex items-center justify-center">✕</button>
             </div>
-            <div id="choicePopupButtons" class="flex flex-col gap-2"></div>
+            <div id="choiceZoomStage" class="relative w-full h-[185px] rounded-xl overflow-hidden border-[2.5px] border-amber-700 shadow-inner bg-amber-50 select-none">
+              <canvas id="choiceZoomCanvas" class="w-full h-full block"></canvas>
+            </div>
+            <div id="choicePopupButtons" class="flex flex-col gap-1.5"></div>
           </div>
         </div>
       </div>
@@ -1313,6 +1316,8 @@
       const turnStatusText = document.getElementById('turnStatusText');
       const joraChoiceBar = document.getElementById('joraChoiceBar');
       const choicePopupTitle = document.getElementById('choicePopupTitle');
+      const choiceZoomStage = document.getElementById('choiceZoomStage');
+      const choiceZoomCanvas = document.getElementById('choiceZoomCanvas');
       const choicePopupButtons = document.getElementById('choicePopupButtons');
       const btnCloseChoicePopup = document.getElementById('btnCloseChoicePopup');
       const ruleBadge = document.getElementById('ruleBadge');
@@ -1789,13 +1794,9 @@
           vfx.spawnStarBurst(player.def.yardBox.x + 3, player.def.yardBox.y + 3, '#fde047', 16);
           vfx.spawnShockwave(player.def.yardBox.x + 3, player.def.yardBox.y + 3, '#fde047', 2.4);
           showDrama(player, pickRandom(player.char.lines.six));
-          // First 6 plays varied six voiceover; Double 6 interrupts with high priority and plays the dedicated double-six voice!
+          // No voiceover on single 6; use those voices on double-6 & other moments!
           if (state.sixStreak === 2) {
-            const dblVoice = player.char.gender === 'female' ? EVENT_VOICES.f_double_six : EVENT_VOICES.m_double_six;
-            playVoiceSafe(dblVoice, { priority: 'high' });
-          } else {
-            const firstSix = player.char.gender === 'female' ? EVENT_VOICES.f_first_six : EVENT_VOICES.m_first_six;
-            playVoiceSafe([...player.char.voices.six, firstSix, EVENT_VOICES.six], { priority: 'normal' });
+            playVoiceSafe([...SHARED_VOICES.laugh, ...SHARED_VOICES.six], { priority: 'high' });
           }
         } else {
           player.drySixCount++;
@@ -2133,13 +2134,11 @@
 
         showDrama(attacker, pickRandom(attacker.char.lines.cut));
 
-        // Non-blocking KO Voice Exchange (gameplay continues immediately without a modal popup)
-        const victimVoice = (victimMaxPos >= 34 && victim.char.voices.cry) ? victim.char.voices.cry : victim.char.voices.hurt;
-        if (voiceEnabled && !muted && attacker.char.voices.cut && victimVoice) {
-          sound.playKOExchange(pickVoiceClip(attacker.char.voices.cut), pickVoiceClip(victimVoice), {
-            gapMs: 180
-          });
-        }
+        // Single punchy voiceover on cut (never 2 back-to-back voices)
+        const cutPool = (victimMaxPos >= 34 && victim.char.voices.cry)
+          ? [...attacker.char.voices.cut, ...victim.char.voices.cry, ...SHARED_VOICES.six]
+          : [...attacker.char.voices.cut, ...victim.char.voices.hurt, ...SHARED_VOICES.six];
+        playVoiceSafe(cutPool, { priority: 'high' });
 
         if (typeof onDone === 'function') onDone();
       }
@@ -2259,11 +2258,9 @@
             });
             return;
           } else if (state.ruleMode === 'bangla' && !landedOnSafe && !move.isJoraMove && getPlayerTokensAtPos(owner, move.targetPos).length === 2) {
-            // One-time dramatic slam + voiceover ONLY when forming a Jora!
-            sound.playJoraLock();
-            playVoiceSafe(EVENT_VOICES.jora, { priority: 'high' });
-            vfx.spawnShockwave(landXY[0], landXY[1], '#facc15', 2.2);
-            vfx.spawnStarBurst(landXY[0], landXY[1], '#f59e0b', 22);
+            // Visual Jora feedback only (no SFX/voiceover so voices are saved for other moments)
+            vfx.spawnShockwave(landXY[0], landXY[1], '#facc15', 2.0);
+            vfx.spawnStarBurst(landXY[0], landXY[1], '#f59e0b', 18);
             vfx.spawnFloatingText(landXY[0], landXY[1], 'জোড়া! ⛓️', '#d97706');
             showDrama(owner, pickRandom(owner.char.lines.jora));
           }
@@ -2397,20 +2394,19 @@
 
         sound.playUiClick();
         if (uniqueChoices.length > 1) {
-          openTokenChoicePopup(player, uniqueChoices);
+          openTokenChoicePopup(player, uniqueChoices, gx, gy);
           return;
         }
 
         executeMove(player, uniqueChoices[0].move);
       });
 
-      function openTokenChoicePopup(actingPlayer, choices) {
+      function openTokenChoicePopup(actingPlayer, choices, tapGx, tapGy) {
         state.pendingChoiceMoves = choices;
         const hasPartnerChoice = choices.some((c) => c.owner.seatId !== actingPlayer.seatId);
-        choicePopupTitle.textContent = hasPartnerChoice ? '🤝 কোন গুটি চালাবেন?' : '⛓️ কীভাবে চালাবেন?';
+        choicePopupTitle.textContent = hasPartnerChoice ? '🔍 কোন রঙের গুটি চালাবেন?' : '🔍 কোন গুটি চালাবেন?';
         choicePopupButtons.innerHTML = '';
 
-        // Put acting player's own tokens first for easy thumb access
         const ordered = [...choices].sort((a, b) => {
           const aOwn = a.owner.seatId === actingPlayer.seatId ? 0 : 1;
           const bOwn = b.owner.seatId === actingPlayer.seatId ? 0 : 1;
@@ -2418,33 +2414,136 @@
           return (b.move.isJoraMove ? 1 : 0) - (a.move.isJoraMove ? 1 : 0);
         });
 
-        ordered.forEach((item) => {
+        const coords = ordered.map((c, idx) => {
+          const [tx, ty] = getTokenGridXY(c.owner, c.move.fromPos, c.move.tokenIds[0]);
+          const [dx, dy] = getTokenGridXY(c.owner, c.move.targetPos, c.move.tokenIds[0]);
+          return { item: c, idx, tx, ty, dx, dy };
+        });
+
+        // Show modal first so stage dimensions are measured
+        joraChoiceBar.classList.remove('hidden');
+        const stageW = choiceZoomStage.clientWidth || 268;
+        const stageH = choiceZoomStage.clientHeight || 185;
+        const aspect = stageW / stageH;
+
+        const avgX = coords.reduce((s, o) => s + o.tx, 0) / coords.length;
+        const avgY = coords.reduce((s, o) => s + o.ty, 0) / coords.length;
+        const spanY = 3.6;
+        const spanX = spanY * aspect;
+        const cx = Math.max(spanX / 2, Math.min(15 - spanX / 2, Number.isFinite(avgX) ? avgX : (tapGx || 7.5)));
+        const cy = Math.max(spanY / 2, Math.min(15 - spanY / 2, Number.isFinite(avgY) ? avgY : (tapGy || 7.5)));
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        choiceZoomCanvas.width = stageW * dpr;
+        choiceZoomCanvas.height = stageH * dpr;
+        const zctx = choiceZoomCanvas.getContext('2d');
+        zctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        zctx.clearRect(0, 0, stageW, stageH);
+
+        // Draw clean zoomed-in crop of main board canvas
+        const srcSize = canvas.width;
+        const sx = ((cx - spanX / 2) / 15) * srcSize;
+        const sy = ((cy - spanY / 2) / 15) * srcSize;
+        const sw = (spanX / 15) * srcSize;
+        const sh = (spanY / 15) * srcSize;
+        zctx.drawImage(canvas, sx, sy, sw, sh, 0, 0, stageW, stageH);
+
+        // Draw clean numbered markers (১, ২) and true orthogonal Ludo track path arrows on the zoomed canvas
+        coords.forEach((entry) => {
+          const { item, idx, tx, ty } = entry;
+          const toZoomPx = (gx, gy) => [
+            ((gx - (cx - spanX / 2)) / spanX) * stageW,
+            ((gy - (cy - spanY / 2)) / spanY) * stageH
+          ];
+
+          // Build exact step-by-step orthogonal path along Ludo squares (never cuts diagonally across corners)
+          const stepsArr = item.move.fromPos === -1
+            ? [item.move.fromPos, item.move.targetPos]
+            : Array.from({ length: Math.min(3, item.move.targetPos - item.move.fromPos) + 1 }, (_, i) => item.move.fromPos + i);
+          const pts = stepsArr.map((p) => {
+            const [pxGrid, pyGrid] = getTokenGridXY(item.owner, p, item.move.tokenIds[0]);
+            return toZoomPx(pxGrid, pyGrid);
+          });
+
+          if (pts.length >= 2) {
+            zctx.save();
+            zctx.strokeStyle = item.owner.def.dark;
+            zctx.lineWidth = 3.5;
+            zctx.lineCap = 'round';
+            zctx.lineJoin = 'round';
+            zctx.setLineDash([5, 4]);
+            zctx.beginPath();
+            zctx.moveTo(pts[0][0], pts[0][1]);
+            for (let k = 1; k < pts.length; k++) {
+              zctx.lineTo(pts[k][0], pts[k][1]);
+            }
+            zctx.stroke();
+            zctx.setLineDash([]);
+
+            const [px1, py1] = pts[pts.length - 2];
+            const [px2, py2] = pts[pts.length - 1];
+            const ang = Math.atan2(py2 - py1, px2 - px1);
+            zctx.fillStyle = item.owner.def.color;
+            zctx.beginPath();
+            zctx.moveTo(px2, py2);
+            zctx.lineTo(px2 - 10 * Math.cos(ang - 0.5), py2 - 10 * Math.sin(ang - 0.5));
+            zctx.lineTo(px2 - 10 * Math.cos(ang + 0.5), py2 - 10 * Math.sin(ang + 0.5));
+            zctx.closePath();
+            zctx.fill();
+            zctx.restore();
+          }
+
+          const [x1, y1] = toZoomPx(tx, ty);
+          const sameSpotCount = coords.filter((o) => Math.abs(o.tx - tx) < 0.05 && Math.abs(o.ty - ty) < 0.05).length;
+          const sameSpotIdx = coords.filter((o) => Math.abs(o.tx - tx) < 0.05 && Math.abs(o.ty - ty) < 0.05).indexOf(entry);
+          const bx = x1 + (sameSpotCount > 1 ? (sameSpotIdx - (sameSpotCount - 1) / 2) * 26 : 0);
+          const by = y1 - 18;
+
+          zctx.save();
+          zctx.fillStyle = '#1c1917';
+          zctx.strokeStyle = '#fde047';
+          zctx.lineWidth = 2;
+          zctx.beginPath();
+          zctx.arc(bx, by, 11, 0, Math.PI * 2);
+          zctx.fill();
+          zctx.stroke();
+          zctx.fillStyle = '#fde047';
+          zctx.font = 'bold 12px sans-serif';
+          zctx.textAlign = 'center';
+          zctx.textBaseline = 'middle';
+          zctx.fillText(toBn(idx + 1), bx, by + 0.5);
+          zctx.restore();
+        });
+
+        // Clean, zero-overlap full-box tappable cards below the zoomed board
+        ordered.forEach((item, idx) => {
           const isOwn = item.owner.seatId === actingPlayer.seatId;
           const roleLabel = state.teamMode
-            ? (isOwn ? 'নিজের গুটি' : 'পার্টনারের গুটি')
+            ? (isOwn ? `নিজের গুটি • ${item.owner.def.bnName}` : `পার্টনারের গুটি • ${item.owner.def.bnName}`)
             : item.owner.def.bnName;
-          const moveTag = item.move.isJoraMove
-            ? `জোড়া ×২ (+${toBn(item.move.steps)} ঘর)`
-            : (item.move.fromPos === -1 ? 'ঘর থেকে বের করুন' : `সিঙ্গেল (+${toBn(item.move.steps)} ঘর)`);
+          const moveTitle = item.move.isJoraMove
+            ? `জোড়া (২x) • +${toBn(item.move.steps)} ঘর`
+            : (item.move.fromPos === -1 ? 'ঘর থেকে বের করুন' : `সিঙ্গেল • +${toBn(item.move.steps)} ঘর`);
 
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'btn-3d w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-2 text-left transition active:scale-95';
+          btn.className = 'btn-3d w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border-2 text-left transition active:scale-[0.98] cursor-pointer select-none';
           btn.style.background = isOwn ? '#fffbeb' : '#f0f9ff';
           btn.style.borderColor = item.owner.def.color;
           btn.style.borderBottomColor = item.owner.def.dark;
           btn.innerHTML = `
-            <span class="flex items-center gap-2 min-w-0">
-              <span class="w-5 h-5 rounded-full shrink-0 border-2 shadow-inner flex items-center justify-center text-[9px] font-extrabold"
-                style="background:${item.owner.def.color}; border-color:${item.owner.def.innerDot || '#ffffff'}; color:${item.owner.def.innerDot || '#ffffff'}">
-                ${item.move.isJoraMove ? '২' : ''}
+            <span class="flex items-center gap-2 min-w-0 pointer-events-none">
+              <span class="w-6 h-6 rounded-full shrink-0 border-2 flex items-center justify-center text-xs font-black shadow"
+                style="background:#1c1917; border-color:#fde047; color:#fde047;">
+                ${toBn(idx + 1)}
               </span>
+              <span class="w-4 h-4 rounded-full shrink-0 border border-white shadow" style="background:${item.owner.def.color};"></span>
               <span class="min-w-0">
-                <span class="block text-xs font-extrabold text-stone-900 truncate">${roleLabel} (${item.owner.def.bnName})</span>
-                <span class="block text-[10px] font-semibold text-stone-600 truncate">${item.owner.char.name} • ${moveTag}</span>
+                <span class="block text-xs sm:text-sm font-extrabold text-stone-900 truncate">${moveTitle}</span>
+                <span class="block text-[10px] font-semibold text-stone-600 truncate">${roleLabel}</span>
               </span>
             </span>
-            <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg shrink-0" style="background:${item.owner.def.color}; color:${item.owner.def.innerDot || '#ffffff'}">চালুন</span>
+            <span class="pointer-events-none text-xs font-extrabold px-2.5 py-1 rounded-lg shrink-0" style="background:${item.owner.def.color}; color:${item.owner.def.innerDot || '#ffffff'}">চালুন ›</span>
           `;
           btn.addEventListener('click', () => {
             sound.playUiClick();
@@ -2454,8 +2553,6 @@
           });
           choicePopupButtons.appendChild(btn);
         });
-
-        joraChoiceBar.classList.remove('hidden');
       }
 
       btnCloseChoicePopup.addEventListener('click', () => {
