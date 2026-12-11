@@ -1995,7 +1995,9 @@
               const targetOcc = occ.get(gTarget) || [];
               const enemiesHere = targetOcc.filter((o) => isEnemy(owner, o.player));
               const distinctEnemySeats = new Set(enemiesHere.map((o) => o.player.seatId));
-              const isMixedStoppage = distinctEnemySeats.size >= 2 || (targetOcc.length >= 2 && !m.isJoraMove);
+              const alliesHere = targetOcc.filter((o) => o.player.seatId === owner.seatId);
+              const willBeJora = state.ruleMode === 'bangla' && (m.isJoraMove || alliesHere.length >= 1);
+              const isMixedStoppage = distinctEnemySeats.size >= 2 || (targetOcc.length >= 2 && !willBeJora);
               if (isMixedStoppage) {
                 // Mixed 2+ token square acts like a temporary safe stoppage (no capture)
                 score += 32;
@@ -2006,8 +2008,6 @@
               }
 
               // Forming a Bangla Jora on open square
-              const alliesHere = targetOcc.filter((o) => o.player.seatId === owner.seatId);
-              const willBeJora = state.ruleMode === 'bangla' && (m.isJoraMove || alliesHere.length === 1);
               if (state.ruleMode === 'bangla' && !m.isJoraMove && alliesHere.length === 1) {
                 // Great in mid-board (pos 10..42), less ideal right next to home entry
                 score += (m.targetPos <= 42 ? 42 : -15);
@@ -2196,10 +2196,13 @@
             }
 
             const distinctEnemySeats = new Set(enemyTokensHere.map((e) => e.opp.seatId));
-            // Real-life Bangla 2v2 / multi-player rule:
-            // If 2+ tokens from different players (e.g. Blue + Green) or 2+ existing tokens (when landing single)
-            // already occupy this square, it acts as a Stoppage -> NOBODY gets cut!
-            const actsAsStoppage = distinctEnemySeats.size >= 2 || (otherTokensCount >= 2 && !move.isJoraMove);
+            const ownerTokensAtTarget = getPlayerTokensAtPos(owner, move.targetPos).length;
+            const ownerFormsOrMovesJora = state.ruleMode === 'bangla' && (move.isJoraMove || ownerTokensAtTarget >= 2);
+            // Real-life Bangla rule:
+            // 2+ different enemy teams (e.g. Blue + Green) form a mixed stoppage,
+            // OR 2+ tokens block a single landing token.
+            // Forming your own 2x (Jora) on top of a single opponent's 2x cuts their 2x!
+            const actsAsStoppage = distinctEnemySeats.size >= 2 || (otherTokensCount >= 2 && !ownerFormsOrMovesJora);
 
             if (actsAsStoppage && enemyTokensHere.length > 0) {
               sound.playSafeStop();
