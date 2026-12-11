@@ -134,8 +134,14 @@
       transition: transform 0.36s cubic-bezier(0.2, 1.35, 0.35, 1), opacity 0.2s ease;
     }
     .mini-dice:disabled { opacity: 0.82; cursor: pointer; }
-    .mini-dice.ready-pulse { opacity: 1 !important; filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.9)); }
-    .mini-dice.six-glow { filter: drop-shadow(0 0 12px rgba(250, 204, 21, 1)); }
+    /* Note: Never apply CSS filter on transform-style:preserve-3d (.mini-dice) as Chrome flattens/hides 3D faces */
+    .mini-dice.ready-pulse { opacity: 1 !important; }
+    .mini-dice.six-glow { opacity: 1 !important; }
+    .corner-pod.active-turn .dice-stage {
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.38) 0%, rgba(250, 204, 21, 0.12) 60%, transparent 75%);
+      border-radius: 14px;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+    }
     .dice-stage.shaking {
       animation: diceStageRattle 0.22s infinite ease-in-out;
     }
@@ -145,7 +151,6 @@
     .mini-dice.rolling {
       opacity: 1 !important;
       animation: cubeTumbleShake 0.32s infinite linear;
-      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.72));
     }
     .mini-dice.land-pop { opacity: 1 !important; }
 
