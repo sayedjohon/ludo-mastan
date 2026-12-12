@@ -863,13 +863,14 @@
                       "./assets/audio/dialogue/d_26.mp3",
                       "./assets/audio/dialogue/d_27.mp3",
                       "./assets/audio/dialogue/d_28.mp3",
-                      "./assets/audio/dialogue/d_29.mp3",
                       "./assets/audio/dialogue/d_30.mp3",
                       "./assets/audio/dialogue/d_31.mp3",
                       "./assets/audio/dialogue/d_32.mp3",
                       "./assets/audio/dialogue/d_38.mp3",
                       "./assets/audio/dialogue/d_40.mp3",
-                      "./assets/audio/dialogue/d_56.mp3"
+                      "./assets/audio/dialogue/d_56.mp3",
+                      "./assets/audio/dialogue/d_68.mp3",
+                      "./assets/audio/dialogue/d_69.mp3"
               ],
               "hurt": [
                       "./assets/audio/dialogue/d_14.mp3",
@@ -879,13 +880,16 @@
                       "./assets/audio/dialogue/d_45.mp3",
                       "./assets/audio/dialogue/d_49.mp3",
                       "./assets/audio/dialogue/d_54.mp3",
-                      "./assets/audio/dialogue/d_61.mp3"
+                      "./assets/audio/dialogue/d_63.mp3",
+                      "./assets/audio/dialogue/d_74.mp3"
               ],
               "cry": [
                       "./assets/audio/dialogue/d_06.mp3",
                       "./assets/audio/dialogue/d_10.mp3",
                       "./assets/audio/dialogue/d_53.mp3",
-                      "./assets/audio/dialogue/d_62.mp3"
+                      "./assets/audio/dialogue/d_62.mp3",
+                      "./assets/audio/dialogue/d_65.mp3",
+                      "./assets/audio/dialogue/d_72.mp3"
               ],
               "laugh": [
                       "./assets/audio/dialogue/d_11.mp3",
@@ -893,7 +897,9 @@
                       "./assets/audio/dialogue/d_16.mp3",
                       "./assets/audio/dialogue/d_19.mp3",
                       "./assets/audio/dialogue/d_52.mp3",
-                      "./assets/audio/dialogue/d_55.mp3"
+                      "./assets/audio/dialogue/d_55.mp3",
+                      "./assets/audio/dialogue/d_73.mp3",
+                      "./assets/audio/dialogue/d_75.mp3"
               ],
               "warn": [
                       "./assets/audio/dialogue/d_01.mp3",
@@ -912,13 +918,14 @@
                       "./assets/audio/dialogue/d_35.mp3",
                       "./assets/audio/dialogue/d_42.mp3",
                       "./assets/audio/dialogue/d_44.mp3",
-                      "./assets/audio/dialogue/d_46.mp3",
                       "./assets/audio/dialogue/d_47.mp3",
-                      "./assets/audio/dialogue/d_50.mp3",
                       "./assets/audio/dialogue/d_51.mp3",
                       "./assets/audio/dialogue/d_58.mp3",
                       "./assets/audio/dialogue/d_59.mp3",
-                      "./assets/audio/dialogue/d_60.mp3"
+                      "./assets/audio/dialogue/d_60.mp3",
+                      "./assets/audio/dialogue/d_66.mp3",
+                      "./assets/audio/dialogue/d_67.mp3",
+                      "./assets/audio/dialogue/d_76.mp3"
               ],
               "six": [
                       "./assets/audio/dialogue/d_15.mp3",
@@ -931,7 +938,10 @@
                       "./assets/audio/dialogue/d_36.mp3",
                       "./assets/audio/dialogue/d_39.mp3",
                       "./assets/audio/dialogue/d_41.mp3",
-                      "./assets/audio/dialogue/d_48.mp3"
+                      "./assets/audio/dialogue/d_48.mp3",
+                      "./assets/audio/dialogue/d_64.mp3",
+                      "./assets/audio/dialogue/d_70.mp3",
+                      "./assets/audio/dialogue/d_71.mp3"
               ]
       };
 
@@ -1278,6 +1288,7 @@
         teamMode: false,
         theme: 'antique',
         cutLockedTokens: [],
+        teamJoras: [],
         fastSpeed: false,
         players: [],
         turnIdx: 0,
@@ -1479,6 +1490,7 @@
         state.safeMode = lobbyConfig.safeMode;
         state.teamMode = lobbyConfig.teamMode;
         state.cutLockedTokens = [];
+        state.teamJoras = [];
         state.theme = lobbyConfig.theme;
         document.body.classList.toggle('theme-rickshaw', state.theme === 'rickshaw');
         rickshawCacheKey = '';
@@ -1543,8 +1555,9 @@
         });
       }
 
-      function globalSquareOf(player, pos) {
-        if (pos < 0 || pos > 50) return -1;
+      function globalSquareOf(player, pos, tokenId = null) {
+        if (pos < 0) return -1;
+        if (pos > 50 && !(tokenId !== null && findTeamJoraForToken(player.seatId, tokenId))) return -1;
         return (player.def.startIdx + pos) % 52;
       }
 
@@ -1552,8 +1565,9 @@
         const map = new Map();
         for (const p of state.players) {
           for (const t of p.tokens) {
-            if (t.pos >= 0 && t.pos <= 50) {
-              const g = globalSquareOf(p, t.pos);
+            const inTeamJora = Boolean(findTeamJoraForToken(p.seatId, t.id));
+            if (t.pos >= 0 && (t.pos <= 50 || inTeamJora)) {
+              const g = globalSquareOf(p, t.pos, t.id);
               if (!map.has(g)) map.set(g, []);
               map.get(g).push({ player: p, token: t });
             }
@@ -1593,13 +1607,28 @@
         return false;
       }
 
+      function findTeamJoraForToken(seatId, tokenId) {
+        return state.teamJoras.find((tj) => tj.members.some((m) => m.seatId === seatId && m.tokenId === tokenId)) || null;
+      }
+
+      function removeTeamJora(joraId) {
+        state.teamJoras = state.teamJoras.filter((tj) => tj.id !== joraId);
+      }
+
       function hasOpponentJoraAt(player, g, occMap) {
         if (state.ruleMode !== 'bangla' || isSafeSquare(g)) return false;
+        // Check enemy Teammate Joras at global square g
+        for (const tj of state.teamJoras) {
+          if (tj.teamId === player.teamId) continue;
+          const m0 = tj.members[0];
+          const p0 = state.players.find((p) => p.seatId === m0.seatId);
+          if (p0 && globalSquareOf(p0, p0.tokens[m0.tokenId].pos) === g) return true;
+        }
         const list = occMap.get(g);
         if (!list) return false;
         const counts = new Map();
         for (const item of list) {
-          if (isEnemy(player, item.player)) {
+          if (isEnemy(player, item.player) && !findTeamJoraForToken(item.player.seatId, item.token.id)) {
             counts.set(item.player.seatId, (counts.get(item.player.seatId) || 0) + 1);
           }
         }
@@ -1612,6 +1641,7 @@
         const isBangla = state.ruleMode === 'bangla';
         const byPos = new Map();
         for (const t of ownerPlayer.tokens) {
+          if (findTeamJoraForToken(ownerPlayer.seatId, t.id)) continue;
           if (!byPos.has(t.pos)) byPos.set(t.pos, []);
           byPos.get(t.pos).push(t);
         }
@@ -1682,10 +1712,39 @@
             moves.push(...computeMovesForOwner(mate, dice, occ));
           }
         }
+        // Teammate Jora moves (2v2): move together on even rolls, wrapping past Home until broken at a Safe Stop!
+        if (state.teamMode && state.ruleMode === 'bangla' && dice % 2 === 0) {
+          const halfSteps = dice / 2;
+          for (const tj of state.teamJoras) {
+            if (tj.teamId !== actingPlayer.teamId) continue;
+            const m0 = tj.members[0];
+            const p0 = state.players.find((p) => p.seatId === m0.seatId);
+            if (!p0) continue;
+            const fromPos = p0.tokens[m0.tokenId].pos;
+            const targetPos = (fromPos + halfSteps) % 52;
+            moves.push({
+              ownerSeatId: p0.seatId,
+              tokenIds: [m0.tokenId],
+              fromPos,
+              targetPos,
+              steps: halfSteps,
+              isJoraMove: true,
+              isTeamJoraMove: true,
+              teamJoraId: tj.id,
+              teamMembers: tj.members,
+              splitsJora: false
+            });
+          }
+        }
         // Cut-Piece Cooldown Rule: any piece that made a cut this hand cannot move again for the rest of the hand
         // (unless all other pieces have already finished the journey!)
         if (state.cutLockedTokens.length > 0) {
-          return moves.filter((m) => !state.cutLockedTokens.some((lock) => m.ownerSeatId === lock.seatId && m.tokenIds.some((tid) => lock.tokenIds.includes(tid))));
+          return moves.filter((m) => {
+            if (m.isTeamJoraMove && m.teamMembers) {
+              return !state.cutLockedTokens.some((lock) => m.teamMembers.some((tm) => tm.seatId === lock.seatId && lock.tokenIds.includes(tm.tokenId)));
+            }
+            return !state.cutLockedTokens.some((lock) => m.ownerSeatId === lock.seatId && m.tokenIds.some((tid) => lock.tokenIds.includes(tid)));
+          });
         }
         return moves;
       }
@@ -2059,8 +2118,9 @@
       ===================================================================== */
       function getTokenGridXY(player, pos, tokenId) {
         if (pos === -1) return [...player.def.yardSlots[tokenId]];
-        if (pos >= 0 && pos <= 50) {
-          const g = globalSquareOf(player, pos);
+        const inTeamJora = Boolean(tokenId !== null && tokenId !== undefined && findTeamJoraForToken(player.seatId, tokenId));
+        if (pos >= 0 && (pos <= 50 || inTeamJora)) {
+          const g = globalSquareOf(player, pos, tokenId);
           return [MAIN_TRACK[g][0] + 0.5, MAIN_TRACK[g][1] + 0.5];
         }
         if (pos >= 51 && pos <= 55) {
@@ -2090,15 +2150,36 @@
 
         const pathPositions = move.fromPos === -1
           ? [-1, 0]
-          : Array.from({ length: move.targetPos - move.fromPos + 1 }, (_, i) => move.fromPos + i);
+          : (move.isTeamJoraMove
+            ? Array.from({ length: move.steps + 1 }, (_, i) => (move.fromPos + i) % 52)
+            : Array.from({ length: move.targetPos - move.fromPos + 1 }, (_, i) => move.fromPos + i));
 
         let stepIdx = 0;
         const stepDuration = state.fastSpeed ? 78 : 140;
 
+        function setMoveTokensPos(pVal, prevVal) {
+          if (move.isTeamJoraMove && move.teamMembers) {
+            move.teamMembers.forEach((tm) => {
+              const pl = state.players.find((x) => x.seatId === tm.seatId);
+              if (!pl) return;
+              if (prevVal === null) {
+                pl.tokens[tm.tokenId].pos = pVal;
+              } else {
+                const delta = (pVal - prevVal + 52) % 52;
+                pl.tokens[tm.tokenId].pos = (pl.tokens[tm.tokenId].pos + delta) % 52;
+              }
+            });
+          } else {
+            move.tokenIds.forEach((tid) => { owner.tokens[tid].pos = pVal; });
+          }
+        }
+
         function animateNextStep() {
           if (stepIdx >= pathPositions.length - 1) {
             state.animToken = null;
-            move.tokenIds.forEach((tid) => { owner.tokens[tid].pos = move.targetPos; });
+            if (!move.isTeamJoraMove) {
+              move.tokenIds.forEach((tid) => { owner.tokens[tid].pos = move.targetPos; });
+            }
             const landXY = getTokenGridXY(owner, move.targetPos, move.tokenIds[0]);
             vfx.spawnDustPuff(landXY[0], landXY[1], owner.def.color);
             resolveLanding(actingPlayer, owner, move);
@@ -2112,14 +2193,23 @@
           const startTime = performance.now();
 
           sound.playCharacterHop(stepIdx, owner.char.sfxProfile);
-          if (fromP === 50 && toP === 51) {
+          if (!move.isTeamJoraMove && fromP === 50 && toP === 51) {
             sound.playHomeStretch();
             vfx.spawnStarBurst(toXY[0], toXY[1], owner.def.color, 14);
             vfx.spawnFloatingText(toXY[0], toXY[1], 'নিরাপদ ঘর! 🛡️', '#16a34a');
             playVoiceSafe(owner.char.voices.laugh, { priority: 'normal' });
           }
 
-          state.animToken = { seatId: owner.seatId, tokenIds: move.tokenIds, fromXY, toXY, progress: 0 };
+          const partnerMember = move.isTeamJoraMove && move.teamMembers ? move.teamMembers[1] : null;
+          const partnerPlayer = partnerMember ? state.players.find((x) => x.seatId === partnerMember.seatId) : null;
+          state.animToken = {
+            seatId: owner.seatId,
+            tokenIds: move.tokenIds,
+            partnerDef: partnerPlayer ? partnerPlayer.def : null,
+            fromXY,
+            toXY,
+            progress: 0
+          };
 
           function tickStep(now) {
             const t = Math.min(1, (now - startTime) / stepDuration);
@@ -2127,8 +2217,10 @@
             if (t < 1) {
               requestAnimationFrame(tickStep);
             } else {
-              move.tokenIds.forEach((tid) => { owner.tokens[tid].pos = toP; });
-              vfx.spawnDustPuff(toXY[0], toXY[1], owner.def.light);
+              setMoveTokensPos(toP, fromP);
+              if (stepIdx < pathPositions.length - 2) {
+                vfx.spawnDustPuff(toXY[0], toXY[1], owner.def.color);
+              }
               stepIdx++;
               animateNextStep();
             }
@@ -2186,66 +2278,54 @@
           showDrama(owner, pickRandom(owner.char.lines.paka));
         }
 
-        // 2. Main Track Events (Capture, Safe Stop, Jora)
-        if (move.targetPos >= 0 && move.targetPos <= 50) {
-          const gTarget = globalSquareOf(owner, move.targetPos);
+        // 2. Main Track Events (Capture, Safe Stop, Teammate Jora Join/Break)
+        if (move.targetPos >= 0 && (move.targetPos <= 50 || move.isTeamJoraMove)) {
+          const gTarget = globalSquareOf(owner, move.targetPos, move.tokenIds[0]);
           const landedOnSafe = isSafeSquare(gTarget);
 
-          if (!landedOnSafe) {
-            // Collect all enemy tokens currently on gTarget & count all other tokens already sitting here
-            const enemyTokensHere = [];
-            let otherTokensCount = 0;
-            for (const pl of state.players) {
-              const plHere = pl.tokens.filter((t) => {
-                if (pl.seatId === owner.seatId && move.tokenIds.includes(t.id)) return false;
-                return t.pos >= 0 && t.pos <= 50 && globalSquareOf(pl, t.pos) === gTarget;
-              });
-              otherTokensCount += plHere.length;
-              if (isEnemy(owner, pl)) {
-                plHere.forEach((t) => enemyTokensHere.push({ opp: pl, token: t }));
-              }
-            }
+          if (move.isTeamJoraMove && landedOnSafe) {
+            removeTeamJora(move.teamJoraId);
+            sound.playSafeStop();
+            vfx.spawnShockwave(landXY[0], landXY[1], '#38bdf8', 1.7);
+            vfx.spawnFloatingText(landXY[0], landXY[1], 'জুটি ভাঙলো! (স্টপেজ)', '#0284c7');
+            continueAfterResolution(actingPlayer, owner, earnedRolls);
+            return;
+          }
 
-            const distinctEnemySeats = new Set(enemyTokensHere.map((e) => e.opp.seatId));
-            // Exact Bangla Jora rule:
-            // - A moving 2x (move.isJoraMove) ONLY cuts an opponent's 2-piece Jora (list.slice(0, 2)),
-            //   leaving any 3rd single piece or other single 1x colors intact!
-            // - A moving 2x NEVER cuts a single 1x piece (sits on top).
-            // - A single 1x (even when forming a Jora on top) NEVER cuts a Jora or mixed stoppage (sits on top).
-            const enemyBySeat = new Map();
-            enemyTokensHere.forEach((e) => {
-              if (!enemyBySeat.has(e.opp.seatId)) enemyBySeat.set(e.opp.seatId, []);
-              enemyBySeat.get(e.opp.seatId).push(e);
+          if (!landedOnSafe) {
+            // Check if a 1x landed on an unpaired teammate 1x in 2v2 -> ask player first!
+            const mate = state.teamMode ? getTeammate(owner) : null;
+            const mateSingles = (state.teamMode && state.ruleMode === 'bangla' && !move.isJoraMove && !move.isTeamJoraMove && mate)
+              ? mate.tokens.filter((t) => {
+                  if (t.pos < 0 || t.pos > 50) return false;
+                  if (findTeamJoraForToken(mate.seatId, t.id)) return false;
+                  return globalSquareOf(mate, t.pos, t.id) === gTarget;
+                })
+              : [];
+
+            // Only prompt if this moving token isn't already forming a same-color Jora on gTarget
+            const ownSinglesHere = owner.tokens.filter((t) => {
+              if (move.tokenIds.includes(t.id) || t.pos < 0 || t.pos > 50) return false;
+              if (findTeamJoraForToken(owner.seatId, t.id)) return false;
+              return globalSquareOf(owner, t.pos, t.id) === gTarget;
             });
 
-            let cutTargets = [];
-            if (state.ruleMode === 'bangla' && move.isJoraMove) {
-              for (const list of enemyBySeat.values()) {
-                if (list.length >= 2) cutTargets.push(...list.slice(0, 2));
-              }
-            } else {
-              const actsAsStoppage = distinctEnemySeats.size >= 2 || (otherTokensCount >= 2 && !move.isJoraMove);
-              if (!actsAsStoppage && enemyTokensHere.length > 0) {
-                cutTargets = enemyTokensHere;
+            if (mateSingles.length > 0 && ownSinglesHere.length === 0) {
+              const mateTok = mateSingles[0];
+              if (actingPlayer.type === 'human') {
+                openTeamJoinPopup(actingPlayer, owner, move, mate, mateTok, gTarget, landXY, earnedRolls);
+                return;
+              } else {
+                // AI decides: join if enemy Jora is here to cut or mid-board (pos < 42)
+                const hasEnemyJora = hasOpponentJoraAt(owner, gTarget, getMainTrackOccupancy());
+                const joinAsTeamJora = hasEnemyJora || (move.targetPos < 42 && mateTok.pos < 42);
+                finishLandingResolution(actingPlayer, owner, move, gTarget, landXY, earnedRolls, joinAsTeamJora ? { mate, mateTok } : null);
+                return;
               }
             }
 
-            if (cutTargets.length === 0 && enemyTokensHere.length > 0) {
-              sound.playSafeStop();
-              vfx.spawnShockwave(landXY[0], landXY[1], '#38bdf8', 1.45);
-              vfx.spawnFloatingText(landXY[0], landXY[1], 'সেফ স্টপেজ! 🛡️', '#0284c7');
-            } else if (cutTargets.length > 0) {
-              cutTargets.forEach(({ opp, token: t }) => {
-                if (t.pos > victimMaxPos) victimMaxPos = t.pos;
-                const yardXY = getTokenGridXY(opp, -1, t.id);
-                t.pos = -1;
-                capturedCount++;
-                vfx.spawnKOTrajectory(landXY, yardXY, opp.def);
-                victimPlayer = opp;
-              });
-              capturedAny = true;
-              actingPlayer.kills += cutTargets.length;
-            }
+            finishLandingResolution(actingPlayer, owner, move, gTarget, landXY, earnedRolls, null);
+            return;
           } else {
             sound.playSafeStop();
             vfx.spawnShockwave(landXY[0], landXY[1], '#fbbf24', 1.4);
@@ -2253,44 +2333,213 @@
               vfx.spawnFloatingText(landXY[0], landXY[1], 'স্টপেজে সিঙ্গেল!', '#16a34a');
             }
           }
+        }
 
-          if (capturedAny) {
-            earnedRolls += 1;
-            // Cut-Piece Cooldown: lock this cutting piece for the very next roll UNLESS all other pieces are already Paka!
-            let otherUnfinished = owner.tokens.filter((t) => t.pos !== 56 && !move.tokenIds.includes(t.id)).length;
-            if (isTeamSharedUnlocked(actingPlayer)) {
-              const mate = getTeammate(actingPlayer);
-              if (mate) {
-                otherUnfinished += mate.tokens.filter((t) => t.pos !== 56 && !(mate.seatId === owner.seatId && move.tokenIds.includes(t.id))).length;
+        continueAfterResolution(actingPlayer, owner, earnedRolls);
+      }
+
+      function openTeamJoinPopup(actingPlayer, owner, move, mate, mateTok, gTarget, landXY, earnedRolls) {
+        state.phase = 'SELECT_MOVE';
+        choicePopupTitle.textContent = '🤝 পার্টনারের সাথে জুটি বাঁধবেন?';
+        choicePopupButtons.innerHTML = '';
+        // Render clean zoomed view of the square
+        const [tx, ty] = getTokenGridXY(owner, move.targetPos, move.tokenIds[0]);
+        joraChoiceBar.classList.remove('hidden');
+        const stageW = choiceZoomStage.clientWidth || 268;
+        const stageH = choiceZoomStage.clientHeight || 185;
+        const aspect = stageW / stageH;
+        const spanY = 3.4;
+        const spanX = spanY * aspect;
+        const cx = Math.max(spanX / 2, Math.min(15 - spanX / 2, tx));
+        const cy = Math.max(spanY / 2, Math.min(15 - spanY / 2, ty));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        choiceZoomCanvas.width = stageW * dpr;
+        choiceZoomCanvas.height = stageH * dpr;
+        const zctx = choiceZoomCanvas.getContext('2d');
+        zctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const srcSize = canvas.width;
+        zctx.drawImage(canvas, ((cx - spanX / 2) / 15) * srcSize, ((cy - spanY / 2) / 15) * srcSize, (spanX / 15) * srcSize, (spanY / 15) * srcSize, 0, 0, stageW, stageH);
+
+        const options = [
+          {
+            title: '🤝 জুটি বাঁধুন (Teammate 2x)',
+            sub: 'একসাথে চলবেন ও শত্রুর জোড়া কাটতে পারবেন — হোমের আগে স্টপেজে ভাঙতে হবে',
+            color: owner.def.color,
+            dark: owner.def.dark,
+            join: true
+          },
+          {
+            title: '🚶 আলাদা থাকুন',
+            sub: 'একক গুটি হিসেবেই থাকবেন',
+            color: '#475569',
+            dark: '#1e293b',
+            join: false
+          }
+        ];
+        options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-3d w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border-2 text-left transition active:scale-[0.98] cursor-pointer';
+          btn.style.background = '#fffbeb';
+          btn.style.borderColor = opt.color;
+          btn.style.borderBottomColor = opt.dark;
+          btn.innerHTML = `
+            <span class="min-w-0 pointer-events-none">
+              <span class="block text-xs sm:text-sm font-extrabold text-stone-900">${opt.title}</span>
+              <span class="block text-[10px] font-semibold text-stone-600">${opt.sub}</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            sound.playUiClick();
+            joraChoiceBar.classList.add('hidden');
+            state.phase = 'ANIMATING';
+            finishLandingResolution(actingPlayer, owner, move, gTarget, landXY, earnedRolls, opt.join ? { mate, mateTok } : null);
+          });
+          choicePopupButtons.appendChild(btn);
+        });
+      }
+
+      function finishLandingResolution(actingPlayer, owner, move, gTarget, landXY, earnedRolls, teamJoinInfo) {
+        let capturedAny = false;
+        let victimPlayer = null;
+        let capturedCount = 0;
+        let victimMaxPos = 0;
+
+        if (teamJoinInfo) {
+          state.teamJoras.push({
+            id: `tj_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            teamId: owner.teamId,
+            members: [
+              { seatId: owner.seatId, tokenId: move.tokenIds[0] },
+              { seatId: teamJoinInfo.mate.seatId, tokenId: teamJoinInfo.mateTok.id }
+            ]
+          });
+          vfx.spawnShockwave(landXY[0], landXY[1], '#facc15', 2.0);
+          vfx.spawnFloatingText(landXY[0], landXY[1], 'টিম জোড়া! 🤝', '#d97706');
+        }
+
+        // Identify all enemy Joras (both same-color 2x and enemy Teammate Joras) & exposed 1x singles on gTarget
+        const enemyJoraUnits = []; // each item: { tokens: [{ opp, token }], teamJoraId? }
+        const enemyExposedSingles = []; // { opp, token }
+        const handledTokenKeys = new Set();
+
+        // 1) Enemy Teammate Joras at gTarget
+        for (const tj of state.teamJoras) {
+          if (tj.teamId === owner.teamId) continue;
+          const m0 = tj.members[0];
+          const p0 = state.players.find((p) => p.seatId === m0.seatId);
+          if (p0 && globalSquareOf(p0, p0.tokens[m0.tokenId].pos, m0.tokenId) === gTarget) {
+            const unitTokens = [];
+            tj.members.forEach((tm) => {
+              const pl = state.players.find((x) => x.seatId === tm.seatId);
+              if (pl) {
+                unitTokens.push({ opp: pl, token: pl.tokens[tm.tokenId] });
+                handledTokenKeys.add(`${pl.seatId}_${tm.tokenId}`);
               }
+            });
+            if (unitTokens.length > 0) enemyJoraUnits.push({ tokens: unitTokens, teamJoraId: tj.id });
+          }
+        }
+
+        // 2) Unpaired enemy tokens at gTarget (first 2 per seat = same-color Jora; remainder = exposed 1x)
+        let otherTokensCount = 0;
+        for (const pl of state.players) {
+          const plHere = pl.tokens.filter((t) => {
+            if (pl.seatId === owner.seatId && move.tokenIds.includes(t.id)) return false;
+            const inTJ = Boolean(findTeamJoraForToken(pl.seatId, t.id));
+            return t.pos >= 0 && (t.pos <= 50 || inTJ) && globalSquareOf(pl, t.pos, t.id) === gTarget;
+          });
+          otherTokensCount += plHere.length;
+          if (isEnemy(owner, pl)) {
+            const unpaired = plHere.filter((t) => !handledTokenKeys.has(`${pl.seatId}_${t.id}`));
+            if (state.ruleMode === 'bangla' && unpaired.length >= 2) {
+              enemyJoraUnits.push({ tokens: unpaired.slice(0, 2).map((t) => ({ opp: pl, token: t })) });
+              unpaired.slice(2).forEach((t) => enemyExposedSingles.push({ opp: pl, token: t }));
+            } else {
+              unpaired.forEach((t) => enemyExposedSingles.push({ opp: pl, token: t }));
             }
-            if (otherUnfinished > 0) {
+          }
+        }
+
+        // Did owner form a same-color Jora or Teammate Jora on top?
+        const ownUnpairedHere = owner.tokens.filter((t) => {
+          if (t.pos < 0 || t.pos > 50 || findTeamJoraForToken(owner.seatId, t.id)) return false;
+          return globalSquareOf(owner, t.pos, t.id) === gTarget;
+        });
+        const attackerIsJora = state.ruleMode === 'bangla' && (move.isJoraMove || move.isTeamJoraMove || Boolean(teamJoinInfo) || ownUnpairedHere.length >= 2);
+
+        let cutTargets = [];
+        const cutTeamJoraIds = [];
+        if (attackerIsJora) {
+          // 2x (moving or forming on top) cuts ONLY enemy Joras (2 tokens each), never exposed 1x singles!
+          enemyJoraUnits.forEach((unit) => {
+            cutTargets.push(...unit.tokens);
+            if (unit.teamJoraId) cutTeamJoraIds.push(unit.teamJoraId);
+          });
+        } else {
+          // 1x cuts exposed 1x enemies (unless 2+ different exposed single seats form a mixed stoppage)
+          const distinctSingleSeats = new Set(enemyExposedSingles.map((e) => e.opp.seatId));
+          if (distinctSingleSeats.size === 1 && enemyExposedSingles.length === 1) {
+            cutTargets = enemyExposedSingles;
+          }
+        }
+
+        const anyEnemiesHere = enemyJoraUnits.length > 0 || enemyExposedSingles.length > 0;
+        if (cutTargets.length === 0 && anyEnemiesHere) {
+          sound.playSafeStop();
+          vfx.spawnShockwave(landXY[0], landXY[1], '#38bdf8', 1.45);
+          vfx.spawnFloatingText(landXY[0], landXY[1], 'সেফ স্টপেজ! 🛡️', '#0284c7');
+        } else if (cutTargets.length > 0) {
+          cutTeamJoraIds.forEach((id) => removeTeamJora(id));
+          cutTargets.forEach(({ opp, token: t }) => {
+            if (t.pos > victimMaxPos) victimMaxPos = t.pos;
+            const yardXY = getTokenGridXY(opp, -1, t.id);
+            t.pos = -1;
+            capturedCount++;
+            vfx.spawnKOTrajectory(landXY, yardXY, opp.def);
+            victimPlayer = opp;
+          });
+          capturedAny = true;
+          actingPlayer.kills += cutTargets.length;
+        }
+
+        if (capturedAny) {
+          earnedRolls += 1;
+          let otherUnfinished = owner.tokens.filter((t) => t.pos !== 56 && !move.tokenIds.includes(t.id)).length;
+          if (isTeamSharedUnlocked(actingPlayer)) {
+            const mate = getTeammate(actingPlayer);
+            if (mate) {
+              otherUnfinished += mate.tokens.filter((t) => t.pos !== 56 && !(mate.seatId === owner.seatId && move.tokenIds.includes(t.id))).length;
+            }
+          }
+          if (otherUnfinished > 0) {
+            if (move.isTeamJoraMove && move.teamMembers) {
+              move.teamMembers.forEach((tm) => state.cutLockedTokens.push({ seatId: tm.seatId, tokenIds: [tm.tokenId] }));
+            } else {
               state.cutLockedTokens.push({ seatId: owner.seatId, tokenIds: [...move.tokenIds] });
             }
-            sound.playMegaStrike(capturedCount >= 2);
-            vfx.triggerFlash('#ffffff', 0.55);
-            vfx.spawnShockwave(landXY[0], landXY[1], '#ef4444', 2.6);
-            vfx.spawnStarBurst(landXY[0], landXY[1], '#fbbf24', 34);
-            vfx.spawnFloatingText(
-              landXY[0],
-              landXY[1],
-              earnedRolls >= 2 ? 'ছক্কা + কাটা! +২ দান! 🔥' : (capturedCount >= 2 ? 'ডাবল ডিশুম!' : 'ডিশুম!'),
-              '#dc2626'
-            );
-            triggerBoardShake();
-
-            updatePodsUI();
-            launchStrikeCutscene(actingPlayer, victimPlayer, capturedCount, victimMaxPos, () => {
-              continueAfterResolution(actingPlayer, owner, earnedRolls);
-            });
-            return;
-          } else if (state.ruleMode === 'bangla' && !landedOnSafe && !move.isJoraMove && getPlayerTokensAtPos(owner, move.targetPos).length === 2) {
-            // Visual Jora feedback only (no SFX/voiceover so voices are saved for other moments)
-            vfx.spawnShockwave(landXY[0], landXY[1], '#facc15', 2.0);
-            vfx.spawnStarBurst(landXY[0], landXY[1], '#f59e0b', 18);
-            vfx.spawnFloatingText(landXY[0], landXY[1], 'জোড়া! ⛓️', '#d97706');
-            showDrama(owner, pickRandom(owner.char.lines.jora));
           }
+          sound.playMegaStrike(capturedCount >= 2);
+          vfx.triggerFlash('#ffffff', 0.55);
+          vfx.spawnShockwave(landXY[0], landXY[1], '#ef4444', 2.6);
+          vfx.spawnStarBurst(landXY[0], landXY[1], '#fbbf24', 34);
+          vfx.spawnFloatingText(
+            landXY[0],
+            landXY[1],
+            earnedRolls >= 2 ? 'ছক্কা + কাটা! +২ দান! 🔥' : (capturedCount >= 2 ? 'ডাবল ডিশুম!' : 'ডিশুম!'),
+            '#dc2626'
+          );
+          triggerBoardShake();
+          updatePodsUI();
+          launchStrikeCutscene(actingPlayer, victimPlayer, capturedCount, victimMaxPos, () => {
+            continueAfterResolution(actingPlayer, owner, earnedRolls);
+          });
+          return;
+        } else if (state.ruleMode === 'bangla' && !move.isJoraMove && !move.isTeamJoraMove && ownUnpairedHere.length === 2) {
+          vfx.spawnShockwave(landXY[0], landXY[1], '#facc15', 2.0);
+          vfx.spawnStarBurst(landXY[0], landXY[1], '#f59e0b', 18);
+          vfx.spawnFloatingText(landXY[0], landXY[1], 'জোড়া! ⛓️', '#d97706');
+          showDrama(owner, pickRandom(owner.char.lines.jora));
         }
 
         continueAfterResolution(actingPlayer, owner, earnedRolls);
@@ -2411,7 +2660,11 @@
         const nearMatches = matchingMoves.filter((x) => x.dist <= Math.max(0.55, closestDist + 0.35));
         const uniqueMap = new Map();
         for (const item of nearMatches) {
-          const key = item.move.fromPos === -1 ? `${item.move.ownerSeatId}_Y_${item.move.tokenIds[0]}` : `${item.move.ownerSeatId}_${item.move.fromPos}_${item.move.isJoraMove ? 'J' : 'S'}`;
+          const key = item.move.fromPos === -1
+            ? `${item.move.ownerSeatId}_Y_${item.move.tokenIds[0]}`
+            : (item.move.isTeamJoraMove
+                ? `TJ_${item.move.teamJoraId}`
+                : `${item.move.ownerSeatId}_${item.move.fromPos}_${item.move.isJoraMove ? 'J' : 'S'}`);
           if (!uniqueMap.has(key)) uniqueMap.set(key, item);
         }
         const uniqueChoices = Array.from(uniqueMap.values());
@@ -2481,7 +2734,9 @@
           const { item } = entry;
           const stepsArr = item.move.fromPos === -1
             ? [item.move.fromPos, item.move.targetPos]
-            : Array.from({ length: Math.min(3, item.move.targetPos - item.move.fromPos) + 1 }, (_, i) => item.move.fromPos + i);
+            : (item.move.isTeamJoraMove
+                ? Array.from({ length: Math.min(3, item.move.steps) + 1 }, (_, i) => (item.move.fromPos + i) % 52)
+                : Array.from({ length: Math.min(3, item.move.targetPos - item.move.fromPos) + 1 }, (_, i) => item.move.fromPos + i));
           const pts = stepsArr.map((p) => {
             const [pxGrid, pyGrid] = getTokenGridXY(item.owner, p, item.move.tokenIds[0]);
             return toZoomPx(pxGrid, pyGrid);
@@ -2547,9 +2802,11 @@
           const roleLabel = state.teamMode
             ? (isOwn ? `নিজের গুটি • ${item.owner.def.bnName}` : `পার্টনারের গুটি • ${item.owner.def.bnName}`)
             : item.owner.def.bnName;
-          const moveTitle = item.move.isJoraMove
-            ? `জোড়া (২x) • +${toBn(item.move.steps)} ঘর`
-            : (item.move.fromPos === -1 ? 'ঘর থেকে বের করুন' : `সিঙ্গেল • +${toBn(item.move.steps)} ঘর`);
+          const moveTitle = item.move.isTeamJoraMove
+            ? `টিম জোড়া (২x) • +${toBn(item.move.steps)} ঘর`
+            : (item.move.isJoraMove
+                ? `জোড়া (২x) • +${toBn(item.move.steps)} ঘর`
+                : (item.move.fromPos === -1 ? 'ঘর থেকে বের করুন' : `সিঙ্গেল • +${toBn(item.move.steps)} ঘর`));
 
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -3278,17 +3535,45 @@
 
         const movableTokenSet = new Set();
         if (state.phase === 'SELECT_MOVE' && currPlayer && currPlayer.type === 'human') {
-          state.legalMoves.forEach((m) => m.tokenIds.forEach((tid) => movableTokenSet.add(`${m.ownerSeatId}_${tid}`)));
+          state.legalMoves.forEach((m) => {
+            if (m.isTeamJoraMove && m.teamMembers) {
+              m.teamMembers.forEach((tm) => movableTokenSet.add(`${tm.seatId}_${tm.tokenId}`));
+            } else {
+              m.tokenIds.forEach((tid) => movableTokenSet.add(`${m.ownerSeatId}_${tid}`));
+            }
+          });
         }
 
         for (const items of cellBuckets.values()) {
+          const renderUnits = [];
+          const usedTeamTokens = new Set();
+          const seenTeamJoraIds = new Set();
+          for (const it of items) {
+            const tj = findTeamJoraForToken(it.player.seatId, it.token.id);
+            if (tj && !seenTeamJoraIds.has(tj.id)) {
+              const pairItems = items.filter((x) => tj.members.some((m) => m.seatId === x.player.seatId && m.tokenId === x.token.id));
+              if (pairItems.length === 2) {
+                seenTeamJoraIds.add(tj.id);
+                pairItems.forEach((x) => usedTeamTokens.add(`${x.player.seatId}_${x.token.id}`));
+                renderUnits.push({
+                  player: pairItems[0].player,
+                  partnerDef: pairItems[1].player.def,
+                  tokens: pairItems,
+                  isJora: true,
+                  gx: pairItems[0].gx,
+                  gy: pairItems[0].gy
+                });
+              }
+            }
+          }
+
           const bySeat = new Map();
           items.forEach((it) => {
+            if (usedTeamTokens.has(`${it.player.seatId}_${it.token.id}`)) return;
             if (!bySeat.has(it.player.seatId)) bySeat.set(it.player.seatId, []);
             bySeat.get(it.player.seatId).push(it);
           });
 
-          const renderUnits = [];
           for (const list of bySeat.values()) {
             const pos = list[0].token.pos;
             const isBanglaJora = state.ruleMode === 'bangla' && pos >= 0 && pos <= 50 && !isSafeSquare(globalSquareOf(list[0].player, pos)) && list.length >= 2;
@@ -3309,14 +3594,14 @@
               ox = Math.cos(ang) * cell * 0.22;
               oy = Math.sin(ang) * cell * 0.22;
             }
-            const isMovable = u.tokens.some((it) => movableTokenSet.has(`${u.player.seatId}_${it.token.id}`));
-            const isPartnerToken = Boolean(state.teamMode && currPlayer && u.player.seatId !== currPlayer.seatId);
+            const isMovable = u.tokens.some((it) => movableTokenSet.has(`${it.player.seatId}_${it.token.id}`));
+            const isPartnerToken = Boolean(state.teamMode && currPlayer && u.tokens.some((it) => it.player.seatId !== currPlayer.seatId));
             const breathe = isMovable ? (1 + 0.09 * (0.5 + 0.5 * Math.sin(state.pulseTime * 1.35))) : 1;
             const gentleFloat = isMovable ? (0.045 * cell * (0.5 + 0.5 * Math.sin(state.pulseTime * 1.35))) : 0;
             const isCutLocked = state.cutLockedTokens.some(
-              (lock) => u.player.seatId === lock.seatId && u.tokens.some((it) => lock.tokenIds.includes(it.token.id))
+              (lock) => u.tokens.some((it) => it.player.seatId === lock.seatId && lock.tokenIds.includes(it.token.id))
             );
-            drawTokenPiece(u.gx * cell + ox, u.gy * cell + oy - gentleFloat, cell * 0.37 * (n > 1 ? 0.82 : 1) * breathe, u.player.def, u.isJora, isMovable, isPartnerToken, isCutLocked);
+            drawTokenPiece(u.gx * cell + ox, u.gy * cell + oy - gentleFloat, cell * 0.37 * (n > 1 ? 0.82 : 1) * breathe, u.player.def, u.isJora, isMovable, isPartnerToken, isCutLocked, u.partnerDef || null);
           });
         }
 
@@ -3338,7 +3623,7 @@
             const stretchY = 1 + arc * 0.14 - (1 - arc) * 0.08;
             const squashX = 1 / Math.sqrt(stretchY);
             ctx.scale(squashX, stretchY);
-            drawTokenPiece(0, 0, cell * 0.42, p.def, at.tokenIds.length >= 2, false);
+            drawTokenPiece(0, 0, cell * 0.42, p.def, at.tokenIds.length >= 2 || Boolean(at.partnerDef), false, false, false, at.partnerDef || null);
             ctx.restore();
           }
         }
@@ -3347,7 +3632,7 @@
         vfx.updateAndDraw(ctx, cell, dt);
       }
 
-      function drawTokenPiece(x, y, r, def, isJora, isMovable, isPartnerToken = false, isCutLocked = false) {
+      function drawTokenPiece(x, y, r, def, isJora, isMovable, isPartnerToken = false, isCutLocked = false, partnerDef = null) {
         ctx.save();
         if (isMovable) {
           // Lively, tactile AAA double-ripple + luminous aura (no frantic jumping!)
@@ -3399,24 +3684,54 @@
         ctx.fillStyle = 'rgba(0,0,0,0.38)';
         ctx.fill();
 
-        // 3D Glossy Pawn Body
-        const grad = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.28, def.color);
-        grad.addColorStop(1, def.dark);
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.lineWidth = isJora ? 2.6 : 2.2;
-        ctx.strokeStyle = def.innerDot ? '#422006' : (isJora ? '#fbbf24' : '#ffffff');
-        ctx.stroke();
+        // 3D Glossy Pawn Body (split-color when Teammate Jora)
+        if (partnerDef) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.fillStyle = def.color;
+          ctx.fillRect(x - r, y - r, r, r * 2);
+          ctx.fillStyle = partnerDef.color;
+          ctx.fillRect(x, y - r, r, r * 2);
+          const gloss = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
+          gloss.addColorStop(0, 'rgba(255,255,255,0.75)');
+          gloss.addColorStop(0.35, 'rgba(255,255,255,0.12)');
+          gloss.addColorStop(1, 'rgba(0,0,0,0.28)');
+          ctx.fillStyle = gloss;
+          ctx.fillRect(x - r, y - r, r * 2, r * 2);
+          ctx.restore();
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.lineWidth = 2.6;
+          ctx.strokeStyle = '#fbbf24';
+          ctx.stroke();
+        } else {
+          const grad = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.28, def.color);
+          grad.addColorStop(1, def.dark);
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.lineWidth = isJora ? 2.6 : 2.2;
+          ctx.strokeStyle = def.innerDot ? '#422006' : (isJora ? '#fbbf24' : '#ffffff');
+          ctx.stroke();
+        }
 
         if (isJora) {
-          ctx.fillStyle = def.innerDot || '#fef3c7';
           ctx.font = `800 ${Math.max(8, r * 1.08)}px "Baloo Da 2", "Noto Sans Bengali", sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
+          if (partnerDef) {
+            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = '#1c1917';
+            ctx.strokeText('×২', x, y + 1);
+            ctx.fillStyle = '#fef3c7';
+          } else {
+            ctx.fillStyle = def.innerDot || '#fef3c7';
+          }
           ctx.fillText('×২', x, y + 1);
         } else {
           ctx.beginPath();
@@ -3547,6 +3862,7 @@
 
         victoryQuote.textContent = `“${pickRandom(winner.char.lines.win)}” — ${winner.char.name}`;
         victoryModal.classList.remove('hidden');
+        playVoiceSafe(EVENT_VOICES.win, { priority: 'high' });
       }
 
       /* =====================================================================

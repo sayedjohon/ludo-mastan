@@ -5,13 +5,14 @@
     "./assets/audio/dialogue/d_26.mp3",
     "./assets/audio/dialogue/d_27.mp3",
     "./assets/audio/dialogue/d_28.mp3",
-    "./assets/audio/dialogue/d_29.mp3",
     "./assets/audio/dialogue/d_30.mp3",
     "./assets/audio/dialogue/d_31.mp3",
     "./assets/audio/dialogue/d_32.mp3",
     "./assets/audio/dialogue/d_38.mp3",
     "./assets/audio/dialogue/d_40.mp3",
-    "./assets/audio/dialogue/d_56.mp3"
+    "./assets/audio/dialogue/d_56.mp3",
+    "./assets/audio/dialogue/d_68.mp3",
+    "./assets/audio/dialogue/d_69.mp3"
   ],
   "hurt": [
     "./assets/audio/dialogue/d_14.mp3",
@@ -21,13 +22,16 @@
     "./assets/audio/dialogue/d_45.mp3",
     "./assets/audio/dialogue/d_49.mp3",
     "./assets/audio/dialogue/d_54.mp3",
-    "./assets/audio/dialogue/d_61.mp3"
+    "./assets/audio/dialogue/d_63.mp3",
+    "./assets/audio/dialogue/d_74.mp3"
   ],
   "cry": [
     "./assets/audio/dialogue/d_06.mp3",
     "./assets/audio/dialogue/d_10.mp3",
     "./assets/audio/dialogue/d_53.mp3",
-    "./assets/audio/dialogue/d_62.mp3"
+    "./assets/audio/dialogue/d_62.mp3",
+    "./assets/audio/dialogue/d_65.mp3",
+    "./assets/audio/dialogue/d_72.mp3"
   ],
   "laugh": [
     "./assets/audio/dialogue/d_11.mp3",
@@ -35,7 +39,9 @@
     "./assets/audio/dialogue/d_16.mp3",
     "./assets/audio/dialogue/d_19.mp3",
     "./assets/audio/dialogue/d_52.mp3",
-    "./assets/audio/dialogue/d_55.mp3"
+    "./assets/audio/dialogue/d_55.mp3",
+    "./assets/audio/dialogue/d_73.mp3",
+    "./assets/audio/dialogue/d_75.mp3"
   ],
   "warn": [
     "./assets/audio/dialogue/d_01.mp3",
@@ -54,13 +60,14 @@
     "./assets/audio/dialogue/d_35.mp3",
     "./assets/audio/dialogue/d_42.mp3",
     "./assets/audio/dialogue/d_44.mp3",
-    "./assets/audio/dialogue/d_46.mp3",
     "./assets/audio/dialogue/d_47.mp3",
-    "./assets/audio/dialogue/d_50.mp3",
     "./assets/audio/dialogue/d_51.mp3",
     "./assets/audio/dialogue/d_58.mp3",
     "./assets/audio/dialogue/d_59.mp3",
-    "./assets/audio/dialogue/d_60.mp3"
+    "./assets/audio/dialogue/d_60.mp3",
+    "./assets/audio/dialogue/d_66.mp3",
+    "./assets/audio/dialogue/d_67.mp3",
+    "./assets/audio/dialogue/d_76.mp3"
   ],
   "six": [
     "./assets/audio/dialogue/d_15.mp3",
@@ -73,6 +80,9 @@
     "./assets/audio/dialogue/d_36.mp3",
     "./assets/audio/dialogue/d_39.mp3",
     "./assets/audio/dialogue/d_41.mp3",
-    "./assets/audio/dialogue/d_48.mp3"
+    "./assets/audio/dialogue/d_48.mp3",
+    "./assets/audio/dialogue/d_64.mp3",
+    "./assets/audio/dialogue/d_70.mp3",
+    "./assets/audio/dialogue/d_71.mp3"
   ]
 }

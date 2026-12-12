@@ -1,5 +1,5 @@
 /* Ludo Mastan Offline & Asset Cache Service Worker */
-const CACHE_NAME = 'ludo-mastan-v17';
+const CACHE_NAME = 'ludo-mastan-v18';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -44,7 +44,6 @@ const AUDIO_ASSETS = [
   "/assets/audio/dialogue/d_26.mp3",
   "/assets/audio/dialogue/d_27.mp3",
   "/assets/audio/dialogue/d_28.mp3",
-  "/assets/audio/dialogue/d_29.mp3",
   "/assets/audio/dialogue/d_30.mp3",
   "/assets/audio/dialogue/d_31.mp3",
   "/assets/audio/dialogue/d_32.mp3",
@@ -61,11 +60,9 @@ const AUDIO_ASSETS = [
   "/assets/audio/dialogue/d_43.mp3",
   "/assets/audio/dialogue/d_44.mp3",
   "/assets/audio/dialogue/d_45.mp3",
-  "/assets/audio/dialogue/d_46.mp3",
   "/assets/audio/dialogue/d_47.mp3",
   "/assets/audio/dialogue/d_48.mp3",
   "/assets/audio/dialogue/d_49.mp3",
-  "/assets/audio/dialogue/d_50.mp3",
   "/assets/audio/dialogue/d_51.mp3",
   "/assets/audio/dialogue/d_52.mp3",
   "/assets/audio/dialogue/d_53.mp3",
@@ -76,8 +73,21 @@ const AUDIO_ASSETS = [
   "/assets/audio/dialogue/d_58.mp3",
   "/assets/audio/dialogue/d_59.mp3",
   "/assets/audio/dialogue/d_60.mp3",
-  "/assets/audio/dialogue/d_61.mp3",
-  "/assets/audio/dialogue/d_62.mp3"
+  "/assets/audio/dialogue/d_62.mp3",
+  "/assets/audio/dialogue/d_63.mp3",
+  "/assets/audio/dialogue/d_64.mp3",
+  "/assets/audio/dialogue/d_65.mp3",
+  "/assets/audio/dialogue/d_66.mp3",
+  "/assets/audio/dialogue/d_67.mp3",
+  "/assets/audio/dialogue/d_68.mp3",
+  "/assets/audio/dialogue/d_69.mp3",
+  "/assets/audio/dialogue/d_70.mp3",
+  "/assets/audio/dialogue/d_71.mp3",
+  "/assets/audio/dialogue/d_72.mp3",
+  "/assets/audio/dialogue/d_73.mp3",
+  "/assets/audio/dialogue/d_74.mp3",
+  "/assets/audio/dialogue/d_75.mp3",
+  "/assets/audio/dialogue/d_76.mp3"
 ];
 
 self.addEventListener('install', (event) => {
