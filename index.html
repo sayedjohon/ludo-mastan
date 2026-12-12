@@ -1996,11 +1996,7 @@
               const targetOcc = occ.get(gTarget) || [];
               const enemiesHere = targetOcc.filter((o) => isEnemy(owner, o.player));
               const distinctEnemySeats = new Set(enemiesHere.map((o) => o.player.seatId));
-              const alliesHere = targetOcc.filter((o) => o.player.seatId === owner.seatId);
-              const willBeJora = state.ruleMode === 'bangla' && (m.isJoraMove || alliesHere.length >= 1);
-              const isMixedStoppage = distinctEnemySeats.size >= 2
-                || (state.ruleMode === 'bangla' && willBeJora && enemiesHere.length === 1)
-                || (targetOcc.length >= 2 && !willBeJora);
+              const isMixedStoppage = distinctEnemySeats.size >= 2 || (targetOcc.length >= 2 && !m.isJoraMove);
               if (isMixedStoppage) {
                 // Mixed 2+ token square acts like a temporary safe stoppage (no capture)
                 score += 32;
@@ -2011,6 +2007,8 @@
               }
 
               // Forming a Bangla Jora on open square
+              const alliesHere = targetOcc.filter((o) => o.player.seatId === owner.seatId);
+              const willBeJora = state.ruleMode === 'bangla' && (m.isJoraMove || alliesHere.length === 1);
               if (state.ruleMode === 'bangla' && !m.isJoraMove && alliesHere.length === 1) {
                 // Great in mid-board (pos 10..42), less ideal right next to home entry
                 score += (m.targetPos <= 42 ? 42 : -15);
@@ -2197,37 +2195,17 @@
             }
 
             const distinctEnemySeats = new Set(enemyTokensHere.map((e) => e.opp.seatId));
-            const ownerTokensAtTarget = getPlayerTokensAtPos(owner, move.targetPos).length;
-            const ownerFormsOrMovesJora = state.ruleMode === 'bangla' && (move.isJoraMove || ownerTokensAtTarget >= 2);
+            // Real-life Bangla 2v2 / multi-player rule:
+            // If 2+ tokens from different players (e.g. Blue + Green) or 2+ existing tokens (when landing single)
+            // already occupy this square, it acts as a Stoppage -> NOBODY gets cut!
+            const actsAsStoppage = distinctEnemySeats.size >= 2 || (otherTokensCount >= 2 && !move.isJoraMove);
 
-            // Group enemies by seat so a 2x (Jora) can knock out any opponent 2x
-            // while leaving single 1x bystanders sitting safely on top!
-            const enemyBySeat = new Map();
-            enemyTokensHere.forEach((e) => {
-              if (!enemyBySeat.has(e.opp.seatId)) enemyBySeat.set(e.opp.seatId, []);
-              enemyBySeat.get(e.opp.seatId).push(e);
-            });
-
-            let cutTargets = [];
-            if (ownerFormsOrMovesJora) {
-              // 2x ONLY cuts opponent 2x (2+ tokens of the same enemy), never a single 1x!
-              for (const list of enemyBySeat.values()) {
-                if (list.length >= 2) cutTargets.push(...list);
-              }
-            } else {
-              // 1x cuts ONLY when there is a single enemy (no mixed multi-team stoppage, no 2x tower)
-              const actsAsStoppage = distinctEnemySeats.size >= 2 || otherTokensCount >= 2;
-              if (!actsAsStoppage && enemyTokensHere.length > 0) {
-                cutTargets = enemyTokensHere;
-              }
-            }
-
-            if (cutTargets.length === 0 && enemyTokensHere.length > 0) {
+            if (actsAsStoppage && enemyTokensHere.length > 0) {
               sound.playSafeStop();
               vfx.spawnShockwave(landXY[0], landXY[1], '#38bdf8', 1.45);
               vfx.spawnFloatingText(landXY[0], landXY[1], 'সেফ স্টপেজ! 🛡️', '#0284c7');
-            } else if (cutTargets.length > 0) {
-              cutTargets.forEach(({ opp, token: t }) => {
+            } else if (enemyTokensHere.length > 0) {
+              enemyTokensHere.forEach(({ opp, token: t }) => {
                 if (t.pos > victimMaxPos) victimMaxPos = t.pos;
                 const yardXY = getTokenGridXY(opp, -1, t.id);
                 t.pos = -1;
@@ -2236,7 +2214,7 @@
                 victimPlayer = opp;
               });
               capturedAny = true;
-              actingPlayer.kills += cutTargets.length;
+              actingPlayer.kills += enemyTokensHere.length;
             }
           } else {
             sound.playSafeStop();
