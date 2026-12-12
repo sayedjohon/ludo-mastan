@@ -1,5 +1,5 @@
 /* Ludo Mastan Offline & Asset Cache Service Worker */
-const CACHE_NAME = 'ludo-mastan-v20';
+const CACHE_NAME = 'ludo-mastan-v21';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -200,17 +200,22 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Navigation (HTML): Network-First when online so updates appear immediately, Cache fallback when offline
+  // Navigation (HTML): Fast-timeout Network-First (2.2s) so slow/offline PWA launches open instantly from cache
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 2200) : null;
       try {
-        const res = await fetch(req);
+        const res = await fetch(req, ctrl ? { signal: ctrl.signal } : undefined);
+        if (timer) clearTimeout(timer);
         if (res && res.ok) {
           cache.put('/index.html', res.clone());
           return res;
         }
-      } catch (_) {}
+      } catch (_) {
+        if (timer) clearTimeout(timer);
+      }
       const cached = await cache.match('/index.html') || await cache.match('/');
       return cached || Response.error();
     })());
