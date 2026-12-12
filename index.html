@@ -12,9 +12,9 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='7' width='56' height='54' rx='12' fill='%2378350f'/%3E%3Crect x='4' y='3' width='56' height='54' rx='12' fill='%23fef3c7' stroke='%23f59e0b' stroke-width='3'/%3E%3Crect x='9' y='8' width='20' height='20' rx='4' fill='%2316a34a'/%3E%3Crect x='35' y='8' width='20' height='20' rx='4' fill='%23eab308'/%3E%3Crect x='9' y='32' width='20' height='20' rx='4' fill='%23dc2626'/%3E%3Crect x='35' y='32' width='20' height='20' rx='4' fill='%232563eb'/%3E%3Cpolygon points='29,28 35,28 32,30' fill='%23eab308'/%3E%3Cpolygon points='29,32 35,32 32,30' fill='%23dc2626'/%3E%3Crect x='23' y='21' width='18' height='18' rx='4' fill='%23fffef9' stroke='%2378350f' stroke-width='2'/%3E%3Ccircle cx='28' cy='26' r='1.8' fill='%23dc2626'/%3E%3Ccircle cx='36' cy='26' r='1.8' fill='%23dc2626'/%3E%3Ccircle cx='28' cy='30' r='1.8' fill='%23dc2626'/%3E%3Ccircle cx='36' cy='30' r='1.8' fill='%23dc2626'/%3E%3Ccircle cx='28' cy='34' r='1.8' fill='%23dc2626'/%3E%3Ccircle cx='36' cy='34' r='1.8' fill='%23dc2626'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Noto+Sans+Bengali:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Noto+Sans+Bengali:wght@500;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css?v=2" />
   <style>
     :root { --ink: #1f1610; }
 
@@ -103,8 +103,8 @@
     }
 
     @keyframes activePodPulse {
-      0%, 100% { box-shadow: 0 0 14px rgba(250, 204, 21, 0.65), 0 0 28px rgba(251, 191, 36, 0.3), inset 0 1px 0 rgba(255,255,255,0.28); }
-      50%      { box-shadow: 0 0 24px rgba(250, 204, 21, 0.95), 0 0 40px rgba(251, 191, 36, 0.52), inset 0 1px 0 rgba(255,255,255,0.4); }
+      0%, 100% { opacity: 0.68; }
+      50%      { opacity: 1; }
     }
 
     .corner-pod.active-turn {
@@ -112,9 +112,18 @@
       cursor: pointer;
       border-color: #fde047;
       background: linear-gradient(135deg, rgba(161, 74, 14, 0.96), rgba(66, 26, 10, 0.98));
-      animation: activePodPulse 1.6s ease-in-out infinite;
       transform: scale(1.03);
       z-index: 15;
+    }
+    .corner-pod.active-turn::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 15px;
+      pointer-events: none;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.9), 0 0 38px rgba(251, 191, 36, 0.48), inset 0 1px 0 rgba(255,255,255,0.35);
+      animation: activePodPulse 1.6s ease-in-out infinite;
+      will-change: opacity;
     }
 
     .corner-pod.seat-empty {
@@ -322,13 +331,17 @@
       80% { transform: translateX(-4px) rotate(-3deg); }
     }
     @keyframes speakerTalk {
-      0%, 100% { transform: scale(1.05); filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.9)); }
-      50% { transform: scale(1.12); filter: drop-shadow(0 0 28px rgba(245, 158, 11, 1)); }
+      0%, 100% { transform: scale(1.05); }
+      50% { transform: scale(1.12); }
     }
     .anim-slam-left { animation: slamLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .anim-slam-right { animation: slamRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .anim-recoil { animation: recoilShake 0.45s ease-in-out; }
-    .anim-talking { animation: speakerTalk 0.55s ease-in-out infinite; }
+    .anim-talking {
+      animation: speakerTalk 0.55s ease-in-out infinite;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.92);
+      will-change: transform;
+    }
 
     /* Floating Drama Toast */
     @keyframes dramaPop {
@@ -368,10 +381,12 @@
     .hero-board-3d {
       animation: heroBoardFloat 4.2s ease-in-out infinite;
       filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.72));
+      will-change: transform;
     }
     .hero-die-float {
       animation: heroDieFloat 3.1s ease-in-out infinite;
       filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.6));
+      will-change: transform;
     }
     .social-pill {
       transition: transform 0.14s ease, filter 0.14s ease;
@@ -419,6 +434,9 @@
         </button>
         <button id="btnRules" type="button" class="btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-amber-900/70 hover:bg-amber-800 border border-amber-500/40 border-b-amber-950 text-amber-100">
           📜 নিয়ম
+        </button>
+        <button id="btnTestLab" type="button" title="জোড়া টেস্ট ল্যাব" class="btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-800 hover:bg-sky-700 border border-sky-400/50 border-b-sky-950 text-white">
+          🧪 টেস্ট
         </button>
         <button id="btnVoice" type="button" class="btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-700 hover:bg-emerald-600 border border-emerald-400/50 border-b-emerald-950 text-white">
           🗣️ ভয়েস: চালু
@@ -685,7 +703,7 @@
         <canvas id="ludoCanvas"></canvas>
 
         <!-- Zoomed-In Interactive Board + Clean Tap Cards -->
-        <div id="joraChoiceBar" class="hidden absolute inset-0 z-40 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-2 rounded-xl">
+        <div id="joraChoiceBar" class="hidden absolute inset-0 z-40 bg-black/75 flex items-center justify-center p-2 rounded-xl">
           <div class="poster-card w-full max-w-[296px] rounded-2xl border-2 border-amber-400 p-2.5 shadow-2xl flex flex-col gap-2">
             <div class="w-full flex items-center justify-between gap-2 px-1">
               <span id="choicePopupTitle" class="text-xs sm:text-sm font-extrabold text-amber-950">🔍 কোন গুটি চালাবেন?</span>
@@ -785,6 +803,59 @@
         <div id="toastSpeaker" class="text-[10px] font-bold text-red-800 uppercase"></div>
         <div id="toastLine" class="text-xs sm:text-sm font-bold text-stone-950 leading-snug"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SANDBOX TEST LAB DRAWER -->
+  <div id="testLabPanel" class="hidden fixed top-12 right-1.5 z-50 poster-card rounded-xl shadow-2xl border-2 border-sky-400" style="width:212px;padding:7px;max-height:72dvh;overflow-y:auto;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;padding-bottom:4px;margin-bottom:5px;border-bottom:1px solid rgba(120,53,15,0.2);">
+      <div style="font-size:11px;font-weight:800;color:#451a03;">🧪 টেস্ট</div>
+      <button id="btnCloseTestLab" type="button" style="width:18px;height:18px;border-radius:999px;background:rgba(120,53,15,0.15);color:#451a03;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;">✕</button>
+    </div>
+    <div id="testLabStatus" style="font-size:9.5px;font-weight:700;color:#082f49;background:#e0f2fe;border:1px solid rgba(56,189,248,0.6);border-radius:6px;padding:4px 6px;margin-bottom:5px;line-height:1.25;">
+      গুটি তুলে বসান, তারপর চাল ও ডাইস দিন।
+    </div>
+
+    <div style="display:grid;grid-template-columns:auto auto 1fr;gap:4px;margin-bottom:5px;">
+      <button id="btnUndoStep" type="button" class="btn-3d" title="এক ধাপ পেছনে" style="padding:4px 7px;border-radius:7px;background:#fff;color:#1c1917;border:1px solid rgba(120,53,15,0.45);font-size:10px;font-weight:800;cursor:pointer;">
+        ◀ পেছনে
+      </button>
+      <button id="btnRedoStep" type="button" class="btn-3d" title="এক ধাপ সামনে" style="padding:4px 7px;border-radius:7px;background:#fff;color:#1c1917;border:1px solid rgba(120,53,15,0.45);font-size:10px;font-weight:800;cursor:pointer;">
+        সামনে ▶
+      </button>
+      <button id="btnTogglePlaceMode" type="button" class="btn-3d" style="padding:4px 5px;border-radius:7px;background:#fff;color:#1c1917;border:1px solid rgba(3,105,161,0.5);font-size:10px;font-weight:700;cursor:pointer;">
+        ✋ বসান: বন্ধ
+      </button>
+    </div>
+
+    <div style="margin-bottom:5px;">
+      <div style="font-size:9px;font-weight:700;color:#451a03;margin-bottom:2px;">👤 কার চাল:</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;">
+        <button type="button" data-turn-seat="0" class="turn-seat-btn btn-3d" style="padding:3px 0;border-radius:5px;background:#dc2626;color:#fff;border:1px solid #7f1d1d;font-size:10px;font-weight:800;cursor:pointer;">লাল</button>
+        <button type="button" data-turn-seat="1" class="turn-seat-btn btn-3d" style="padding:3px 0;border-radius:5px;background:#16a34a;color:#fff;border:1px solid #14532d;font-size:10px;font-weight:800;cursor:pointer;">সবুজ</button>
+        <button type="button" data-turn-seat="2" class="turn-seat-btn btn-3d" style="padding:3px 0;border-radius:5px;background:#eab308;color:#1c1917;border:1px solid #713f12;font-size:10px;font-weight:800;cursor:pointer;">হলুদ</button>
+        <button type="button" data-turn-seat="3" class="turn-seat-btn btn-3d" style="padding:3px 0;border-radius:5px;background:#2563eb;color:#fff;border:1px solid #1e3a8a;font-size:10px;font-weight:800;cursor:pointer;">নীল</button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:5px;padding-top:4px;border-top:1px solid rgba(120,53,15,0.2);">
+      <div style="font-size:9px;font-weight:700;color:#451a03;margin-bottom:2px;">🎲 ডাইস নাম্বার:</div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px;">
+        <button type="button" data-force-dice="1" class="force-dice-btn btn-3d" style="padding:3px 0;border-radius:5px;background:#fff;border:1px solid rgba(120,53,15,0.45);font-size:11px;font-weight:800;color:#1c1917;cursor:pointer;">১</button>
+        <button type="button" data-force-dice="2" class="force-dice-btn btn-3d" style="padding:3px 0;border-radius:5px;background:#fff;border:1px solid rgba(120,53,15,0.45);font-size:11px;font-weight:800;color:#1c1917;cursor:pointer;">২</button>
+        <button type="button" data-force-dice="3" class="force-dice-btn btn-3d" style="padding:3px 0;border-radius:5px;background:#fff;border:1px solid rgba(120,53,15,0.45);font-size:11px;font-weight:800;color:#1c1917;cursor:pointer;">৩</button>
+        <button type="button" data-force-dice="4" class="force-dice-btn btn-3d" style="padding:3px 0;border-radius:5px;background:#fff;border:1px solid rgba(120,53,15,0.45);font-size:11px;font-weight:800;color:#1c1917;cursor:pointer;">৪</button>
+        <button type="button" data-force-dice="5" class="force-dice-btn btn-3d" style="padding:3px 0;border-radius:5px;background:#fff;border:1px solid rgba(120,53,15,0.45);font-size:11px;font-weight:800;color:#1c1917;cursor:pointer;">৫</button>
+        <button type="button" data-force-dice="6" class="force-dice-btn btn-3d" style="padding:3px 0;border-radius:5px;background:#fff;border:1px solid rgba(120,53,15,0.45);font-size:11px;font-weight:800;color:#b91c1c;cursor:pointer;">৬</button>
+      </div>
+    </div>
+
+    <div style="padding-top:4px;border-top:1px solid rgba(120,53,15,0.2);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;">
+        <span style="font-size:9px;font-weight:700;color:#451a03;">📜 লগ:</span>
+        <button id="btnCopyTestLog" type="button" style="font-size:9px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(120,53,15,0.15);color:#451a03;border:0;cursor:pointer;">📋 কপি</button>
+      </div>
+      <pre id="testLogPreview" style="font-size:8.5px;line-height:1.2;background:#1c1917;color:#fef3c7;border-radius:5px;padding:4px;max-height:46px;overflow-y:auto;font-family:monospace;white-space:pre-wrap;margin:0;">Ready.</pre>
     </div>
   </div>
 
@@ -964,18 +1035,20 @@
       const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
       const toBn = (n) => String(n).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
 
+      let portraitSvgUid = 0;
       function makePortraitSVG(cfg) {
         const { bg1, bg2, skin, hair, outfit, glasses, mustache, bindi, earring, accessory } = cfg;
         const isFemale = Boolean(cfg.longHair);
+        const gradId = `g_${cfg.id}_${++portraitSvgUid}`;
         return `
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
             <defs>
-              <radialGradient id="g_${cfg.id}" cx="50%" cy="35%" r="70%">
+              <radialGradient id="${gradId}" cx="50%" cy="35%" r="70%">
                 <stop offset="0%" stop-color="${bg1}"/>
                 <stop offset="100%" stop-color="${bg2}"/>
               </radialGradient>
             </defs>
-            <rect width="100" height="100" fill="url(#g_${cfg.id})"/>
+            <rect width="100" height="100" fill="url(#${gradId})"/>
             ${isFemale ? `
               <!-- Lush flowing hair behind shoulders -->
               <path d="M21 44 C15 62, 16 86, 26 98 L74 98 C84 86, 85 62, 79 44 C78 16, 22 16, 21 44 Z" fill="${hair}"/>
@@ -1308,8 +1381,8 @@
 
       let rafId = null;
       let aiTimer = null;
-      let toastTimer = null;
       let strikeFallbackTimer = null;
+      let matchGeneration = 0;
       let pendingAfterStrike = null;
 
       /* =====================================================================
@@ -1494,6 +1567,8 @@
         state.theme = lobbyConfig.theme;
         document.body.classList.toggle('theme-rickshaw', state.theme === 'rickshaw');
         rickshawCacheKey = '';
+        antiqueCacheKey = '';
+        matchGeneration++;
         state.finishOrder = [];
         state.turnIdx = 0;
         state.phase = 'WAIT_ROLL';
@@ -1502,6 +1577,7 @@
         state.bonusRolls = 0;
         state.legalMoves = [];
         state.pendingChoiceMoves = null;
+        pendingTeamJoinCancel = null;
         state.animToken = null;
 
         const activeIds = activeSeatIdsForCount(lobbyConfig.playerCount);
@@ -1808,7 +1884,10 @@
         if (activeStage) activeStage.classList.add('shaking');
         activeDice.disabled = true;
 
+        if (typeof pushSandboxSnapshot === 'function') pushSandboxSnapshot();
+        const genAtRoll = matchGeneration;
         setTimeout(() => {
+          if (genAtRoll !== matchGeneration || !state.active) return;
           activeDice.classList.remove('rolling');
           if (activeStage) activeStage.classList.remove('shaking');
           state.rollAnim.active = false;
@@ -1821,6 +1900,7 @@
         const player = state.players[state.turnIdx];
         const activeDice = document.getElementById(`podDice_${player.seatId}`);
         const val = rollSmartDice(player);
+        logTestEvent(`${player.def.key} rolled ${val}`);
         state.diceValue = val;
         player.lastRoll = val;
         renderDiceFace(activeDice, val);
@@ -1919,6 +1999,9 @@
       ===================================================================== */
       /* --- EXCITING DRAMA-WEIGHTED LUDO DICE ALGORITHM (UNPREDICTABLE, FAIR, THRILLING) --- */
       function rollSmartDice(player) {
+        if (forcedDiceQueue.length > 0) {
+          return forcedDiceQueue.shift();
+        }
         const occ = getMainTrackOccupancy();
         const tokensOnBoard = player.tokens.filter((t) => t.pos >= 0 && t.pos < 56).length;
         const tokensInYard = player.tokens.filter((t) => t.pos === -1).length;
@@ -2133,9 +2216,12 @@
       function executeMove(actingPlayer, move) {
         if (state.phase !== 'SELECT_MOVE') return;
         const owner = state.players.find((p) => p.seatId === move.ownerSeatId) || actingPlayer;
+        if (typeof pushSandboxSnapshot === 'function') pushSandboxSnapshot();
+        logTestEvent(`${actingPlayer.def.key} moves ${owner.def.key}#${move.tokenIds.join('+')} (${move.fromPos}->${move.targetPos}${move.isTeamJoraMove ? ' TJ' : (move.isJoraMove ? ' 2x' : '')})`);
         state.phase = 'ANIMATING';
         state.legalMoves = [];
         state.pendingChoiceMoves = null;
+        pendingTeamJoinCancel = null;
         joraChoiceBar.classList.add('hidden');
 
         // Mark first-six opening for 2v2 team unlock!
@@ -2310,7 +2396,7 @@
               return globalSquareOf(owner, t.pos, t.id) === gTarget;
             });
 
-            if (mateSingles.length > 0 && ownSinglesHere.length === 0) {
+            if (mateSingles.length === 1 && ownSinglesHere.length === 0) {
               const mateTok = mateSingles[0];
               if (actingPlayer.type === 'human') {
                 openTeamJoinPopup(actingPlayer, owner, move, mate, mateTok, gTarget, landXY, earnedRolls);
@@ -2338,10 +2424,17 @@
         continueAfterResolution(actingPlayer, owner, earnedRolls);
       }
 
+      let pendingTeamJoinCancel = null;
       function openTeamJoinPopup(actingPlayer, owner, move, mate, mateTok, gTarget, landXY, earnedRolls) {
         state.phase = 'SELECT_MOVE';
         choicePopupTitle.textContent = '🤝 পার্টনারের সাথে জুটি বাঁধবেন?';
         choicePopupButtons.innerHTML = '';
+        pendingTeamJoinCancel = () => {
+          pendingTeamJoinCancel = null;
+          joraChoiceBar.classList.add('hidden');
+          state.phase = 'ANIMATING';
+          finishLandingResolution(actingPlayer, owner, move, gTarget, landXY, earnedRolls, null);
+        };
         // Render clean zoomed view of the square
         const [tx, ty] = getTokenGridXY(owner, move.targetPos, move.tokenIds[0]);
         joraChoiceBar.classList.remove('hidden');
@@ -2391,6 +2484,7 @@
           `;
           btn.addEventListener('click', () => {
             sound.playUiClick();
+            pendingTeamJoinCancel = null;
             joraChoiceBar.classList.add('hidden');
             state.phase = 'ANIMATING';
             finishLandingResolution(actingPlayer, owner, move, gTarget, landXY, earnedRolls, opt.join ? { mate, mateTok } : null);
@@ -2559,6 +2653,11 @@
           showDrama(owner, pickRandom(owner.char.lines.win));
           if (typeof confetti === 'function') {
             confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
+          } else {
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js';
+            s.onload = () => { if (typeof confetti === 'function') confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } }); };
+            document.head.appendChild(s);
           }
 
           if (state.teamMode) {
@@ -2607,6 +2706,7 @@
         state.cutLockedTokens = [];
         state.legalMoves = [];
         state.pendingChoiceMoves = null;
+        pendingTeamJoinCancel = null;
         joraChoiceBar.classList.add('hidden');
         updateTurnUI(false);
 
@@ -2628,11 +2728,17 @@
       ===================================================================== */
       canvas.addEventListener('click', (e) => {
         if (!state.active || state.inStrikeCutscene) return;
-        const player = state.players[state.turnIdx];
-        if (!player || player.type !== 'human') return;
         const rect = canvas.getBoundingClientRect();
         const gx = ((e.clientX - rect.left) / rect.width) * 15;
         const gy = ((e.clientY - rect.top) / rect.height) * 15;
+
+        if (placePieceMode) {
+          handlePlacePieceClick(gx, gy);
+          return;
+        }
+
+        const player = state.players[state.turnIdx];
+        if (!player || player.type !== 'human') return;
 
         // Roll if the player taps anywhere inside their own yard box!
         if (state.phase === 'WAIT_ROLL') {
@@ -2832,6 +2938,7 @@
             sound.playUiClick();
             joraChoiceBar.classList.add('hidden');
             state.pendingChoiceMoves = null;
+        pendingTeamJoinCancel = null;
             executeMove(actingPlayer, item.move);
           });
           choicePopupButtons.appendChild(btn);
@@ -2840,13 +2947,17 @@
 
       btnCloseChoicePopup.addEventListener('click', () => {
         sound.playUiClick();
+        if (pendingTeamJoinCancel) { pendingTeamJoinCancel(); return; }
         joraChoiceBar.classList.add('hidden');
         state.pendingChoiceMoves = null;
+        pendingTeamJoinCancel = null;
       });
       joraChoiceBar.addEventListener('click', (e) => {
         if (e.target === joraChoiceBar) {
+          if (pendingTeamJoinCancel) { pendingTeamJoinCancel(); return; }
           joraChoiceBar.classList.add('hidden');
           state.pendingChoiceMoves = null;
+        pendingTeamJoinCancel = null;
         }
       });
 
@@ -2865,11 +2976,24 @@
         drawBoard(0.016);
       }
 
+      let idleFrameAccum = 0;
       function startLoop() {
         if (rafId) cancelAnimationFrame(rafId);
         state.lastFrameTs = performance.now();
+        idleFrameAccum = 0;
         function loop(ts) {
-          const dt = Math.min(0.05, (ts - state.lastFrameTs) / 1000);
+          if (!state.active) { rafId = null; return; }
+          const rawDt = (ts - state.lastFrameTs) / 1000;
+          const isIdle = !state.animToken && !state.rollAnim.active && !vfx.hasActiveEffects();
+          if (isIdle) {
+            idleFrameAccum += rawDt;
+            if (idleFrameAccum < 0.032) {
+              rafId = requestAnimationFrame(loop);
+              return;
+            }
+          }
+          const dt = Math.min(0.05, isIdle ? idleFrameAccum : rawDt);
+          idleFrameAccum = 0;
           state.lastFrameTs = ts;
           state.pulseTime = ts * 0.006;
           drawBoard(dt);
@@ -2878,23 +3002,23 @@
         rafId = requestAnimationFrame(loop);
       }
 
-      function drawStar(cx, cy, r, color) {
-        ctx.save();
-        ctx.beginPath();
+      function drawStar(cx, cy, r, color, targetCtx = ctx) {
+        targetCtx.save();
+        targetCtx.beginPath();
         for (let i = 0; i < 10; i++) {
           const rad = i % 2 === 0 ? r : r * 0.44;
           const ang = (Math.PI / 5) * i - Math.PI / 2;
           const x = cx + Math.cos(ang) * rad;
           const y = cy + Math.sin(ang) * rad;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          if (i === 0) targetCtx.moveTo(x, y); else targetCtx.lineTo(x, y);
         }
-        ctx.closePath();
-        ctx.fillStyle = color;
-        ctx.fill();
-        ctx.strokeStyle = '#78350f';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.restore();
+        targetCtx.closePath();
+        targetCtx.fillStyle = color;
+        targetCtx.fill();
+        targetCtx.strokeStyle = '#78350f';
+        targetCtx.lineWidth = 1;
+        targetCtx.stroke();
+        targetCtx.restore();
       }
 
       function drawCanvasYardDie(cx, cy, size, faceVal, def, opts) {
@@ -3349,6 +3473,112 @@
         g.fillText('হোম', cx, cy + 1);
       }
 
+      const antiqueCacheCanvas = document.createElement('canvas');
+      let antiqueCacheKey = '';
+
+      function buildAntiqueBoardCache(size, dpr) {
+        const key = `${size}_${dpr}_${state.safeMode}`;
+        if (antiqueCacheKey === key) return;
+        antiqueCacheKey = key;
+        antiqueCacheCanvas.width = size * dpr;
+        antiqueCacheCanvas.height = size * dpr;
+        const g = antiqueCacheCanvas.getContext('2d');
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const cell = size / 15;
+
+        g.fillStyle = '#f6e7c8';
+        g.fillRect(0, 0, size, size);
+
+        for (const def of SEAT_DEFS) {
+          const x = def.yardBox.x * cell, y = def.yardBox.y * cell, w = 6 * cell;
+          g.fillStyle = def.color;
+          g.fillRect(x, y, w, w);
+
+          const pad = cell * 0.65;
+          g.fillStyle = '#faf0d7';
+          g.fillRect(x + pad, y + pad, w - pad * 2, w - pad * 2);
+          g.strokeStyle = '#d97706';
+          g.lineWidth = 2;
+          g.strokeRect(x + pad + 2, y + pad + 2, w - pad * 2 - 4, w - pad * 2 - 4);
+
+          for (const [sx, sy] of def.yardSlots) {
+            g.beginPath();
+            g.arc(sx * cell, sy * cell, cell * 0.52, 0, Math.PI * 2);
+            g.fillStyle = def.light;
+            g.fill();
+            g.lineWidth = 2;
+            g.strokeStyle = def.color;
+            g.stroke();
+          }
+        }
+
+        const lineColor = '#78350f';
+        MAIN_TRACK.forEach(([col, row], idx) => {
+          const x = col * cell, y = row * cell;
+          let fill = '#fbf2dc';
+          if (idx === 0) fill = SEAT_DEFS[1].color;
+          else if (idx === 13) fill = SEAT_DEFS[2].color;
+          else if (idx === 26) fill = SEAT_DEFS[3].color;
+          else if (idx === 39) fill = SEAT_DEFS[0].color;
+          else if (state.safeMode === 'double' && STAR_INDICES.has(idx)) fill = '#fde68a';
+
+          g.fillStyle = fill;
+          g.fillRect(x, y, cell, cell);
+          g.strokeStyle = lineColor;
+          g.lineWidth = 1;
+          g.strokeRect(x, y, cell, cell);
+
+          if (idx === 0 || idx === 13 || idx === 26 || idx === 39) {
+            drawStar(x + cell / 2, y + cell / 2, cell * 0.3, '#fef3c7', g);
+          }
+        });
+
+        for (const def of SEAT_DEFS) {
+          def.homePath.forEach(([col, row]) => {
+            g.fillStyle = def.color;
+            g.globalAlpha = 0.86;
+            g.fillRect(col * cell, row * cell, cell, cell);
+            g.globalAlpha = 1;
+            g.strokeStyle = lineColor;
+            g.lineWidth = 1;
+            g.strokeRect(col * cell, row * cell, cell, cell);
+          });
+        }
+
+        const cx = 7.5 * cell, cy = 7.5 * cell;
+        const x0 = 6 * cell, y0 = 6 * cell, x1 = 9 * cell, y1 = 9 * cell;
+        [
+          { color: SEAT_DEFS[1].color, pts: [[x0, y0], [x0, y1], [cx, cy]] },
+          { color: SEAT_DEFS[2].color, pts: [[x0, y0], [x1, y0], [cx, cy]] },
+          { color: SEAT_DEFS[3].color, pts: [[x1, y0], [x1, y1], [cx, cy]] },
+          { color: SEAT_DEFS[0].color, pts: [[x0, y1], [x1, y1], [cx, cy]] }
+        ].forEach((tr) => {
+          g.beginPath();
+          g.moveTo(tr.pts[0][0], tr.pts[0][1]);
+          g.lineTo(tr.pts[1][0], tr.pts[1][1]);
+          g.lineTo(tr.pts[2][0], tr.pts[2][1]);
+          g.closePath();
+          g.fillStyle = tr.color;
+          g.fill();
+          g.strokeStyle = '#78350f';
+          g.lineWidth = 1.4;
+          g.stroke();
+        });
+
+        g.beginPath();
+        g.arc(cx, cy, cell * 0.62, 0, Math.PI * 2);
+        g.fillStyle = '#fef3c7';
+        g.fill();
+        g.lineWidth = 2.2;
+        g.strokeStyle = '#b45309';
+        g.stroke();
+        g.fillStyle = '#7f1d1d';
+        g.font = `700 ${Math.max(9, cell * 0.42)}px "Baloo Da 2", "Noto Sans Bengali", sans-serif`;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText('হোম', cx, cy + 1);
+      }
+
       function drawBoard(dt) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const size = canvas.width / dpr;
@@ -3361,102 +3591,15 @@
           buildRickshawBoardCache(size, dpr);
           ctx.drawImage(rickshawCacheCanvas, 0, 0, size, size);
         } else {
-          ctx.fillStyle = '#f6e7c8';
-          ctx.fillRect(0, 0, size, size);
-
-          for (const def of SEAT_DEFS) {
-            const x = def.yardBox.x * cell, y = def.yardBox.y * cell, w = 6 * cell;
-            ctx.fillStyle = def.color;
-            ctx.fillRect(x, y, w, w);
-
-            const pad = cell * 0.65;
-            ctx.fillStyle = '#faf0d7';
-            ctx.fillRect(x + pad, y + pad, w - pad * 2, w - pad * 2);
-            ctx.strokeStyle = '#d97706';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(x + pad + 2, y + pad + 2, w - pad * 2 - 4, w - pad * 2 - 4);
-
-            for (const [sx, sy] of def.yardSlots) {
-              ctx.beginPath();
-              ctx.arc(sx * cell, sy * cell, cell * 0.52, 0, Math.PI * 2);
-              ctx.fillStyle = def.light;
-              ctx.fill();
-              ctx.lineWidth = 2;
-              ctx.strokeStyle = def.color;
-              ctx.stroke();
-            }
-          }
-
-          // 52 Track Cells (Antique Cardboard)
-          const lineColor = '#78350f';
-          MAIN_TRACK.forEach(([col, row], idx) => {
-            const x = col * cell, y = row * cell;
-            let fill = '#fbf2dc';
-            if (idx === 0) fill = SEAT_DEFS[1].color;
-            else if (idx === 13) fill = SEAT_DEFS[2].color;
-            else if (idx === 26) fill = SEAT_DEFS[3].color;
-            else if (idx === 39) fill = SEAT_DEFS[0].color;
-            else if (state.safeMode === 'double' && STAR_INDICES.has(idx)) fill = '#fde68a';
-
-            ctx.fillStyle = fill;
-            ctx.fillRect(x, y, cell, cell);
-            ctx.strokeStyle = lineColor;
-            ctx.lineWidth = 1;
-            ctx.strokeRect(x, y, cell, cell);
-
-            if (state.safeMode === 'double' && STAR_INDICES.has(idx)) {
+          buildAntiqueBoardCache(size, dpr);
+          ctx.drawImage(antiqueCacheCanvas, 0, 0, size, size);
+          if (state.safeMode === 'double') {
+            for (const idx of STAR_INDICES) {
+              const [col, row] = MAIN_TRACK[idx];
               const starTwinkle = 1 + 0.06 * Math.sin(state.pulseTime * 0.9 + idx);
-              drawStar(x + cell / 2, y + cell / 2, cell * 0.34 * starTwinkle, '#d97706');
+              drawStar(col * cell + cell / 2, row * cell + cell / 2, cell * 0.34 * starTwinkle, '#d97706');
             }
-            else if (idx === 0 || idx === 13 || idx === 26 || idx === 39) drawStar(x + cell / 2, y + cell / 2, cell * 0.3, '#fef3c7');
-          });
-
-          // 4 Home Stretches
-          for (const def of SEAT_DEFS) {
-            def.homePath.forEach(([col, row]) => {
-              ctx.fillStyle = def.color;
-              ctx.globalAlpha = 0.86;
-              ctx.fillRect(col * cell, row * cell, cell, cell);
-              ctx.globalAlpha = 1;
-              ctx.strokeStyle = lineColor;
-              ctx.lineWidth = 1;
-              ctx.strokeRect(col * cell, row * cell, cell, cell);
-            });
           }
-
-          // Center Home Triangles
-          const cx = 7.5 * cell, cy = 7.5 * cell;
-          const x0 = 6 * cell, y0 = 6 * cell, x1 = 9 * cell, y1 = 9 * cell;
-          [
-            { color: SEAT_DEFS[1].color, pts: [[x0, y0], [x0, y1], [cx, cy]] },
-            { color: SEAT_DEFS[2].color, pts: [[x0, y0], [x1, y0], [cx, cy]] },
-            { color: SEAT_DEFS[3].color, pts: [[x1, y0], [x1, y1], [cx, cy]] },
-            { color: SEAT_DEFS[0].color, pts: [[x0, y1], [x1, y1], [cx, cy]] }
-          ].forEach((tr) => {
-            ctx.beginPath();
-            ctx.moveTo(tr.pts[0][0], tr.pts[0][1]);
-            ctx.lineTo(tr.pts[1][0], tr.pts[1][1]);
-            ctx.lineTo(tr.pts[2][0], tr.pts[2][1]);
-            ctx.closePath();
-            ctx.fillStyle = tr.color;
-            ctx.fill();
-            ctx.strokeStyle = '#78350f';
-            ctx.lineWidth = 1.4;
-            ctx.stroke();
-          });
-
-          ctx.beginPath();
-          ctx.arc(cx, cy, cell * 0.62, 0, Math.PI * 2);
-          ctx.fillStyle = '#fef3c7';
-          ctx.fill();
-          ctx.lineWidth = 2.2;
-          ctx.strokeStyle = '#b45309';
-          ctx.stroke();
-          ctx.fillStyle = '#7f1d1d';
-          ctx.font = `700 ${Math.max(9, cell * 0.42)}px "Baloo Da 2", "Noto Sans Bengali", sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('হোম', cx, cy + 1);
         }
 
         // Live Active-Turn Yard Spotlight, Glowing Corner Brackets & REAL Animated Tumbling 3D Die (works on BOTH themes!)
@@ -3473,13 +3616,12 @@
           ctx.fillStyle = yardGrad;
           ctx.fillRect(x + pad, y + pad, w - pad * 2, w - pad * 2);
 
-          ctx.save();
-          ctx.shadowColor = '#facc15';
-          ctx.shadowBlur = 14 + glowPulse * 8;
+          ctx.strokeStyle = `rgba(250, 204, 21, ${(0.28 + glowPulse * 0.16).toFixed(3)})`;
+          ctx.lineWidth = 9;
+          ctx.strokeRect(x + 2.5, y + 2.5, w - 5, w - 5);
           ctx.strokeStyle = '#fef08a';
           ctx.lineWidth = 3.5;
           ctx.strokeRect(x + 2.5, y + 2.5, w - 5, w - 5);
-          ctx.restore();
 
           const bLen = cell * 0.72;
           const bPulse = 0.65 + 0.35 * Math.sin(state.pulseTime * 1.4);
@@ -3628,8 +3770,111 @@
           }
         }
 
+        // Highlight picked token in Sandbox Place Mode
+        if (placePieceMode && pickedSandboxToken) {
+          const pkP = state.players.find((x) => x.seatId === pickedSandboxToken.seatId);
+          if (pkP) {
+            const pkT = pkP.tokens[pickedSandboxToken.tokenId];
+            const [px, py] = getTokenGridXY(pkP, pkT.pos, pkT.id);
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(px * cell, py * cell, cell * 0.52, 0, Math.PI * 2);
+            ctx.strokeStyle = '#0ea5e9';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([4, 3]);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
         // AAA VFX Layer (Shockwaves, Dust Puffs, Star Bursts, Fiery KO Trajectories, Floating Text, Screen Flash!)
         vfx.updateAndDraw(ctx, cell, dt);
+      }
+
+      const tokenSpriteCache = new Map();
+      function getTokenSprite(r, def, isJora, partnerDef) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rKey = Math.round(r * 10) / 10;
+        const key = `${def.id}_${partnerDef ? partnerDef.id : 'none'}_${isJora ? 1 : 0}_${rKey}_${dpr}`;
+        let entry = tokenSpriteCache.get(key);
+        if (entry) return entry;
+        if (tokenSpriteCache.size > 48) tokenSpriteCache.clear();
+
+        const pad = Math.ceil(r * 0.45 + 6);
+        const size = Math.ceil((r + pad) * 2);
+        const half = size / 2;
+        const c = document.createElement('canvas');
+        c.width = Math.ceil(size * dpr);
+        c.height = Math.ceil(size * dpr);
+        const g = c.getContext('2d');
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cx = half, cy = half;
+        // 3D Ground Shadow
+        g.beginPath();
+        g.arc(cx, cy + r * 0.25, r * 0.98, 0, Math.PI * 2);
+        g.fillStyle = 'rgba(0,0,0,0.38)';
+        g.fill();
+
+        // 3D Glossy Pawn Body
+        if (partnerDef) {
+          g.save();
+          g.beginPath();
+          g.arc(cx, cy, r, 0, Math.PI * 2);
+          g.clip();
+          g.fillStyle = def.color;
+          g.fillRect(cx - r, cy - r, r, r * 2);
+          g.fillStyle = partnerDef.color;
+          g.fillRect(cx, cy - r, r, r * 2);
+          const gloss = g.createRadialGradient(cx - r * 0.32, cy - r * 0.32, r * 0.08, cx, cy, r);
+          gloss.addColorStop(0, 'rgba(255,255,255,0.75)');
+          gloss.addColorStop(0.35, 'rgba(255,255,255,0.12)');
+          gloss.addColorStop(1, 'rgba(0,0,0,0.28)');
+          g.fillStyle = gloss;
+          g.fillRect(cx - r, cy - r, r * 2, r * 2);
+          g.restore();
+          g.beginPath();
+          g.arc(cx, cy, r, 0, Math.PI * 2);
+          g.lineWidth = 2.6;
+          g.strokeStyle = '#fbbf24';
+          g.stroke();
+        } else {
+          const grad = g.createRadialGradient(cx - r * 0.32, cy - r * 0.32, r * 0.08, cx, cy, r);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.28, def.color);
+          grad.addColorStop(1, def.dark);
+          g.beginPath();
+          g.arc(cx, cy, r, 0, Math.PI * 2);
+          g.fillStyle = grad;
+          g.fill();
+          g.lineWidth = isJora ? 2.6 : 2.2;
+          g.strokeStyle = def.innerDot ? '#422006' : (isJora ? '#fbbf24' : '#ffffff');
+          g.stroke();
+        }
+
+        if (isJora) {
+          g.font = `800 ${Math.max(8, r * 1.08)}px "Baloo Da 2", "Noto Sans Bengali", sans-serif`;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          if (partnerDef) {
+            g.lineWidth = 2.4;
+            g.strokeStyle = '#1c1917';
+            g.strokeText('×২', cx, cy + 1);
+            g.fillStyle = '#fef3c7';
+          } else {
+            g.fillStyle = def.innerDot || '#fef3c7';
+          }
+          g.fillText('×২', cx, cy + 1);
+        } else {
+          g.beginPath();
+          g.arc(cx, cy, r * 0.42, 0, Math.PI * 2);
+          g.fillStyle = def.innerDot || 'rgba(255,255,255,0.92)';
+          g.fill();
+        }
+
+        entry = { canvas: c, size, half };
+        tokenSpriteCache.set(key, entry);
+        return entry;
       }
 
       function drawTokenPiece(x, y, r, def, isJora, isMovable, isPartnerToken = false, isCutLocked = false, partnerDef = null) {
@@ -3653,9 +3898,14 @@
           }
 
           // Luminous base halo around token (solid gold for own, dashed sky-blue for 2v2 partner)
-          ctx.save();
-          ctx.shadowColor = isPartnerToken ? '#38bdf8' : '#facc15';
-          ctx.shadowBlur = 10 + pulseGlow * 6;
+          ctx.beginPath();
+          ctx.arc(x, y, r * 1.38, 0, Math.PI * 2);
+          ctx.strokeStyle = isPartnerToken
+            ? `rgba(56, 189, 248, ${(0.22 + pulseGlow * 0.14).toFixed(3)})`
+            : `rgba(250, 204, 21, ${(0.24 + pulseGlow * 0.16).toFixed(3)})`;
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
           ctx.beginPath();
           ctx.arc(x, y, r * 1.26, 0, Math.PI * 2);
           ctx.fillStyle = isPartnerToken
@@ -3666,8 +3916,7 @@
           if (isPartnerToken) ctx.setLineDash([4, 3]);
           ctx.strokeStyle = isPartnerToken ? '#7dd3fc' : '#fef08a';
           ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.restore();
+          if (isPartnerToken) ctx.setLineDash([]);
         }
         // Clean static golden double-shield rim for Bangla Jora (no distracting spinning!)
         if (isJora) {
@@ -3678,67 +3927,8 @@
           ctx.stroke();
         }
 
-        // 3D Ground Shadow
-        ctx.beginPath();
-        ctx.arc(x, y + r * 0.25, r * 0.98, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0,0,0,0.38)';
-        ctx.fill();
-
-        // 3D Glossy Pawn Body (split-color when Teammate Jora)
-        if (partnerDef) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.clip();
-          ctx.fillStyle = def.color;
-          ctx.fillRect(x - r, y - r, r, r * 2);
-          ctx.fillStyle = partnerDef.color;
-          ctx.fillRect(x, y - r, r, r * 2);
-          const gloss = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
-          gloss.addColorStop(0, 'rgba(255,255,255,0.75)');
-          gloss.addColorStop(0.35, 'rgba(255,255,255,0.12)');
-          gloss.addColorStop(1, 'rgba(0,0,0,0.28)');
-          ctx.fillStyle = gloss;
-          ctx.fillRect(x - r, y - r, r * 2, r * 2);
-          ctx.restore();
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.lineWidth = 2.6;
-          ctx.strokeStyle = '#fbbf24';
-          ctx.stroke();
-        } else {
-          const grad = ctx.createRadialGradient(x - r * 0.32, y - r * 0.32, r * 0.08, x, y, r);
-          grad.addColorStop(0, '#ffffff');
-          grad.addColorStop(0.28, def.color);
-          grad.addColorStop(1, def.dark);
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fillStyle = grad;
-          ctx.fill();
-          ctx.lineWidth = isJora ? 2.6 : 2.2;
-          ctx.strokeStyle = def.innerDot ? '#422006' : (isJora ? '#fbbf24' : '#ffffff');
-          ctx.stroke();
-        }
-
-        if (isJora) {
-          ctx.font = `800 ${Math.max(8, r * 1.08)}px "Baloo Da 2", "Noto Sans Bengali", sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          if (partnerDef) {
-            ctx.lineWidth = 2.4;
-            ctx.strokeStyle = '#1c1917';
-            ctx.strokeText('×২', x, y + 1);
-            ctx.fillStyle = '#fef3c7';
-          } else {
-            ctx.fillStyle = def.innerDot || '#fef3c7';
-          }
-          ctx.fillText('×২', x, y + 1);
-        } else {
-          ctx.beginPath();
-          ctx.arc(x, y, r * 0.42, 0, Math.PI * 2);
-          ctx.fillStyle = def.innerDot || 'rgba(255,255,255,0.92)';
-          ctx.fill();
-        }
+        const sprite = getTokenSprite(r, def, isJora, partnerDef);
+        ctx.drawImage(sprite.canvas, x - sprite.half, y - sprite.half, sprite.size, sprite.size);
         if (isMovable) {
           // Crisp floating pointer chevron above movable token (arcade polish without frantic jumping!)
           const chevBob = Math.sin(state.pulseTime * 1.65) * (r * 0.22);
@@ -3933,9 +4123,11 @@
       function goToHome(keepMatchPaused = true) {
         sound.playUiClick();
         if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         closeStrikeCutscene(false);
         if (!keepMatchPaused) {
           state.active = false;
+          matchGeneration++;
         }
         const canResume = Boolean(state.active && state.players.length > 0 && state.phase !== 'GAME_OVER');
         btnHomeResume.classList.toggle('hidden', !canResume);
@@ -4029,7 +4221,288 @@
         }
       });
 
+      const forcedDiceQueue = [];
+      const testLabPanel = document.getElementById('testLabPanel');
+      const testLabStatus = document.getElementById('testLabStatus');
+      const btnTogglePlaceMode = document.getElementById('btnTogglePlaceMode');
+      const testLogPreview = document.getElementById('testLogPreview');
+      let placePieceMode = false;
+      let pickedSandboxToken = null;
+      const sandboxUndoStack = [];
+      const sandboxRedoStack = [];
+      window.__testEventLog = window.__testEventLog || [];
+
+      function captureSandboxSnapshot() {
+        if (!state.active || !state.players.length) return null;
+        return {
+          turnIdx: state.turnIdx,
+          phase: state.phase === 'ANIMATING' ? 'WAIT_ROLL' : state.phase,
+          diceValue: state.diceValue,
+          sixStreak: state.sixStreak,
+          bonusRolls: state.bonusRolls,
+          teamJoras: JSON.parse(JSON.stringify(state.teamJoras)),
+          cutLockedTokens: JSON.parse(JSON.stringify(state.cutLockedTokens)),
+          legalMoves: state.phase === 'SELECT_MOVE' ? JSON.parse(JSON.stringify(state.legalMoves)) : [],
+          finishOrder: state.finishOrder.map((p) => p.seatId),
+          players: state.players.map((p) => ({
+            seatId: p.seatId,
+            hasOpened: p.hasOpened,
+            finished: p.finished,
+            drySixCount: p.drySixCount,
+            lastRoll: p.lastRoll,
+            cutsMade: p.cutsMade,
+            tokens: p.tokens.map((t) => ({ id: t.id, pos: t.pos }))
+          }))
+        };
+      }
+
+      function pushSandboxSnapshot() {
+        const snap = captureSandboxSnapshot();
+        if (!snap) return;
+        sandboxUndoStack.push(snap);
+        if (sandboxUndoStack.length > 40) sandboxUndoStack.shift();
+        sandboxRedoStack.length = 0;
+      }
+
+      function restoreSandboxSnapshot(snap) {
+        if (!snap || !state.players.length) return;
+        if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+        matchGeneration++;
+        closeStrikeCutscene(false);
+        joraChoiceBar.classList.add('hidden');
+        pendingTeamJoinCancel = null;
+        state.pendingChoiceMoves = null;
+        state.animToken = null;
+        state.rollAnim.active = false;
+        pickedSandboxToken = null;
+
+        state.turnIdx = snap.turnIdx;
+        state.phase = snap.phase;
+        state.diceValue = snap.diceValue;
+        state.sixStreak = snap.sixStreak;
+        state.bonusRolls = snap.bonusRolls;
+        state.teamJoras = JSON.parse(JSON.stringify(snap.teamJoras));
+        state.cutLockedTokens = JSON.parse(JSON.stringify(snap.cutLockedTokens));
+        state.legalMoves = JSON.parse(JSON.stringify(snap.legalMoves || []));
+        state.finishOrder = snap.finishOrder
+          .map((sid) => state.players.find((p) => p.seatId === sid))
+          .filter(Boolean);
+
+        snap.players.forEach((sp) => {
+          const p = state.players.find((x) => x.seatId === sp.seatId);
+          if (!p) return;
+          p.hasOpened = sp.hasOpened;
+          p.finished = sp.finished;
+          p.drySixCount = sp.drySixCount;
+          p.lastRoll = sp.lastRoll;
+          p.cutsMade = sp.cutsMade;
+          sp.tokens.forEach((st) => {
+            if (p.tokens[st.id]) p.tokens[st.id].pos = st.pos;
+          });
+        });
+
+        updatePodsUI();
+        drawBoard(0.016);
+      }
+
+      function logTestEvent(msg) {
+        const ts = new Date().toLocaleTimeString('en-GB', { hour12: false });
+        const line = `[${ts}] ${msg}`;
+        window.__testEventLog.push(line);
+        if (window.__testEventLog.length > 80) window.__testEventLog.shift();
+        if (testLogPreview) {
+          testLogPreview.textContent = window.__testEventLog.slice(-12).join('\n');
+          testLogPreview.scrollTop = testLogPreview.scrollHeight;
+        }
+      }
+
+      function setPlaceMode(on) {
+        placePieceMode = Boolean(on);
+        pickedSandboxToken = null;
+        if (btnTogglePlaceMode) {
+          btnTogglePlaceMode.textContent = placePieceMode ? '✋ বসান: চালু' : '✋ বসান: বন্ধ';
+          btnTogglePlaceMode.style.background = placePieceMode ? '#0284c7' : '#ffffff';
+          btnTogglePlaceMode.style.color = placePieceMode ? '#ffffff' : '#1c1917';
+        }
+        if (testLabStatus) {
+          testLabStatus.textContent = placePieceMode
+            ? 'বোর্ডের যেকোনো গুটিতে ক্লিক করে তুলে নিন, তারপর যেকোনো ঘরে বসান!'
+            : 'গুটি বসানো বন্ধ। এখন কার চাল ও ডাইস নাম্বার বেছে নিন!';
+        }
+        if (state.active) drawBoard(0.016);
+      }
+
+      function handlePlacePieceClick(gx, gy) {
+        if (!pickedSandboxToken) {
+          let best = null;
+          for (const p of state.players) {
+            for (const t of p.tokens) {
+              const [tx, ty] = getTokenGridXY(p, t.pos, t.id);
+              const d = Math.hypot(gx - tx, gy - ty);
+              if (d <= 1.15 && (!best || d < best.d)) {
+                best = { seatId: p.seatId, tokenId: t.id, d, p };
+              }
+            }
+          }
+          if (!best) {
+            if (testLabStatus) testLabStatus.textContent = 'কোনো গুটি পাওয়া যায়নি — গুটির ঠিক ওপরে ক্লিক করুন।';
+            return;
+          }
+          pickedSandboxToken = { seatId: best.seatId, tokenId: best.tokenId };
+          if (testLabStatus) testLabStatus.textContent = `${best.p.def.bnName}-এর গুটি #${best.tokenId + 1} নেওয়া হয়েছে — এবার যেখানে বসাতে চান সেখানে ক্লিক করুন!`;
+          drawBoard(0.016);
+          return;
+        }
+
+        const p = state.players.find((x) => x.seatId === pickedSandboxToken.seatId);
+        if (!p) { pickedSandboxToken = null; return; }
+        const tok = p.tokens[pickedSandboxToken.tokenId];
+        const col = Math.floor(gx);
+        const row = Math.floor(gy);
+        let placedDesc = '';
+
+        const yb = p.def.yardBox;
+        const hpIdx = p.def.homePath.findIndex(([hc, hr]) => hc === col && hr === row);
+        const trackIdx = MAIN_TRACK.findIndex(([tc, tr]) => tc === col && tr === row);
+
+        const isYard = col >= yb.x && col < yb.x + 6 && row >= yb.y && row < yb.y + 6;
+        const isCenter = col >= 6 && col <= 8 && row >= 6 && row <= 8;
+        if (!isYard && hpIdx === -1 && trackIdx === -1 && !isCenter) {
+          if (testLabStatus) testLabStatus.textContent = 'এটি বৈধ ঘর নয় — ট্র্যাক, হোম স্ট্রেচ বা নিজের ইয়ার্ডে ক্লিক করুন।';
+          return;
+        }
+
+        pushSandboxSnapshot();
+
+        // Break any existing teamJora for this token when manually relocated
+        const existingTJ = findTeamJoraForToken(p.seatId, tok.id);
+        if (existingTJ) removeTeamJora(existingTJ.id);
+
+        if (isYard) {
+          tok.pos = -1;
+          placedDesc = 'ইয়ার্ডে (-1)';
+        } else if (hpIdx !== -1) {
+          tok.pos = 51 + hpIdx;
+          p.hasOpened = true;
+          placedDesc = `হোম স্ট্রেচ (${tok.pos})`;
+        } else if (trackIdx !== -1) {
+          tok.pos = (trackIdx - p.def.startIdx + 52) % 52;
+          p.hasOpened = true;
+          placedDesc = `মেইন ট্র্যাক (g=${trackIdx}, pos=${tok.pos})`;
+        } else {
+          tok.pos = 56;
+          p.hasOpened = true;
+          placedDesc = 'হোমে পাকা (56)';
+        }
+
+        logTestEvent(`Placed ${p.def.key}#${tok.id + 1} -> ${placedDesc}`);
+        pickedSandboxToken = null;
+        if (testLabStatus) testLabStatus.textContent = `${p.def.bnName}-এর গুটি বসানো হয়েছে (${placedDesc})।`;
+        updatePodsUI();
+        drawBoard(0.016);
+      }
+
+      document.getElementById('btnTestLab').addEventListener('click', () => {
+        sound.playUiClick();
+        testLabPanel.classList.toggle('hidden');
+      });
+      document.getElementById('btnCloseTestLab').addEventListener('click', () => {
+        sound.playUiClick();
+        setPlaceMode(false);
+        testLabPanel.classList.add('hidden');
+      });
+      document.getElementById('btnUndoStep').addEventListener('click', () => {
+        sound.playUiClick();
+        if (sandboxUndoStack.length === 0) {
+          if (testLabStatus) testLabStatus.textContent = 'আর পেছনে যাওয়ার মতো ধাপ নেই।';
+          return;
+        }
+        const currSnap = captureSandboxSnapshot();
+        if (currSnap) sandboxRedoStack.push(currSnap);
+        const prev = sandboxUndoStack.pop();
+        restoreSandboxSnapshot(prev);
+        logTestEvent('Undo step');
+        if (testLabStatus) testLabStatus.textContent = '◀ এক ধাপ পেছনে নেওয়া হয়েছে।';
+      });
+      document.getElementById('btnRedoStep').addEventListener('click', () => {
+        sound.playUiClick();
+        if (sandboxRedoStack.length === 0) {
+          if (testLabStatus) testLabStatus.textContent = 'আর সামনে যাওয়ার মতো ধাপ নেই।';
+          return;
+        }
+        const currSnap = captureSandboxSnapshot();
+        if (currSnap) sandboxUndoStack.push(currSnap);
+        const next = sandboxRedoStack.pop();
+        restoreSandboxSnapshot(next);
+        logTestEvent('Redo step');
+        if (testLabStatus) testLabStatus.textContent = '▶ এক ধাপ সামনে নেওয়া হয়েছে।';
+      });
+      btnTogglePlaceMode.addEventListener('click', () => {
+        sound.playUiClick();
+        if (!state.active) {
+          if (testLabStatus) testLabStatus.textContent = 'আগে যেকোনো ম্যাচ শুরু করুন, তারপর গুটি বসান!';
+          return;
+        }
+        setPlaceMode(!placePieceMode);
+      });
+      document.querySelectorAll('.turn-seat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sound.playUiClick();
+          if (!state.active) {
+            if (testLabStatus) testLabStatus.textContent = 'আগে যেকোনো ম্যাচ শুরু করুন!';
+            return;
+          }
+          const sid = Number(btn.dataset.turnSeat);
+          const idx = state.players.findIndex((p) => p.seatId === sid);
+          if (idx === -1) {
+            if (testLabStatus) testLabStatus.textContent = 'এই ম্যাচে এই রঙটি নেই!';
+            return;
+          }
+          pushSandboxSnapshot();
+          if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+          state.turnIdx = idx;
+          state.phase = 'WAIT_ROLL';
+          state.legalMoves = [];
+          state.pendingChoiceMoves = null;
+          setPlaceMode(false);
+          updatePodsUI();
+          drawBoard(0.016);
+          logTestEvent(`Turn switched to ${state.players[idx].def.key}`);
+          if (testLabStatus) testLabStatus.textContent = `এখন ${state.players[idx].def.bnName}-এর চাল! নিচের যেকোনো ডাইস নাম্বার চাপুন।`;
+        });
+      });
+      document.querySelectorAll('.force-dice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sound.playUiClick();
+          if (!state.active) {
+            if (testLabStatus) testLabStatus.textContent = 'আগে যেকোনো ম্যাচ শুরু করুন!';
+            return;
+          }
+          setPlaceMode(false);
+          const val = Number(btn.dataset.forceDice);
+          forcedDiceQueue.push(val);
+          const curr = state.players[state.turnIdx];
+          logTestEvent(`Forced dice ${val} for ${curr ? curr.def.key : '?'}`);
+          if (testLabStatus) testLabStatus.textContent = `${curr ? curr.def.bnName : ''}-এর জন্য দান ${toBn(val)} চালানো হচ্ছে!`;
+          if (state.active && state.phase === 'WAIT_ROLL') triggerRoll(curr ? curr.seatId : undefined);
+        });
+      });
+      document.getElementById('btnCopyTestLog').addEventListener('click', () => {
+        const text = (window.__testEventLog || []).join('\n') || 'No events yet.';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        if (testLabStatus) testLabStatus.textContent = 'টেস্ট লগ কপি হয়েছে!';
+      });
+
       window.addEventListener('resize', () => { if (state.active) resizeCanvas(); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        } else if (state.active && !gameView.classList.contains('hidden') && !rafId) {
+          startLoop();
+        }
+      });
       function randomizeLobbyCharacters() {
         const pool = [...CHARACTERS].sort(() => Math.random() - 0.5);
         lobbyConfig.seats.forEach((st, idx) => { st.charId = pool[idx % pool.length].id; });
@@ -4083,9 +4556,17 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js').then((reg) => {
           try { reg.update(); } catch (_) {}
-          const askStatus = (sw) => { if (sw) sw.postMessage({ type: 'GET_VOICE_CACHE_STATUS' }); };
-          if (navigator.serviceWorker.controller) askStatus(navigator.serviceWorker.controller);
-          navigator.serviceWorker.ready.then((r) => askStatus(r.active));
+          const scheduleWarming = (sw) => {
+            if (!sw) return;
+            const start = () => sw.postMessage({ type: 'GET_VOICE_CACHE_STATUS' });
+            if ('requestIdleCallback' in window) {
+              requestIdleCallback(start, { timeout: 3000 });
+            } else {
+              setTimeout(start, 2000);
+            }
+          };
+          if (navigator.serviceWorker.controller) scheduleWarming(navigator.serviceWorker.controller);
+          navigator.serviceWorker.ready.then((r) => scheduleWarming(r.active));
         }).catch(() => {});
       });
     }

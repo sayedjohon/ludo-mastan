@@ -99,6 +99,7 @@
       this._isPlaying = false;
       this._isDucked = false;
       this._seqId = 0;
+      this._activeBlobUrl = null;
     }
 
     /**
@@ -273,9 +274,15 @@
       this._clearSafetyTimer();
       var prev = this._current;
       var audio = this._audioEl;
+      var blobUrl = this._activeBlobUrl;
       this._current = null;
       this._audioEl = null;
+      this._activeBlobUrl = null;
       this._isPlaying = false;
+
+      if (blobUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+        try { URL.revokeObjectURL(blobUrl); } catch (_) {}
+      }
 
       if (audio) {
         try {
@@ -327,7 +334,7 @@
       this._current = item;
       this._isPlaying = true;
 
-      var audio = new Audio();
+      var audio = this._sharedAudio || new Audio();
       audio.preload = 'auto';
       audio.playsInline = true;
       audio.src = item.src;
@@ -360,6 +367,7 @@
         }).then(function (blob) {
           if (settled) return;
           var blobUrl = URL.createObjectURL(blob);
+          self._activeBlobUrl = blobUrl;
           audio.src = blobUrl;
           var p = audio.play();
           if (p && typeof p.catch === 'function') {
@@ -660,23 +668,40 @@
     }
 
     _playBrassNote(freq, t0, dur, peakGain, brightness) {
+      var ctx = this._ensureContext();
+      if (!ctx || !this._sfxBus || this.muted) return;
       var bright = brightness || 2200;
       var detunes = [-7, 0, 7];
+      var atk = Math.min(0.035, dur * 0.2);
+      var hold = dur * 0.35;
+      var relStart = t0 + Math.max(atk, atk + hold);
+      var endT = t0 + Math.max(dur, atk + 0.02);
+
+      var flt = ctx.createBiquadFilter();
+      flt.type = 'lowpass';
+      flt.frequency.setValueAtTime(bright, t0);
+      flt.frequency.exponentialRampToValueAtTime(Math.max(280, bright * 0.35), endT);
+      flt.Q.setValueAtTime(1.8, t0);
+
+      var env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t0);
+      env.gain.linearRampToValueAtTime(Math.max(0.0002, peakGain), t0 + atk);
+      if (relStart > t0 + atk) {
+        env.gain.setValueAtTime(Math.max(0.0002, peakGain), relStart);
+      }
+      env.gain.exponentialRampToValueAtTime(0.0001, endT);
+
+      flt.connect(env);
+      env.connect(this._sfxBus);
+
       for (var i = 0; i < detunes.length; i++) {
-        this._playTone({
-          type: 'sawtooth',
-          freq: freq,
-          detune: detunes[i],
-          time: t0,
-          duration: dur,
-          attack: Math.min(0.035, dur * 0.2),
-          hold: dur * 0.35,
-          gain: peakGain / detunes.length,
-          filterType: 'lowpass',
-          filterFreq: bright,
-          filterEndFreq: Math.max(280, bright * 0.35),
-          filterQ: 1.8
-        });
+        var osc = ctx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, t0);
+        osc.detune.setValueAtTime(detunes[i], t0);
+        osc.connect(flt);
+        osc.start(t0);
+        osc.stop(endT + 0.02);
       }
     }
 
@@ -1884,7 +1909,7 @@
 
       var c = typeof cell === 'number' && cell > 0 ? cell : 40;
 
-      // 1. Update & draw shockwaves (base layer)
+      // 1. Update & draw shockwaves (base layer — no transform, skip save/restore)
       for (var s = 0; s < this._shockwaves.length; s++) {
         var sw = this._shockwaves[s];
         if (!sw.active) continue;
@@ -1902,7 +1927,6 @@
           var px = sw.gx * c;
           var py = sw.gy * c;
 
-          ctx.save();
           ctx.globalAlpha = alpha * 0.9;
           ctx.strokeStyle = sw.color;
           ctx.lineWidth = Math.max(1, sw.lineWidth * (1 - prog * 0.78) * (c / 40));
@@ -1917,9 +1941,9 @@
           ctx.beginPath();
           ctx.arc(px, py, radius * 0.84, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.restore();
         }
       }
+      if (ctx) ctx.globalAlpha = 1;
 
       // 2. Update & draw particles (dust, smoke, fire, sparkles, stars)
       var dragScale = step * 60;
@@ -1946,7 +1970,6 @@
           var px2 = p.x * c;
           var py2 = p.y * c;
 
-          ctx.save();
           ctx.globalAlpha = clamp(curAlpha, 0, 1);
 
           if (p.kind === 'dust' || p.kind === 'smoke') {
@@ -1960,6 +1983,7 @@
             ctx.arc(px2, py2, curSize, 0, Math.PI * 2);
             ctx.fill();
           } else if (p.kind === 'sparkle') {
+            ctx.save();
             ctx.translate(px2, py2);
             ctx.rotate(p.rotation);
             ctx.fillStyle = p.color;
@@ -1967,17 +1991,19 @@
             ctx.strokeStyle = p.secondaryColor || '#fbbf24';
             ctx.lineWidth = Math.max(1, curSize * 0.16);
             ctx.stroke();
+            ctx.restore();
           } else {
             // 5-point spinning star
+            ctx.save();
             ctx.translate(px2, py2);
             ctx.rotate(p.rotation);
             ctx.fillStyle = p.color;
             this._drawFivePointStar(ctx, curSize);
+            ctx.restore();
           }
-
-          ctx.restore();
         }
       }
+      if (ctx) ctx.globalAlpha = 1;
 
       // 3. Update & draw KO fiery flying trajectories
       for (var k = 0; k < this._trajectories.length; k++) {
@@ -2063,28 +2089,32 @@
           var fy = ft.gy * c - rise;
           var fontSize = Math.max(14, Math.round(c * 0.58));
 
-          ctx.save();
-          ctx.translate(fx, fy);
-          ctx.scale(popScale, popScale);
-          ctx.globalAlpha = clamp(fadeAlpha, 0, 1);
-          ctx.font = '900 ' + fontSize + 'px "Noto Sans Bengali", "Hind Siliguri", "Fredoka", "Trebuchet MS", system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-
-          // Comic drop shadow
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
-          ctx.fillText(ft.text, 0, Math.max(2, fontSize * 0.12));
-
-          // Thick dark comic outline
-          ctx.lineJoin = 'round';
-          ctx.lineWidth = Math.max(3, fontSize * 0.22);
-          ctx.strokeStyle = '#1b1226';
-          ctx.strokeText(ft.text, 0, 0);
-
-          // Vibrant foreground fill
-          ctx.fillStyle = ft.color;
-          ctx.fillText(ft.text, 0, 0);
-          ctx.restore();
+          var sprite = this._getTextSprite(ft.text, ft.color, fontSize);
+          if (sprite) {
+            ctx.save();
+            ctx.translate(fx, fy);
+            ctx.scale(popScale, popScale);
+            ctx.globalAlpha = clamp(fadeAlpha, 0, 1);
+            ctx.drawImage(sprite.canvas, -sprite.w * 0.5, -sprite.h * 0.5, sprite.w, sprite.h);
+            ctx.restore();
+          } else {
+            ctx.save();
+            ctx.translate(fx, fy);
+            ctx.scale(popScale, popScale);
+            ctx.globalAlpha = clamp(fadeAlpha, 0, 1);
+            ctx.font = '900 ' + fontSize + 'px "Noto Sans Bengali", "Hind Siliguri", "Fredoka", "Trebuchet MS", system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+            ctx.fillText(ft.text, 0, Math.max(2, fontSize * 0.12));
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = Math.max(3, fontSize * 0.22);
+            ctx.strokeStyle = '#1b1226';
+            ctx.strokeText(ft.text, 0, 0);
+            ctx.fillStyle = ft.color;
+            ctx.fillText(ft.text, 0, 0);
+            ctx.restore();
+          }
         }
       }
 
@@ -2109,31 +2139,80 @@
       }
     }
 
+    _getTextSprite(text, color, fontSize) {
+      if (typeof document === 'undefined') return null;
+      if (!this._textCache) this._textCache = new Map();
+      var key = text + '|' + color + '|' + fontSize;
+      var cached = this._textCache.get(key);
+      if (cached) return cached;
+      if (this._textCache.size >= 24) this._textCache.clear();
+
+      var c = document.createElement('canvas');
+      var g = c.getContext('2d');
+      var font = '900 ' + fontSize + 'px "Noto Sans Bengali", "Hind Siliguri", "Fredoka", "Trebuchet MS", system-ui, sans-serif';
+      g.font = font;
+      var w = Math.ceil(g.measureText(text).width + fontSize * 1.1);
+      var h = Math.ceil(fontSize * 1.9);
+      var dpr = (typeof window !== 'undefined' && window.devicePixelRatio) ? Math.min(window.devicePixelRatio, 2) : 1;
+      c.width = Math.max(2, Math.ceil(w * dpr));
+      c.height = Math.max(2, Math.ceil(h * dpr));
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.font = font;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      var cx = w * 0.5;
+      var cy = h * 0.48;
+      g.fillStyle = 'rgba(0, 0, 0, 0.55)';
+      g.fillText(text, cx, cy + Math.max(2, fontSize * 0.12));
+      g.lineJoin = 'round';
+      g.lineWidth = Math.max(3, fontSize * 0.22);
+      g.strokeStyle = '#1b1226';
+      g.strokeText(text, cx, cy);
+      g.fillStyle = color;
+      g.fillText(text, cx, cy);
+
+      var entry = { canvas: c, w: w, h: h };
+      this._textCache.set(key, entry);
+      return entry;
+    }
+
     _drawFourPointStar(ctx, r) {
-      var inner = r * 0.34;
+      if (!VFXEngine._fourStarUnit) {
+        var u4 = new Float32Array(16);
+        for (var k = 0; k < 8; k++) {
+          var rad4 = k % 2 === 0 ? 1 : 0.34;
+          var ang4 = (k * Math.PI) / 4;
+          u4[k * 2] = Math.cos(ang4) * rad4;
+          u4[k * 2 + 1] = Math.sin(ang4) * rad4;
+        }
+        VFXEngine._fourStarUnit = u4;
+      }
+      var pts = VFXEngine._fourStarUnit;
       ctx.beginPath();
-      for (var i = 0; i < 8; i++) {
-        var rad = i % 2 === 0 ? r : inner;
-        var ang = (i * Math.PI) / 4;
-        var x = Math.cos(ang) * rad;
-        var y = Math.sin(ang) * rad;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+      ctx.moveTo(pts[0] * r, pts[1] * r);
+      for (var i = 2; i < 16; i += 2) {
+        ctx.lineTo(pts[i] * r, pts[i + 1] * r);
       }
       ctx.closePath();
       ctx.fill();
     }
 
     _drawFivePointStar(ctx, r) {
-      var inner = r * 0.45;
+      if (!VFXEngine._fiveStarUnit) {
+        var u5 = new Float32Array(20);
+        for (var k = 0; k < 10; k++) {
+          var rad5 = k % 2 === 0 ? 1 : 0.45;
+          var ang5 = (k * Math.PI) / 5 - Math.PI / 2;
+          u5[k * 2] = Math.cos(ang5) * rad5;
+          u5[k * 2 + 1] = Math.sin(ang5) * rad5;
+        }
+        VFXEngine._fiveStarUnit = u5;
+      }
+      var pts = VFXEngine._fiveStarUnit;
       ctx.beginPath();
-      for (var i = 0; i < 10; i++) {
-        var rad = i % 2 === 0 ? r : inner;
-        var ang = (i * Math.PI) / 5 - Math.PI / 2;
-        var x = Math.cos(ang) * rad;
-        var y = Math.sin(ang) * rad;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+      ctx.moveTo(pts[0] * r, pts[1] * r);
+      for (var i = 2; i < 20; i += 2) {
+        ctx.lineTo(pts[i] * r, pts[i + 1] * r);
       }
       ctx.closePath();
       ctx.fill();

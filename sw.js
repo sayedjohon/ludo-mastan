@@ -1,8 +1,9 @@
 /* Ludo Mastan Offline & Asset Cache Service Worker */
-const CACHE_NAME = 'ludo-mastan-v18';
+const CACHE_NAME = 'ludo-mastan-v20';
 const CORE_ASSETS = [
   '/',
   '/index.html',
+  '/assets/css/tailwind.min.css?v=2',
   '/manifest.webmanifest',
   '/js/aaa_fx_engine.js?v=20261211',
   '/assets/avatars/sayed_johon.jpg',
@@ -11,7 +12,6 @@ const CORE_ASSETS = [
 ];
 
 const CDN_ASSETS = [
-  'https://cdn.tailwindcss.com/3.4.17',
   'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js'
 ];
 
@@ -111,8 +111,6 @@ self.addEventListener('activate', (event) => {
     const keys = await caches.keys();
     await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
     await self.clients.claim();
-    // Silently warm remaining MP3 voiceovers in small batches without blocking UI
-    warmAudioCacheInBackground();
   })());
 });
 
