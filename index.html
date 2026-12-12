@@ -435,7 +435,7 @@
         <button id="btnRules" type="button" class="btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-amber-900/70 hover:bg-amber-800 border border-amber-500/40 border-b-amber-950 text-amber-100">
           📜 নিয়ম
         </button>
-        <button id="btnTestLab" type="button" title="জোড়া টেস্ট ল্যাব" class="btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-800 hover:bg-sky-700 border border-sky-400/50 border-b-sky-950 text-white">
+        <button id="btnTestLab" type="button" title="জোড়া টেস্ট ল্যাব" class="hidden btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-sky-800 hover:bg-sky-700 border border-sky-400/50 border-b-sky-950 text-white">
           🧪 টেস্ট
         </button>
         <button id="btnVoice" type="button" class="btn-3d px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-700 hover:bg-emerald-600 border border-emerald-400/50 border-b-emerald-950 text-white">
@@ -885,12 +885,25 @@
           </ul>
         </div>
         <div>
-          <h4 class="font-bold text-red-800">৩. ২ বনাম ২ (জুটি খেলা)</h4>
+          <h4 id="secretTestTrigger" class="font-bold text-red-800">৩. ২ বনাম ২ (জুটি খেলা)</h4>
           <ul class="list-disc pl-4 space-y-1">
             <li><b>দল ক (লাল + হলুদ)</b> বনাম <b>দল খ (সবুজ + নীল)</b>—বিপরীত কোণের দুজন মিলে এক দল!</li>
             <li><b>জুটি চালু:</b> দলের দুজনকেই অন্তত একবার <b>ছক্কা (৬)</b> ফেলে নিজের প্রথম গুটি বের করতে হবে। এরপর যে কেউ নিজের বা পার্টনারের গুটি চালাতে পারবে!</li>
             <li>একজনের ৪টি গুটি পাকা হয়ে গেলে সে আর ডাইস চালবে না—পার্টনার বাকি গুটি পাকিয়ে দলকে জেতাবে!</li>
           </ul>
+          <div id="secretPassBox" class="hidden" style="margin-top:8px;padding:8px;border-radius:10px;background:rgba(254,243,199,0.95);border:1.5px solid rgba(146,64,14,0.35);">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+              <span style="font-size:11px;font-weight:800;color:#451a03;">🔐 পাসকোড দিন</span>
+              <button id="btnCloseSecretPass" type="button" style="width:20px;height:20px;border-radius:999px;background:rgba(120,53,15,0.15);color:#451a03;font-size:10px;font-weight:800;border:0;cursor:pointer;">✕</button>
+            </div>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <input id="secretPassInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Passcode..." style="flex:1;min-width:0;padding:5px 8px;border-radius:7px;background:#fff;border:1px solid rgba(120,53,15,0.4);font-size:12px;font-weight:700;color:#1c1917;user-select:text;-webkit-user-select:text;" />
+              <button id="btnSubmitSecretPass" type="button" class="btn-3d" style="padding:5px 10px;border-radius:7px;background:#b45309;color:#fff;border:1px solid #451a03;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;">
+                খুলুন
+              </button>
+            </div>
+            <div id="secretPassErr" class="hidden" style="font-size:10px;font-weight:700;color:#b91c1c;margin-top:4px;">ভুল পাসকোড!</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1926,6 +1939,7 @@
         }
         sound.playDiceLand(val);
 
+        const genAtFinish = matchGeneration;
         if (val === 6) {
           player.drySixCount = 0;
           state.sixStreak++;
@@ -1936,7 +1950,7 @@
             turnStatusText.textContent = `${player.char.name}: পরপর ৩ ছক্কা! সব দান বাতিল!`;
             state.sixStreak = 0;
             state.bonusRolls = 0;
-            setTimeout(() => advanceTurn(), state.fastSpeed ? 700 : 1200);
+            setTimeout(() => { if (genAtFinish === matchGeneration && state.active) advanceTurn(); }, state.fastSpeed ? 700 : 1200);
             return;
           }
           vfx.spawnFloatingText(7.5, 7.5, 'ছক্কা! ★', '#fbbf24');
@@ -1965,6 +1979,7 @@
               ? `${player.char.name} ফেললেন ${toBn(val)} — কাটা গুটি এ দানে চলবে না! আরও ${toBn(totalLeft)}টি বোনাস দান আছে!`
               : `${player.char.name} ফেললেন ${toBn(val)} — চাল নেই, তবে আরও ${toBn(totalLeft)}টি বোনাস দান আছে!`;
             setTimeout(() => {
+              if (genAtFinish !== matchGeneration || !state.active) return;
               state.phase = 'WAIT_ROLL';
               updateTurnUI(true);
               if (player.type === 'ai') scheduleAI();
@@ -1974,7 +1989,7 @@
           turnStatusText.textContent = wasCutLocked
             ? `${player.char.name} ফেললেন ${toBn(val)} — কাটা গুটি এ দানে চলবে না, অন্য চাল নেই! দান বাতিল!`
             : `${player.char.name} ফেললেন ${toBn(val)} — কোনো চাল নেই!`;
-          setTimeout(() => advanceTurn(), state.fastSpeed ? 560 : 980);
+          setTimeout(() => { if (genAtFinish === matchGeneration && state.active) advanceTurn(); }, state.fastSpeed ? 560 : 980);
           return;
         }
 
@@ -1982,12 +1997,13 @@
         if (player.type === 'ai') {
           turnStatusText.textContent = `${player.char.name} (${toBn(val)}) চালছেন...`;
           aiTimer = setTimeout(() => {
+            if (genAtFinish !== matchGeneration || !state.active) return;
             executeMove(player, pickAIMove(player, moves));
           }, state.fastSpeed ? 250 : 480);
         } else {
           if (moves.length === 1) {
             turnStatusText.textContent = `দান ${toBn(val)} — গুটি এগোচ্ছে!`;
-            setTimeout(() => executeMove(player, moves[0]), 200);
+            setTimeout(() => { if (genAtFinish === matchGeneration && state.active) executeMove(player, moves[0]); }, 200);
           } else {
             turnStatusText.textContent = `দান ${toBn(val)}! হাইলাইট হওয়া গুটিতে ট্যাপ করুন।`;
           }
@@ -2425,8 +2441,11 @@
       }
 
       let pendingTeamJoinCancel = null;
+      let isMandatoryChoicePopup = false;
       function openTeamJoinPopup(actingPlayer, owner, move, mate, mateTok, gTarget, landXY, earnedRolls) {
         state.phase = 'SELECT_MOVE';
+        isMandatoryChoicePopup = true;
+        if (btnCloseChoicePopup) btnCloseChoicePopup.classList.add('hidden');
         choicePopupTitle.textContent = '🤝 পার্টনারের সাথে জুটি বাঁধবেন?';
         choicePopupButtons.innerHTML = '';
         pendingTeamJoinCancel = () => {
@@ -2484,6 +2503,8 @@
           `;
           btn.addEventListener('click', () => {
             sound.playUiClick();
+            isMandatoryChoicePopup = false;
+            if (btnCloseChoicePopup) btnCloseChoicePopup.classList.remove('hidden');
             pendingTeamJoinCancel = null;
             joraChoiceBar.classList.add('hidden');
             state.phase = 'ANIMATING';
@@ -2555,23 +2576,43 @@
           }
         }
 
-        // Did owner form a same-color Jora or Teammate Jora on top?
+        // Did owner form a same-color Jora (going 1 -> 2, NOT 2 -> 3) or Teammate Jora on top?
         const ownUnpairedHere = owner.tokens.filter((t) => {
           if (t.pos < 0 || t.pos > 50 || findTeamJoraForToken(owner.seatId, t.id)) return false;
           return globalSquareOf(owner, t.pos, t.id) === gTarget;
         });
-        const attackerIsJora = state.ruleMode === 'bangla' && (move.isJoraMove || move.isTeamJoraMove || Boolean(teamJoinInfo) || ownUnpairedHere.length >= 2);
+        const formedSameColorJora = !move.isJoraMove && !move.isTeamJoraMove && ownUnpairedHere.length === 2;
+        const attackerIsJora = state.ruleMode === 'bangla' && (move.isJoraMove || move.isTeamJoraMove || Boolean(teamJoinInfo) || formedSameColorJora);
+
+        // Check if ANY friendly/team Jora is also sitting on gTarget (makes the square a Jora stoppage for 1x cuts)
+        const hasFriendlyTeamJoraHere = state.teamJoras.some((tj) => {
+          if (tj.teamId !== owner.teamId) return false;
+          const m0 = tj.members[0];
+          const p0 = state.players.find((p) => p.seatId === m0.seatId);
+          return p0 && globalSquareOf(p0, p0.tokens[m0.tokenId].pos, m0.tokenId) === gTarget;
+        });
+        const hasFriendlySameColorJoraHere = state.players.some((pl) => {
+          if (isEnemy(owner, pl)) return false;
+          const cnt = pl.tokens.filter((t) => {
+            if (pl.seatId === owner.seatId && move.tokenIds.includes(t.id)) return false;
+            if (t.pos < 0 || t.pos > 50 || findTeamJoraForToken(pl.seatId, t.id)) return false;
+            return globalSquareOf(pl, t.pos, t.id) === gTarget;
+          }).length;
+          return cnt >= 2;
+        });
+        const anyJoraOnSquare = enemyJoraUnits.length > 0 || hasFriendlyTeamJoraHere || hasFriendlySameColorJoraHere;
 
         let cutTargets = [];
         const cutTeamJoraIds = [];
         if (attackerIsJora) {
-          // 2x (moving or forming on top) cuts ONLY enemy Joras (2 tokens each), never exposed 1x singles!
-          enemyJoraUnits.forEach((unit) => {
+          // 2x cuts ONLY when there is exactly 1 enemy Jora on the square; 2+ enemy Joras = stoppage!
+          if (enemyJoraUnits.length === 1) {
+            const unit = enemyJoraUnits[0];
             cutTargets.push(...unit.tokens);
             if (unit.teamJoraId) cutTeamJoraIds.push(unit.teamJoraId);
-          });
-        } else {
-          // 1x cuts exposed 1x enemies (unless 2+ different exposed single seats form a mixed stoppage)
+          }
+        } else if (!anyJoraOnSquare) {
+          // 1x cuts an exposed 1x enemy ONLY if there is no Jora on the square and no mixed-seat stoppage
           const distinctSingleSeats = new Set(enemyExposedSingles.map((e) => e.opp.seatId));
           if (distinctSingleSeats.size === 1 && enemyExposedSingles.length === 1) {
             cutTargets = enemyExposedSingles;
@@ -2670,8 +2711,18 @@
             // In 2v2: if actingPlayer finished all 4 tokens, they KEEP rolling for their teammate!
           } else {
             const remaining = state.players.filter((p) => !p.finished);
-            if (remaining.length <= 1) {
-              if (remaining.length === 1) { remaining[0].finished = true; state.finishOrder.push(remaining[0]); }
+            const totalHumans = state.players.filter((p) => p.type === 'human').length;
+            const remainingHumans = remaining.filter((p) => p.type === 'human');
+            if (remaining.length <= 1 || (totalHumans > 0 && remainingHumans.length === 0)) {
+              remaining.sort((a, b) => {
+                const aDone = a.tokens.filter((t) => t.pos === 56).length;
+                const bDone = b.tokens.filter((t) => t.pos === 56).length;
+                if (bDone !== aDone) return bDone - aDone;
+                const aSum = a.tokens.reduce((s, t) => s + Math.max(0, t.pos), 0);
+                const bSum = b.tokens.reduce((s, t) => s + Math.max(0, t.pos), 0);
+                return bSum - aSum;
+              });
+              remaining.forEach((p) => { p.finished = true; state.finishOrder.push(p); });
               showVictoryScreen();
               return;
             }
@@ -2785,6 +2836,8 @@
       });
 
       function openTokenChoicePopup(actingPlayer, choices, tapGx, tapGy) {
+        isMandatoryChoicePopup = false;
+        if (btnCloseChoicePopup) btnCloseChoicePopup.classList.remove('hidden');
         state.pendingChoiceMoves = choices;
         const hasPartnerChoice = choices.some((c) => c.owner.seatId !== actingPlayer.seatId);
         choicePopupTitle.textContent = hasPartnerChoice ? '🔍 কোন রঙের গুটি চালাবেন?' : '🔍 কোন গুটি চালাবেন?';
@@ -2946,18 +2999,18 @@
       }
 
       btnCloseChoicePopup.addEventListener('click', () => {
+        if (isMandatoryChoicePopup) return;
         sound.playUiClick();
-        if (pendingTeamJoinCancel) { pendingTeamJoinCancel(); return; }
         joraChoiceBar.classList.add('hidden');
         state.pendingChoiceMoves = null;
         pendingTeamJoinCancel = null;
       });
       joraChoiceBar.addEventListener('click', (e) => {
         if (e.target === joraChoiceBar) {
-          if (pendingTeamJoinCancel) { pendingTeamJoinCancel(); return; }
+          if (isMandatoryChoicePopup) return;
           joraChoiceBar.classList.add('hidden');
           state.pendingChoiceMoves = null;
-        pendingTeamJoinCancel = null;
+          pendingTeamJoinCancel = null;
         }
       });
 
@@ -4031,12 +4084,21 @@
         state.active = false;
         const winner = state.finishOrder[0] || state.players[0];
         const medals = ['🥇 ১ম', '🥈 ২য়', '🥉 ৩য়', '৪র্থ'];
+        const rankNames = ['১ম', '২য়', '৩য়', '৪র্থ'];
         const listToShow = state.teamMode
           ? [...state.players].sort((a, b) => (a.teamId === winningTeamId ? -1 : 1))
           : state.finishOrder;
+        const humanPlayers = state.players.filter((p) => p.type === 'human');
+        let soloHumanBanner = '';
+        if (!state.teamMode && humanPlayers.length === 1) {
+          const hIdx = listToShow.findIndex((p) => p.seatId === humanPlayers[0].seatId);
+          if (hIdx !== -1) {
+            soloHumanBanner = `<div class="text-center font-bold text-sm text-emerald-900 bg-emerald-100 border border-emerald-500 rounded-xl py-1.5 mb-2">🏅 আপনি ${rankNames[hIdx] || toBn(hIdx + 1)} স্থান অর্জন করেছেন!</div>`;
+          }
+        }
         victoryRankList.innerHTML = (state.teamMode
           ? `<div class="text-center font-bold text-sm text-emerald-900 bg-emerald-100 border border-emerald-500 rounded-xl py-1.5 mb-2">🏆 ${winningTeamId === 0 ? 'দল ক (লাল + হলুদ)' : 'দল খ (সবুজ + নীল)'} চ্যাম্পিয়ন!</div>`
-          : '') + listToShow.map((p, idx) => `
+          : soloHumanBanner) + listToShow.map((p, idx) => `
           <div class="flex items-center justify-between bg-amber-50 border border-amber-700/30 rounded-xl px-2.5 py-1.5">
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-amber-950">${medals[idx] || ''}</span>
@@ -4402,7 +4464,69 @@
         drawBoard(0.016);
       }
 
-      document.getElementById('btnTestLab').addEventListener('click', () => {
+      const btnTestLab = document.getElementById('btnTestLab');
+      const secretTestTrigger = document.getElementById('secretTestTrigger');
+      const secretPassBox = document.getElementById('secretPassBox');
+      const secretPassInput = document.getElementById('secretPassInput');
+      const secretPassErr = document.getElementById('secretPassErr');
+      let testModeUnlocked = false;
+      let secretTapCount = 0;
+      let secretTapTimer = null;
+
+      function setTestModeVisible(show) {
+        testModeUnlocked = Boolean(show);
+        if (btnTestLab) btnTestLab.classList.toggle('hidden', !testModeUnlocked);
+        if (!testModeUnlocked) {
+          setPlaceMode(false);
+          testLabPanel.classList.add('hidden');
+        }
+      }
+
+      if (secretTestTrigger) {
+        secretTestTrigger.addEventListener('click', () => {
+          secretTapCount++;
+          if (secretTapTimer) clearTimeout(secretTapTimer);
+          secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1200);
+          if (secretTapCount >= 3) {
+            secretTapCount = 0;
+            if (secretTapTimer) { clearTimeout(secretTapTimer); secretTapTimer = null; }
+            if (testModeUnlocked) {
+              setTestModeVisible(false);
+              if (secretPassBox) secretPassBox.classList.add('hidden');
+            } else {
+              if (secretPassErr) secretPassErr.classList.add('hidden');
+              if (secretPassInput) secretPassInput.value = '';
+              if (secretPassBox) {
+                secretPassBox.classList.remove('hidden');
+                secretPassBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+              setTimeout(() => { if (secretPassInput) secretPassInput.focus(); }, 80);
+            }
+          }
+        });
+      }
+
+      function submitSecretPasscode() {
+        const val = secretPassInput ? secretPassInput.value.trim() : '';
+        if (val === 'JunoverseAI') {
+          if (secretPassBox) secretPassBox.classList.add('hidden');
+          setTestModeVisible(true);
+          rulesModal.classList.add('hidden');
+        } else {
+          if (secretPassErr) secretPassErr.classList.remove('hidden');
+        }
+      }
+      document.getElementById('btnSubmitSecretPass').addEventListener('click', submitSecretPasscode);
+      if (secretPassInput) {
+        secretPassInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') submitSecretPasscode();
+        });
+      }
+      document.getElementById('btnCloseSecretPass').addEventListener('click', () => {
+        if (secretPassBox) secretPassBox.classList.add('hidden');
+      });
+
+      btnTestLab.addEventListener('click', () => {
         sound.playUiClick();
         testLabPanel.classList.toggle('hidden');
       });
@@ -4478,13 +4602,18 @@
             if (testLabStatus) testLabStatus.textContent = 'আগে যেকোনো ম্যাচ শুরু করুন!';
             return;
           }
+          if (state.phase !== 'WAIT_ROLL') {
+            if (testLabStatus) testLabStatus.textContent = 'আগে বর্তমান চাল বা অ্যানিমেশন শেষ হতে দিন!';
+            return;
+          }
           setPlaceMode(false);
           const val = Number(btn.dataset.forceDice);
+          forcedDiceQueue.length = 0;
           forcedDiceQueue.push(val);
           const curr = state.players[state.turnIdx];
           logTestEvent(`Forced dice ${val} for ${curr ? curr.def.key : '?'}`);
           if (testLabStatus) testLabStatus.textContent = `${curr ? curr.def.bnName : ''}-এর জন্য দান ${toBn(val)} চালানো হচ্ছে!`;
-          if (state.active && state.phase === 'WAIT_ROLL') triggerRoll(curr ? curr.seatId : undefined);
+          triggerRoll(curr ? curr.seatId : undefined);
         });
       });
       document.getElementById('btnCopyTestLog').addEventListener('click', () => {
