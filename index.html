@@ -3386,8 +3386,8 @@
         if (isJora) {
           ctx.beginPath();
           ctx.arc(x, y, r * 1.18, 0, Math.PI * 2);
-          ctx.strokeStyle = '#facc15';
-          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = def.innerDot ? '#b45309' : '#facc15';
+          ctx.lineWidth = 2.6;
           ctx.stroke();
         }
 
@@ -3406,12 +3406,12 @@
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fillStyle = grad;
         ctx.fill();
-        ctx.lineWidth = isJora ? 3 : 2.2;
-        ctx.strokeStyle = isJora ? '#fbbf24' : (def.innerDot ? '#422006' : '#ffffff');
+        ctx.lineWidth = isJora ? 2.6 : 2.2;
+        ctx.strokeStyle = def.innerDot ? '#422006' : (isJora ? '#fbbf24' : '#ffffff');
         ctx.stroke();
 
         if (isJora) {
-          ctx.fillStyle = '#fef3c7';
+          ctx.fillStyle = def.innerDot || '#fef3c7';
           ctx.font = `800 ${Math.max(8, r * 1.08)}px "Baloo Da 2", "Noto Sans Bengali", sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
