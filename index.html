@@ -1222,7 +1222,7 @@
       const SEAT_DEFS = [
         {
           id: 0, key: 'red', bnName: 'লাল ঘর',
-          color: '#dc2626', dark: '#7f1d1d', light: '#fee2e2',
+          color: '#ff1f3d', dark: '#990f24', light: '#ffe4e8',
           startIdx: 39, yardBox: { x: 0, y: 9 },
           yardSlots: [[1.65, 10.65], [4.35, 10.65], [1.65, 13.35], [4.35, 13.35]],
           homePath: [[7,13],[7,12],[7,11],[7,10],[7,9]],
@@ -1230,7 +1230,7 @@
         },
         {
           id: 1, key: 'green', bnName: 'সবুজ ঘর',
-          color: '#16a34a', dark: '#14532d', light: '#dcfce7',
+          color: '#00d25b', dark: '#066e32', light: '#d8ffea',
           startIdx: 0, yardBox: { x: 0, y: 0 },
           yardSlots: [[1.65, 1.65], [4.35, 1.65], [1.65, 4.35], [4.35, 4.35]],
           homePath: [[1,7],[2,7],[3,7],[4,7],[5,7]],
@@ -1238,7 +1238,7 @@
         },
         {
           id: 2, key: 'yellow', bnName: 'হলুদ ঘর',
-          color: '#eab308', dark: '#a16207', light: '#fef9c3',
+          color: '#ffe600', dark: '#b38f00', light: '#fffde0', innerDot: '#422006',
           startIdx: 13, yardBox: { x: 9, y: 0 },
           yardSlots: [[10.65, 1.65], [13.35, 1.65], [10.65, 4.35], [13.35, 4.35]],
           homePath: [[7,1],[7,2],[7,3],[7,4],[7,5]],
@@ -1246,7 +1246,7 @@
         },
         {
           id: 3, key: 'blue', bnName: 'নীল ঘর',
-          color: '#2563eb', dark: '#1e3a8a', light: '#dbeafe',
+          color: '#0088ff', dark: '#004799', light: '#d9eeff',
           startIdx: 26, yardBox: { x: 9, y: 9 },
           yardSlots: [[10.65, 10.65], [13.35, 10.65], [10.65, 13.35], [13.35, 13.35]],
           homePath: [[13,7],[12,7],[11,7],[10,7],[9,7]],
@@ -1583,6 +1583,16 @@
         return Boolean(mate && player.hasOpened && mate.hasOpened && !mate.finished);
       }
 
+      function canPlayerAct(player) {
+        if (!player) return false;
+        if (!player.finished) return true;
+        if (state.teamMode) {
+          const mate = getTeammate(player);
+          return Boolean(mate && !mate.finished);
+        }
+        return false;
+      }
+
       function hasOpponentJoraAt(player, g, occMap) {
         if (state.ruleMode !== 'bangla' || isSafeSquare(g)) return false;
         const list = occMap.get(g);
@@ -1710,7 +1720,7 @@
       function triggerRoll(clickedSeatId = null) {
         if (!state.active || state.phase !== 'WAIT_ROLL' || state.inStrikeCutscene) return;
         const player = state.players[state.turnIdx];
-        if (!player || player.finished) return;
+        if (!player || !canPlayerAct(player)) return;
         if (clickedSeatId !== null && clickedSeatId !== player.seatId) return;
 
         sound.playDiceCupShake();
@@ -1809,7 +1819,7 @@
         if (moves.length === 0) {
           const wasCutLocked = state.cutLockedTokens.length > 0;
           if (val === 6) state.bonusRolls += 1;
-          if (state.bonusRolls > 0 && !player.finished) {
+          if (state.bonusRolls > 0 && canPlayerAct(player)) {
             state.bonusRolls -= 1;
             const totalLeft = state.bonusRolls + 1;
             turnStatusText.textContent = wasCutLocked
@@ -2309,10 +2319,7 @@
               showVictoryScreen(owner.teamId);
               return;
             }
-            // If actingPlayer themselves finished, they can no longer roll dice!
-            if (owner.seatId === actingPlayer.seatId) {
-              state.bonusRolls = 0;
-            }
+            // In 2v2: if actingPlayer finished all 4 tokens, they KEEP rolling for their teammate!
           } else {
             const remaining = state.players.filter((p) => !p.finished);
             if (remaining.length <= 1) {
@@ -2326,7 +2333,7 @@
 
         updatePodsUI();
 
-        if (state.bonusRolls > 0 && !actingPlayer.finished) {
+        if (state.bonusRolls > 0 && canPlayerAct(actingPlayer)) {
           // Consume 1 roll from the bonus bank for the upcoming roll; remaining rolls stay banked!
           state.bonusRolls -= 1;
           state.phase = 'WAIT_ROLL';
@@ -2344,7 +2351,7 @@
         const total = state.players.length;
         for (let step = 1; step <= total; step++) {
           const next = (state.turnIdx + step) % total;
-          if (!state.players[next].finished) { state.turnIdx = next; break; }
+          if (canPlayerAct(state.players[next])) { state.turnIdx = next; break; }
         }
         state.phase = 'WAIT_ROLL';
         state.bonusRolls = 0;
