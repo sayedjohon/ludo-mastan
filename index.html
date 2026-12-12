@@ -1996,7 +1996,9 @@
               const targetOcc = occ.get(gTarget) || [];
               const enemiesHere = targetOcc.filter((o) => isEnemy(owner, o.player));
               const distinctEnemySeats = new Set(enemiesHere.map((o) => o.player.seatId));
-              const isMixedStoppage = distinctEnemySeats.size >= 2 || (targetOcc.length >= 2 && !m.isJoraMove);
+              const isMixedStoppage = distinctEnemySeats.size >= 2
+                || (state.ruleMode === 'bangla' && m.isJoraMove && enemiesHere.length === 1)
+                || (targetOcc.length >= 2 && !m.isJoraMove);
               if (isMixedStoppage) {
                 // Mixed 2+ token square acts like a temporary safe stoppage (no capture)
                 score += 32;
@@ -2195,17 +2197,35 @@
             }
 
             const distinctEnemySeats = new Set(enemyTokensHere.map((e) => e.opp.seatId));
-            // Real-life Bangla 2v2 / multi-player rule:
-            // If 2+ tokens from different players (e.g. Blue + Green) or 2+ existing tokens (when landing single)
-            // already occupy this square, it acts as a Stoppage -> NOBODY gets cut!
-            const actsAsStoppage = distinctEnemySeats.size >= 2 || (otherTokensCount >= 2 && !move.isJoraMove);
+            // Exact Bangla Jora rule:
+            // - A moving 2x (move.isJoraMove) ONLY cuts an opponent's 2-piece Jora (list.slice(0, 2)),
+            //   leaving any 3rd single piece or other single 1x colors intact!
+            // - A moving 2x NEVER cuts a single 1x piece (sits on top).
+            // - A single 1x (even when forming a Jora on top) NEVER cuts a Jora or mixed stoppage (sits on top).
+            const enemyBySeat = new Map();
+            enemyTokensHere.forEach((e) => {
+              if (!enemyBySeat.has(e.opp.seatId)) enemyBySeat.set(e.opp.seatId, []);
+              enemyBySeat.get(e.opp.seatId).push(e);
+            });
 
-            if (actsAsStoppage && enemyTokensHere.length > 0) {
+            let cutTargets = [];
+            if (state.ruleMode === 'bangla' && move.isJoraMove) {
+              for (const list of enemyBySeat.values()) {
+                if (list.length >= 2) cutTargets.push(...list.slice(0, 2));
+              }
+            } else {
+              const actsAsStoppage = distinctEnemySeats.size >= 2 || (otherTokensCount >= 2 && !move.isJoraMove);
+              if (!actsAsStoppage && enemyTokensHere.length > 0) {
+                cutTargets = enemyTokensHere;
+              }
+            }
+
+            if (cutTargets.length === 0 && enemyTokensHere.length > 0) {
               sound.playSafeStop();
               vfx.spawnShockwave(landXY[0], landXY[1], '#38bdf8', 1.45);
               vfx.spawnFloatingText(landXY[0], landXY[1], 'সেফ স্টপেজ! 🛡️', '#0284c7');
-            } else if (enemyTokensHere.length > 0) {
-              enemyTokensHere.forEach(({ opp, token: t }) => {
+            } else if (cutTargets.length > 0) {
+              cutTargets.forEach(({ opp, token: t }) => {
                 if (t.pos > victimMaxPos) victimMaxPos = t.pos;
                 const yardXY = getTokenGridXY(opp, -1, t.id);
                 t.pos = -1;
@@ -2214,7 +2234,7 @@
                 victimPlayer = opp;
               });
               capturedAny = true;
-              actingPlayer.kills += enemyTokensHere.length;
+              actingPlayer.kills += cutTargets.length;
             }
           } else {
             sound.playSafeStop();
