@@ -2472,15 +2472,13 @@
         const sh = (spanY / 15) * srcSize;
         zctx.drawImage(canvas, sx, sy, sw, sh, 0, 0, stageW, stageH);
 
-        // Draw clean numbered markers (১, ২) and true orthogonal Ludo track path arrows on the zoomed canvas
+        // Pass 1: Draw all orthogonal Ludo track path arrows underneath
+        const toZoomPx = (gx, gy) => [
+          ((gx - (cx - spanX / 2)) / spanX) * stageW,
+          ((gy - (cy - spanY / 2)) / spanY) * stageH
+        ];
         coords.forEach((entry) => {
-          const { item, idx, tx, ty } = entry;
-          const toZoomPx = (gx, gy) => [
-            ((gx - (cx - spanX / 2)) / spanX) * stageW,
-            ((gy - (cy - spanY / 2)) / spanY) * stageH
-          ];
-
-          // Build exact step-by-step orthogonal path along Ludo squares (never cuts diagonally across corners)
+          const { item } = entry;
           const stepsArr = item.move.fromPos === -1
             ? [item.move.fromPos, item.move.targetPos]
             : Array.from({ length: Math.min(3, item.move.targetPos - item.move.fromPos) + 1 }, (_, i) => item.move.fromPos + i);
@@ -2516,19 +2514,23 @@
             zctx.fill();
             zctx.restore();
           }
+        });
 
+        // Pass 2: Draw all numbered badges (১, ২) cleanly ON TOP of every arrow
+        coords.forEach((entry) => {
+          const { idx, tx, ty } = entry;
           const [x1, y1] = toZoomPx(tx, ty);
           const sameSpotCount = coords.filter((o) => Math.abs(o.tx - tx) < 0.05 && Math.abs(o.ty - ty) < 0.05).length;
           const sameSpotIdx = coords.filter((o) => Math.abs(o.tx - tx) < 0.05 && Math.abs(o.ty - ty) < 0.05).indexOf(entry);
-          const bx = x1 + (sameSpotCount > 1 ? (sameSpotIdx - (sameSpotCount - 1) / 2) * 26 : 0);
-          const by = y1 - 18;
+          const bx = Math.max(15, Math.min(stageW - 15, x1 + (sameSpotCount > 1 ? (sameSpotIdx - (sameSpotCount - 1) / 2) * 26 : 0)));
+          const by = Math.max(15, Math.min(stageH - 15, y1 - 18));
 
           zctx.save();
           zctx.fillStyle = '#1c1917';
           zctx.strokeStyle = '#fde047';
-          zctx.lineWidth = 2;
+          zctx.lineWidth = 2.2;
           zctx.beginPath();
-          zctx.arc(bx, by, 11, 0, Math.PI * 2);
+          zctx.arc(bx, by, 11.5, 0, Math.PI * 2);
           zctx.fill();
           zctx.stroke();
           zctx.fillStyle = '#fde047';
