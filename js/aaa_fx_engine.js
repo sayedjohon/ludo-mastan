@@ -212,7 +212,7 @@
       if (this._unlocked || typeof Audio === 'undefined') return;
       var self = this;
       try {
-        var a = (!this._isPlaying && this._sharedAudio) ? this._sharedAudio : new Audio();
+        var a = new Audio();
         a.volume = 0;
         a.playsInline = true;
         a.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
@@ -220,7 +220,7 @@
         if (p && typeof p.then === 'function') {
           p.then(function () {
             self._unlocked = true;
-            try { if (a !== self._sharedAudio || !self._isPlaying) a.pause(); } catch (_) {}
+            try { a.pause(); a.removeAttribute('src'); } catch (_) {}
           }).catch(function () {
             self._unlocked = false;
           });
@@ -289,7 +289,8 @@
           audio.onerror = null;
           audio.onabort = null;
           audio.pause();
-          try { audio.currentTime = 0; } catch (_) {}
+          audio.removeAttribute('src');
+          try { audio.load(); } catch (_) {}
         } catch (_) {
           // Ignore media element cleanup errors
         }
@@ -333,7 +334,7 @@
       this._current = item;
       this._isPlaying = true;
 
-      var audio = this._sharedAudio || new Audio();
+      var audio = new Audio();
       audio.preload = 'auto';
       audio.playsInline = true;
       audio.src = item.src;

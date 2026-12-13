@@ -929,7 +929,7 @@
   </div>
 
   <!-- AAA FX & NON-OVERLAPPING VOICE ENGINE (Inlined at build time) -->
-  <script src="./js/aaa_fx_engine.js?v=20261213"></script>
+  <script src="./js/aaa_fx_engine.js?v=20261214"></script>
 
   <script>
     (() => {
@@ -1664,13 +1664,14 @@
           }
         }
 
+        if (sound && typeof sound.unlock === 'function') sound.unlock();
+        playVoiceSafe(SHARED_VOICES.start, { priority: 'normal' });
         requestAnimationFrame(() => {
           resizeCanvas();
           updateTurnUI();
           startLoop();
           const firstP = state.players[0];
           showDrama(firstP, 'আসর শুরু! দেখি আজ কার কপালে ছক্কা আছে!');
-          playVoiceSafe(SHARED_VOICES.start, { priority: 'normal' });
           if (firstP.type === 'ai') scheduleAI();
         });
       }

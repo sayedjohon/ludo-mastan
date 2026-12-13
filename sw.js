@@ -1,11 +1,11 @@
 /* Ludo Mastan Offline & Asset Cache Service Worker */
-const CACHE_NAME = 'ludo-mastan-v23';
+const CACHE_NAME = 'ludo-mastan-v24';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/assets/css/tailwind.min.css?v=2',
   '/manifest.webmanifest',
-  '/js/aaa_fx_engine.js?v=20261213',
+  '/js/aaa_fx_engine.js?v=20261214',
   '/assets/avatars/sayed_johon.jpg',
   '/assets/icons/icon-192.png',
   '/assets/icons/icon-512.png'
