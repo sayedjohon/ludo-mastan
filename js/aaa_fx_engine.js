@@ -212,8 +212,7 @@
       if (this._unlocked || typeof Audio === 'undefined') return;
       var self = this;
       try {
-        // Use a separate audio element so unlock() never collides with _sharedAudio
-        var a = new Audio();
+        var a = (!this._isPlaying && this._sharedAudio) ? this._sharedAudio : new Audio();
         a.volume = 0;
         a.playsInline = true;
         a.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
@@ -221,7 +220,7 @@
         if (p && typeof p.then === 'function') {
           p.then(function () {
             self._unlocked = true;
-            try { a.pause(); } catch (_) {}
+            try { if (a !== self._sharedAudio || !self._isPlaying) a.pause(); } catch (_) {}
           }).catch(function () {
             self._unlocked = false;
           });

@@ -929,7 +929,7 @@
   </div>
 
   <!-- AAA FX & NON-OVERLAPPING VOICE ENGINE (Inlined at build time) -->
-  <script src="./js/aaa_fx_engine.js?v=20261211"></script>
+  <script src="./js/aaa_fx_engine.js?v=20261213"></script>
 
   <script>
     (() => {
@@ -3656,7 +3656,7 @@
         }
 
         // Live Active-Turn Yard Spotlight, Glowing Corner Brackets & REAL Animated Tumbling 3D Die (works on BOTH themes!)
-        if (activeTurnPlayer && !activeTurnPlayer.finished) {
+        if (activeTurnPlayer && canPlayerAct(activeTurnPlayer)) {
           const def = activeTurnPlayer.def;
           const x = def.yardBox.x * cell, y = def.yardBox.y * cell, w = 6 * cell;
           const pad = cell * 0.65;
@@ -4053,7 +4053,7 @@
           const pakaCount = p.tokens.filter((t) => t.pos === 56).length;
           meta.textContent = `পাকা: ${toBn(pakaCount)}/৪ • কাটা: ${toBn(p.kills)}`;
 
-          const isTurn = curr && curr.seatId === p.seatId && state.active && !p.finished;
+          const isTurn = curr && curr.seatId === p.seatId && state.active && canPlayerAct(p);
           pod.classList.toggle('active-turn', isTurn);
 
           const canRoll = isTurn && p.type === 'human' && state.phase === 'WAIT_ROLL' && !state.inStrikeCutscene;
